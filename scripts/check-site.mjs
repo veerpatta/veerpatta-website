@@ -42,6 +42,8 @@ for (const [file, html] of documents) {
   for (const [, raw] of html.matchAll(/<meta property="og:image" content="([^"]+)"/g)) checkUrl(raw, page);
   for (const [, raw] of html.matchAll(/\b(?:href|src|poster)="([^"]+)"/g)) checkUrl(raw, page);
   for (const [, set] of html.matchAll(/\bsrcset="([^"]+)"/g)) {
+    // An inline image can be the only candidate; its data-URL comma is not a separator.
+    if (/^data:image\/[^;,]+;base64,[A-Za-z0-9+/=]+$/.test(set)) continue;
     for (const item of set.split(',')) checkUrl(item.trim().split(/\s+/)[0], page);
   }
   if (/<img\b(?![^>]*\balt=)[^>]*>/.test(html)) errors.add(`Missing image alt in ${file}`);

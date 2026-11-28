@@ -1,6 +1,7 @@
 /* Navigations use the network first, so online parents see the current release. */
-const CACHE = 'vpps-v19-amet-admissions';
-const OFFLINE_PAGES = ['/en/', '/hi/', '/en/admissions/', '/hi/admissions/'];
+const CACHE = 'vpps-v20-amet-entry';
+const ENTRY_PAGES = ['/', '/en/', '/hi/'];
+const OFFLINE_PAGES = [...ENTRY_PAGES, '/en/admissions/', '/hi/admissions/'];
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
@@ -25,6 +26,13 @@ self.addEventListener('fetch', event => {
   }).catch(async () => {
     const cached = await caches.match(req);
     if (cached) return cached;
+    const url = new URL(req.url);
+    // The entry passes attribution parameters through to the locale URL.
+    // Only when offline, serve the already-cached entry/home for that language.
+    if (url.search && ENTRY_PAGES.includes(url.pathname)) {
+      const home = await caches.match(url.origin + url.pathname);
+      if (home) return home;
+    }
     return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Veer Patta · Offline</title><main><h1>Veer Patta</h1><p>Connect to the internet to open this page.</p><p lang="hi">यह पृष्ठ देखने के लिए इंटरनेट से जुड़ें।</p><a href="/en/">English homepage</a> · <a href="/hi/" lang="hi">हिंदी मुखपृष्ठ</a></main></html>', {
       status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' }
     });

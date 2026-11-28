@@ -45,3 +45,25 @@ test('service worker clones navigation before asynchronous cache opens and keeps
  listeners.fetch({request:{method:'GET',url:'https://school.example/en/',mode:'navigate',headers:new Headers()},respondWith(p){responsePromise=p;},waitUntil(p){waits.push(p);}});
  const response=await responsePromise;assert.equal(await response.text(),'new page');release();await Promise.all(waits);assert.deepEqual(writes,['new page']);assert.equal(waits.length,1);
 });
+
+test('tagged root and home navigations fall back to their matching cached page only offline', async () => {
+  const listeners = {};
+  const origin = 'https://school.example';
+  const source = fs.readFileSync('public/sw.js', 'utf8');
+  vm.runInNewContext(source, {
+    URL, Response,
+    self: { location: { origin }, addEventListener(type, listener) { listeners[type] = listener; } },
+    fetch: async () => { throw new Error('offline'); },
+    caches: { match: async request => typeof request === 'string' ? new Response(new URL(request).pathname) : undefined },
+  });
+  for (const path of ['/', '/en/', '/hi/', '/en/news/']) {
+    let pending;
+    listeners.fetch({
+      request: { method: 'GET', mode: 'navigate', headers: new Headers(), url: origin + path + '?utm_source=test' },
+      respondWith(promise) { pending = promise; },
+    });
+    const response = await pending;
+    if (path === '/en/news/') assert.equal(response.status, 503);
+    else assert.equal(await response.text(), path);
+  }
+});
