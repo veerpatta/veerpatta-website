@@ -2,7 +2,7 @@
 import Arrow from './Arrow.astro';
 import Photo from './Photo.astro';
 import VideoCard from './VideoCard.astro';
-import { photos, galleryIds, videos } from '../data/media';
+import { photos, galleryIds, videos, photoUrl } from '../data/media';
 import { galleryCategories, type GalleryCategory } from '../scripts/gallery';
 import { pick, pathFor, type Lang } from '../data/site';
 
@@ -75,7 +75,7 @@ const albumIds = [
       {albumIds.map(id => {
         const photo = photos[id];
         return <figure class="album-print" data-gallery-category={photo.gallery}>
-          <a href={`/assets/media/photos/${id}-${photo.w}.webp`} data-photo-open data-photo-caption={photo.alt[lang]}>
+          <a href={photoUrl(id, photo.w)} data-photo-open data-photo-caption={photo.alt[lang]}>
             <Photo id={id} lang={lang} phoneMaxWidth={640} sizes="(min-width: 1400px) 400px, (min-width: 980px) 30vw, (min-width: 580px) 45vw, 92vw"/>
             <span class="album-enlarge" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2h5v5M14 2 8.5 7.5M7 14H2V9m0 5 5.5-5.5"/></svg>

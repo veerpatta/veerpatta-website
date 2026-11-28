@@ -1,6 +1,6 @@
 ---
 import Arrow from '../components/Arrow.astro';
-import { photos } from '../data/media';
+import { photos, photoUrl } from '../data/media';
 import '../styles/site.css';
 import '../styles/fieldbook.css';
 import '../styles/school.css';
@@ -28,7 +28,7 @@ const sharePhotos: Record<string, string> = {
 };
 const shareId = sharePhotos[slug] ?? 'amet-campus-terrace';
 const share = photos[shareId];
-const shareImage = `${shareId}-${share.w}`;
+const shareImage = site.url + photoUrl(shareId, share.w);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -58,7 +58,7 @@ const shareImage = `${shareId}-${share.w}`;
     </script>
   </>}
   <link rel="icon" type="image/png" href="/assets/images/vpps-emblem-48.png" /><link rel="manifest" href="/manifest.webmanifest" />
-  <meta property="og:type" content="website" /><meta property="og:site_name" content={name} /><meta property="og:title" content={pageTitle} /><meta property="og:description" content={desc} /><meta property="og:url" content={canonical} /><meta property="og:image" content={`${site.url}/assets/media/photos/${shareImage}.webp`} /><meta property="og:image:alt" content={share.alt[lang]} /><meta property="og:locale" content={lang==='hi'?'hi_IN':'en_IN'} /><meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:type" content="website" /><meta property="og:site_name" content={name} /><meta property="og:title" content={pageTitle} /><meta property="og:description" content={desc} /><meta property="og:url" content={canonical} /><meta property="og:image" content={shareImage} /><meta property="og:image:alt" content={share.alt[lang]} /><meta property="og:locale" content={lang==='hi'?'hi_IN':'en_IN'} /><meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'School',name:site.name,alternateName:site.fullName,url:site.url,telephone:site.phone,address:{'@type':'PostalAddress',streetAddress:'Opp. Mela Ground',addressLocality:'Amet',addressRegion:'Rajasthan',postalCode:'313332',addressCountry:'IN'}})} />
  </head>
  <body>

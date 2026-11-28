@@ -50,7 +50,7 @@ test('budget starts blank, calculates only entered costs and clears stale result
  await page.goto('/en/admissions/#budget');await page.locator('#budget-tuition').fill('12000');await page.locator('#budget-admission').fill('2000');await page.locator('[data-budget-calculate]').click();await expect(page.locator('[data-budget-annual]')).toContainText('12,000');await expect(page.locator('[data-budget-first]')).toContainText('14,000');await page.locator('#budget-tuition').fill('-10');await page.locator('[data-budget-calculate]').click();await expect(page.locator('[data-budget-result]')).not.toBeVisible();await expect(page.locator('[data-budget-error]')).not.toBeEmpty();
 });
 test('no-JavaScript pages retain navigation, FAQs, the WhatsApp enquiry and media links',async({browser})=>{
- const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:800}});const page=await context.newPage();await page.goto('http://127.0.0.1:4321/hi/admissions/');await expect(page.locator('#enquiry [data-whatsapp-enquiry]')).toHaveAttribute('href',/^https:\/\/wa\.me\/918302207823\?text=/);await page.locator('[data-mobile-menu] summary').click();await expect(page.locator('[data-mobile-menu] nav')).toBeVisible();await page.goto('http://127.0.0.1:4321/en/gallery/');await expect(page.locator('[data-photo-open]').first()).toHaveAttribute('href',/webp$/);await expect(page.locator('[data-video-src]').first()).toHaveAttribute('href',/mp4$/);await context.close();
+ const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:800}});const page=await context.newPage();await page.goto('http://127.0.0.1:4321/hi/admissions/');await expect(page.locator('#enquiry [data-whatsapp-enquiry]')).toHaveAttribute('href',/^https:\/\/wa\.me\/918302207823\?text=/);await page.locator('[data-mobile-menu] summary').click();await expect(page.locator('[data-mobile-menu] nav')).toBeVisible();await page.goto('http://127.0.0.1:4321/en/gallery/');await expect(page.locator('[data-photo-open]').first()).toHaveAttribute('href',/\.webp\?v=\d{8}-[0-9a-f]{12}$/);await expect(page.locator('[data-video-src]').first()).toHaveAttribute('href',/mp4$/);await context.close();
 });
 test('screenshots and reduced-motion layout',async({page})=>{
  const loadPhotos=async()=>{await page.locator('img[src]').evaluateAll(imgs=>{for(const img of imgs as HTMLImageElement[])img.loading='eager';});await expect.poll(()=>page.locator('img[src]').evaluateAll(imgs=>imgs.every((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0))).toBe(true);};
@@ -67,7 +67,7 @@ test('high-density phones load the smaller homepage photographs', async ({ brows
   expect(new Set(stageSources).size).toBe(4);
   for (const thumbnail of await page.locator('.stage-image img').all()) {
     await thumbnail.scrollIntoViewIfNeeded();
-    await expect.poll(() => thumbnail.evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(/-288\.(?:avif|webp)$/);
+    await expect.poll(() => thumbnail.evaluate((img: HTMLImageElement) => img.currentSrc ? new URL(img.currentSrc).pathname : '')).toMatch(/-288\.(?:avif|webp)$/);
   }
   await expect(page.locator('.front-photo img')).toHaveAttribute('fetchpriority', 'high');
   const photos = [
@@ -78,7 +78,7 @@ test('high-density phones load the smaller homepage photographs', async ({ brows
   for (const photo of photos) {
     const image = page.locator(photo.selector);
     await image.scrollIntoViewIfNeeded();
-    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0 ? img.currentSrc : '')).toMatch(photo.file);
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0 ? new URL(img.currentSrc).pathname : '')).toMatch(photo.file);
   }
   await context.close();
 });

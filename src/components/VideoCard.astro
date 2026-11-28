@@ -1,6 +1,6 @@
 ---
 import Photo from './Photo.astro';
-import { photos, videos } from '../data/media';
+import { photos, videos, photoUrl } from '../data/media';
 import { pick, type Lang } from '../data/site';
 
 interface Props { id: string; lang: Lang; large?: boolean }
@@ -9,7 +9,7 @@ const film = videos[id];
 if (!film) throw new Error(`Unknown public film: ${id}`);
 const poster = photos[film.poster];
 const posterWidth = poster.widths.find(width => width >= 640) ?? poster.w;
-const posterUrl = `/assets/media/photos/${film.poster}-${posterWidth}.webp`;
+const posterUrl = photoUrl(film.poster, posterWidth);
 const source = `/assets/media/videos/${film.file}`;
 const { bytes } = film;
 const size = bytes < 1_000_000 ? `${Math.round(bytes / 1000)} KB` : `${(bytes / 1_000_000).toFixed(1)} MB`;

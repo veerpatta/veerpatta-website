@@ -1,5 +1,5 @@
 ---
-import { photos } from '../data/media';
+import { photos, photoUrl } from '../data/media';
 import type { Lang } from '../data/site';
 
 interface Art { id: string; media: string; sizes: string }
@@ -14,8 +14,8 @@ if (!photo) throw new Error(`Unknown public photograph: ${id}`);
 const wide = art && photos[art.id];
 if (art && !wide) throw new Error(`Unknown public photograph: ${art.id}`);
 
-const srcset = (key: string, widths: number[], extension: string) =>
-  widths.map(width => `/assets/media/photos/${key}-${width}.${extension} ${width}w`).join(', ');
+const srcset = (key: string, widths: number[], format: 'avif' | 'webp') =>
+  widths.map(width => `${photoUrl(key, width, format)} ${width}w`).join(', ');
 // Keep AVIF and WebP inside the phone budget even on high-density displays.
 // The smallest available WebP also covers callers below the first listed width.
 const phone = phoneMaxWidth === undefined ? undefined : {
@@ -24,7 +24,7 @@ const phone = phoneMaxWidth === undefined ? undefined : {
 };
 const fallback = photo.widths.find(width => width >= 600 && width <= 800) ?? photo.widths[photo.widths.length - 1];
 const attrs = {
-  src: `/assets/media/photos/${id}-${fallback}.webp`,
+  src: photoUrl(id, fallback),
   srcset: srcset(id, photo.widths, 'webp'),
   sizes, width: photo.w, height: photo.h,
   alt: photo.alt[lang], class: className,
