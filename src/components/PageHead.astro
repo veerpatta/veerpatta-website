@@ -1,4 +1,6 @@
 ---
+import Illustration from './Illustration.astro';
+import { photos } from '../data/media';
 import Arrow from './Arrow.astro';
 import { pathFor, pick, type Lang } from '../data/site';
 import '../styles/interior.css';
@@ -43,12 +45,15 @@ const { lang, kicker, title, description, image, caption, links = [] } = Astro.p
           </div>
         )}
       </div>
-      {image && (
+      {image && (photos[image]?.illustration ? (
+        <Illustration id={image} {lang} class="inside-head__media" eager
+          sizes="(min-width: 1350px) 650px, (min-width: 770px) 48vw, 94vw" />
+      ) : (
         <figure class="inside-head__media">
           <Photo id={image} lang={lang} eager phoneMaxWidth={800} sizes="(min-width: 1350px) 650px, (min-width: 770px) 48vw, 94vw" />
           {caption && <figcaption>{caption}</figcaption>}
         </figure>
-      )}
+      ))}
     </div>
   </div>
 </header>

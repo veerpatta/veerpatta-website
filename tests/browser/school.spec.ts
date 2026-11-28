@@ -71,8 +71,8 @@ test('high-density phones load the smaller homepage photographs', async ({ brows
   }
   await expect(page.locator('.front-photo img')).toHaveAttribute('fetchpriority', 'high');
   const photos = [
-    { selector: '.front-photo img', file: /exhibition-pupils-amet-(480|640|800)\.(?:avif|webp)$/ },
-    { selector: '.project-spread figure img', file: /nutrition-presentation-(384|480|640)\.(?:avif|webp)$/ },
+    { selector: '.front-photo img', file: /ai-circuit-classroom-(384|640|800)\.(?:avif|webp)$/ },
+    { selector: '.food-pyramid-photo img', file: /nutrition-presentation-(384|480|640)\.(?:avif|webp)$/ },
     { selector: '#school-film [data-video-src] img', file: /campus-spaces-poster-(480|640)\.(?:avif|webp)$/ },
   ];
   for (const photo of photos) {

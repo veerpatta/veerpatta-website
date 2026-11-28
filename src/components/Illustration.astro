@@ -1,0 +1,54 @@
+---
+import Photo from './Photo.astro';
+import { photos } from '../data/media';
+import { pick, type Lang } from '../data/site';
+
+interface Props {
+  id: string;
+  lang: Lang;
+  class?: string;
+  eager?: boolean;
+  sizes?: string;
+  phoneMaxWidth?: number;
+}
+
+const { id, lang, class: className, eager = false, sizes, phoneMaxWidth = 800 } = Astro.props;
+const caption = photos[id]?.illustration?.[lang];
+if (!caption) throw new Error(`Missing illustration caption for ${id}`);
+---
+<figure class:list={['ai-illustration', className]} data-illustration={id}>
+  <Photo {id} {lang} {eager} {sizes} {phoneMaxWidth} />
+  <figcaption>
+    <strong>{pick(lang, 'AI illustration', 'एआई से बनाया गया चित्र')}</strong>
+    <span>{caption}</span>
+  </figcaption>
+</figure>
+<style>
+  .ai-illustration {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    background: var(--paper, #fffcf7);
+    color: var(--ink, #172e40);
+    border: 1px solid var(--line, #d8cec0);
+  }
+  .ai-illustration :global(picture), .ai-illustration :global(img) { display: block; inline-size: 100%; }
+  .ai-illustration :global(img) { position: static; block-size: auto; aspect-ratio: auto; object-fit: contain; }
+  .ai-illustration figcaption {
+    position: static;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .15rem .7rem;
+    padding: .65rem .8rem;
+    background: var(--paper, #fffcf7);
+    color: var(--ink, #172e40);
+    font-size: .84rem;
+    line-height: 1.45;
+  }
+  .ai-illustration figcaption strong { color: #183e58; }
+  .ai-illustration.front-photo { align-self: center; }
+  @media (max-width: 599px) {
+    .ai-illustration.front-photo { order: 0; }
+  }
+</style>

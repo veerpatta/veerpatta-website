@@ -1,6 +1,7 @@
 ---
+import Illustration from './Illustration.astro';
 import Arrow from './Arrow.astro';
-import { schoolHouses } from '../data/content';
+import { pageContent, schoolHouses } from '../data/content';
 import { pathFor, pick, type Lang } from '../data/site';
 import Photo from './Photo.astro';
 import VideoCard from './VideoCard.astro';
@@ -30,6 +31,13 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
           {t('Dance and performance photographs', 'नृत्य और प्रस्तुतियों की तस्वीरें')}<span aria-hidden="true"><Arrow/></span>
         </a>
       </article>
+    </div>
+    <div class="inside-life-pair sports-visuals">
+      <Illustration id="ai-court-passing" {lang} sizes="(min-width: 770px) 43vw, 94vw" />
+      <figure class="inside-figure">
+        <Photo id="sports-podium-amet" {lang} phoneMaxWidth={800} sizes="(min-width: 770px) 43vw, 94vw" />
+        <figcaption>{pageContent.beyond.caption?.[lang]}</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -68,3 +76,7 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
     </figure>
   </div>
 </section>
+
+<style>
+  .sports-visuals { margin-block-start: clamp(1.25rem, 3vw, 2.5rem); }
+</style>

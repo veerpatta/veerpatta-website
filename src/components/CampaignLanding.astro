@@ -1,4 +1,5 @@
 ---
+import Illustration from './Illustration.astro';
 import Arrow from './Arrow.astro';
 import { admissionClassGroups } from '../data/admission-classes';
 import { admissionWhatsApp, pathFor, pick, site, type Lang } from '../data/site';
@@ -58,13 +59,8 @@ const questions = earlyYears ? [
         <a class="stage-phone" href={`tel:${site.phone}`}>{t('Call the office', 'कार्यालय को फ़ोन करें')}</a>
       </div>
     </div>
-    <figure class="stage-photo">
-      <div class="stage-photo-frame">
-        <Photo id={earlyYears ? 'junior-track-games-2025' : 'greenhouse-exhibition-group'} lang={lang} eager phoneMaxWidth={800}
-          sizes="(min-width: 1460px) 650px, (min-width: 800px) 46vw, 92vw" />
-      </div>
-      <figcaption>{earlyYears ? t('Early-years pupils set off on Sports Day, 10 February 2025.', 'खेल दिवस पर दौड़ शुरू करते छोटी कक्षाओं के बच्चे, 10 फ़रवरी 2025।') : t('Pupils show their greenhouse model at the 2023 student-led conference.', '2023 के विद्यार्थी सम्मेलन में अपना ग्रीनहाउस मॉडल दिखाते विद्यार्थी।')}</figcaption>
-    </figure>
+    <Illustration id={earlyYears ? 'ai-early-years-shapes' : 'ai-senior-study'}
+      {lang} class="stage-photo" eager sizes="(min-width: 1460px) 650px, (min-width: 800px) 46vw, 92vw" />
   </div>
 </header>
 
@@ -76,6 +72,16 @@ const questions = earlyYears ? [
     </div>
   </div>
 </section>
+
+<div class="wrap">
+    <figure class="stage-photo stage-record">
+      <div class="stage-photo-frame">
+        <Photo id={earlyYears ? 'junior-track-games-2025' : 'greenhouse-exhibition-group'} lang={lang} phoneMaxWidth={800}
+          sizes="(min-width: 1460px) 650px, (min-width: 800px) 46vw, 92vw" />
+      </div>
+      <figcaption>{earlyYears ? t('Early-years pupils set off on Sports Day, 10 February 2025.', 'खेल दिवस पर दौड़ शुरू करते छोटी कक्षाओं के बच्चे, 10 फ़रवरी 2025।') : t('Pupils show their greenhouse model at the 2023 student-led conference.', '2023 के विद्यार्थी सम्मेलन में अपना ग्रीनहाउस मॉडल दिखाते विद्यार्थी।')}</figcaption>
+    </figure>
+</div>
 
 <section class="stage-block stage-tint" id="enquiry" aria-labelledby="enquiry-heading">
   <WhatsAppEnquiry lang={lang} grade={earlyYears ? undefined : 'Class 11'} />
@@ -101,6 +107,7 @@ const questions = earlyYears ? [
   .stage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin-top: .75rem; }
   .stage-phone { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
   .stage-photo { min-width: 0; }
+  .stage-record { max-width: 650px; margin: 0 0 2rem; }
   .stage-photo-frame { overflow: hidden; aspect-ratio: 16 / 9; border-radius: .45rem 1.8rem .45rem .45rem; box-shadow: .27rem .27rem 0 var(--stage-border); }
   .stage-senior .stage-photo-frame { aspect-ratio: 2.5; }
   .stage-photo-frame :global(picture), .stage-photo-frame :global(img) { display: block; width: 100%; height: 100%; }

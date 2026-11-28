@@ -1,4 +1,5 @@
 ---
+import IllustrationCollection from './IllustrationCollection.astro';
 import Arrow from './Arrow.astro';
 import { admissionClassGroups } from '../data/admission-classes';
 import { pathFor, pick, site, type Lang } from '../data/site';
@@ -56,6 +57,10 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
     </div>
   </div>
 </section>
+
+<IllustrationCollection id="admission-visuals" {lang}
+  heading={t('From the activity room to senior classes', 'गतिविधि कक्ष से वरिष्ठ कक्षाओं तक')}
+  images={['ai-early-years-shapes', 'ai-senior-study']} />
 
 <nav class="admissions-guides" aria-label={t('Class guides and fee planner', 'कक्षा की जानकारी और खर्च का अनुमान')}>
   <div class="wrap">

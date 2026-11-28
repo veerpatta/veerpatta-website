@@ -1,8 +1,9 @@
 ---
+import IllustrationCollection from './IllustrationCollection.astro';
 import Arrow from './Arrow.astro';
 import Photo from './Photo.astro';
 import VideoCard from './VideoCard.astro';
-import { photos, galleryIds, videos, photoUrl } from '../data/media';
+import { photos, galleryIds, videos, photoUrl, illustrationIds } from '../data/media';
 import { galleryCategories, type GalleryCategory } from '../scripts/gallery';
 import { pick, pathFor, type Lang } from '../data/site';
 
@@ -37,6 +38,7 @@ const albumIds = [
       <p>{t('See pupils at the exhibition tables, on the playing field and on the dance lawn. The album also takes you through the classrooms and grounds in Amet.', 'प्रदर्शनी की मेज़ों पर, खेल के मैदान में और नृत्य के दौरान विद्यार्थियों की झलक देखें। एल्बम में आमेट के विद्यालय की कक्षाएँ और परिसर भी हैं।')}</p>
       <div class="album-shortcuts">
         <a class="button button-primary" href="#photos">{t('Browse photographs', 'तस्वीरें देखें')} <span aria-hidden="true"><Arrow direction="down" /></span></a>
+        <a href="#illustrations" class="album-film-link">{t('AI illustrations', 'एआई से बनाए गए चित्र')} <span aria-hidden="true"><Arrow direction="down" /></span></a>
         <a href="#videos" class="album-film-link">{t('Watch the short films', 'छोटी फ़िल्में देखें')} <span aria-hidden="true"><Arrow direction="down" /></span></a>
       </div>
     </div>
@@ -99,6 +101,10 @@ const albumIds = [
     <div class="album-film-grid">{Object.keys(videos).map(id => <VideoCard id={id} lang={lang} />)}</div>
   </div>
 </section>
+
+<IllustrationCollection id="illustrations" {lang}
+  heading={t('AI illustrations of school activities', 'विद्यालय की गतिविधियों के एआई चित्र')}
+  images={illustrationIds} />
 
 <section class="album-visit" aria-labelledby="album-visit">
   <div class="wrap album-visit-inner">

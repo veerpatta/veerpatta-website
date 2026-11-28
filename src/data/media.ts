@@ -13,6 +13,7 @@ export interface SchoolPhoto {
   pos?: string;
   gallery?: string;
   alt: Bilingual;
+  illustration?: Bilingual;
 }
 
 export interface SchoolVideo {
@@ -31,7 +32,10 @@ export const photos: Record<string, SchoolPhoto> = catalogue.photos;
 export const videos: Record<string, SchoolVideo> = catalogue.videos;
 // Revised URLs pick up the new photo bytes even in browsers with the previous month's cache.
 export function photoUrl(id: string, width: number, format: 'webp' | 'avif' = 'webp') {
-  return `/assets/media/photos/${id}-${width}.${format}?v=${catalogue.photoRevision}`;
+  const revision = photos[id]?.illustration ? catalogue.illustrationRevision : catalogue.photoRevision;
+  return `/assets/media/photos/${id}-${width}.${format}?v=${revision}`;
 }
 
 export const galleryIds = Object.keys(photos).filter(id => photos[id].gallery);
+
+export const illustrationIds = Object.keys(photos).filter(id => photos[id].illustration);

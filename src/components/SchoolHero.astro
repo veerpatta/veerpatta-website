@@ -1,6 +1,6 @@
 ---
 import Arrow from './Arrow.astro';
-import Photo from './Photo.astro';
+import Illustration from './Illustration.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 import { admissionWhatsApp, pathFor, pick, site, type Lang } from '../data/site';
 interface Props { lang: Lang }
@@ -20,9 +20,7 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
       </div>
       <a class="front-visit" href={pathFor(lang, 'contact') + '#visit'}>{t('Plan a school visit', 'स्कूल आने का रास्ता देखें')} <Arrow/></a>
     </div>
-    <figure class="front-photo">
-      <Photo id="exhibition-pupils-amet" lang={lang} eager phoneMaxWidth={800} sizes="(min-width: 1530px) 880px, (min-width: 800px) 57.5vw, 100vw"/>
-      <figcaption><span>{t('Learning exhibition, 2026', 'स्कूल की प्रदर्शनी, 2026')}</span><a href={pathFor(lang,'academics')+'#exhibitions'}>{t('See the projects', 'प्रोजेक्ट देखें')} <span aria-hidden="true"><Arrow direction="up-right"/></span></a></figcaption>
-    </figure>
+    <Illustration id="ai-circuit-classroom" {lang} class="front-photo" eager
+      sizes="(min-width: 1530px) 880px, (min-width: 800px) 57.5vw, 100vw" />
   </div>
 </section>

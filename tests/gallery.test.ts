@@ -30,7 +30,15 @@ test('public photo files exactly match the reviewed responsive catalogue', () =>
     ...(photo.avifWidths ?? []).map(width => `${id}-${width}.avif`),
   ]);
   assert.deepEqual(readdirSync(join(root, '_site/assets/media/photos')).sort(), expected.sort());
-  assert.ok(!expected.some(name => /^(ai-|hero-exhibition-|early-years-track-|learning-exhibition-|staff-team-)/.test(name)));
+  assert.ok(!expected.some(name => /^(hero-exhibition-|early-years-track-|learning-exhibition-|staff-team-)/.test(name)));
+  for (const [id, photo] of Object.entries(photos)) {
+    assert.equal(Boolean(photo.illustration), id.startsWith('ai-'), id);
+    if (photo.illustration) {
+      assert.ok(photo.illustration.en && photo.illustration.hi, id);
+      assert.equal(photo.gallery, undefined, id);
+      assert.deepEqual(photo.avifWidths, photo.widths, id);
+    }
+  }
   assert.deepEqual(readdirSync(join(root, '_site/assets/media')).sort(), ['photos', 'videos']);
 });
 

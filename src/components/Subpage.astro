@@ -1,4 +1,5 @@
 ---
+import IllustrationCollection from './IllustrationCollection.astro';
 import Arrow from './Arrow.astro';
 import { pageContent, schoolFaqs } from '../data/content';
 import { admissionWhatsApp, pathFor, pick, site, type Lang, type PageSlug } from '../data/site';
@@ -89,14 +90,24 @@ const services = [
 {slug !== 'admissions' && (
   <div class="inside-article-head">
   <PageHead lang={lang} kicker={page.kicker[lang]} title={page.title[lang]}
-    description={page.description[lang]} image={page.image} caption={page.caption?.[lang]}
+    description={page.description[lang]} image={slug === 'beyond' ? 'ai-cricket-practice' : page.image} caption={page.caption?.[lang]}
     links={pageLinks[slug]} />
   </div>
 )}
 
 {slug === 'admissions' && <Admissions lang={lang} />}
-{slug === 'about' && <OurSchool lang={lang} />}
-{slug === 'academics' && <Learning lang={lang} />}
+{slug === 'about' && <>
+  <OurSchool {lang} />
+  <IllustrationCollection id="campus-learning" {lang}
+    heading={t('Learning spaces in use', 'सीखने की जगहों की झलक')}
+    images={['ai-veranda-reading', 'ai-science-measurement']} />
+</>}
+{slug === 'academics' && <>
+  <IllustrationCollection id="classroom-activities" {lang}
+    heading={t('Examples of classroom activities', 'कक्षा की गतिविधियों के उदाहरण')}
+    images={['ai-circuit-classroom', 'ai-reading-partners', 'ai-maths-blocks', 'ai-science-measurement']} />
+  <Learning {lang} />
+</>}
 {slug === 'beyond' && <SchoolLife lang={lang} />}
 
 {slug === 'digital' && (
@@ -112,6 +123,9 @@ const services = [
         </dl>
       </div>
     </section>
+    <IllustrationCollection id="computer-practice" {lang}
+      heading={t('A computer practice example', 'कंप्यूटर अभ्यास का एक उदाहरण')}
+      images={['ai-computer-practice']} />
     <section id="computer-learning" class="inside-section inside-soft" aria-labelledby="computer-title">
       <div class="wrap">
         <div class="inside-section-head">

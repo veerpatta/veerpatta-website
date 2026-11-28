@@ -1,4 +1,5 @@
 ---
+import Illustration from './Illustration.astro';
 import Arrow from './Arrow.astro';
 import SchoolHero from './SchoolHero.astro';
 import Photo from './Photo.astro';
@@ -26,7 +27,13 @@ const stages = [
   </div>
 </section>
 <section class="home-project" aria-labelledby="project-title"><div class="wrap project-spread">
-  <figure><Photo id="nutrition-presentation" lang={lang} phoneMaxWidth={640} sizes="(min-width: 800px) 50vw, 100vw"/><figcaption>{t('Pupils present their food pyramid · 2023', 'बच्चों का बनाया भोजन पिरामिड · 2023')}</figcaption></figure>
+  <div class="project-photos">
+    <figure class="food-pyramid-photo"><Photo id="nutrition-presentation" lang={lang} phoneMaxWidth={640} sizes="(min-width: 800px) 50vw, 100vw"/><figcaption>{t('Pupils present their food pyramid · 2023', 'बच्चों का बनाया भोजन पिरामिड · 2023')}</figcaption></figure>
+    <figure>
+      <Photo id="exhibition-pupils-amet" {lang} phoneMaxWidth={800} sizes="(min-width: 800px) 50vw, 100vw" />
+      <figcaption>{t('Learning exhibition, 2026', 'स्कूल की प्रदर्शनी, 2026')} · <a href={pathFor(lang,'academics')+'#exhibitions'}>{t('See the projects', 'प्रोजेक्ट देखें')} <span aria-hidden="true"><Arrow direction="up-right"/></span></a></figcaption>
+    </figure>
+  </div>
   <div><p class="location-line">{t('From the school album', 'विद्यालय के एल्बम से')}</p>
   <h2 id="project-title">{t('What goes on each shelf?', 'किस खाने को कहाँ रखें?')}</h2>
   <p>{t('Look closely at this handmade food pyramid. For their 2023 student-led conference, pupils arranged pictures of food in tiers and presented the model to visitors. Which foods can your child spot?', 'ज़रा इस पिरामिड को देखिए। 2023 के विद्यार्थी सम्मेलन के लिए बच्चों ने खाने की चीज़ों के चित्र अलग-अलग स्तरों पर सजाए और अपना मॉडल आगंतुकों को दिखाया। आपके बच्चे को कौन-कौन सी चीज़ें दिखती हैं?')}</p>
@@ -39,7 +46,16 @@ const stages = [
   <VideoCard id="campus-spaces" lang={lang} large/>
 </div></section>
 <section class="life-directory"><div class="wrap life-directory-inner">
-  <figure class="life-race"><Photo id="house-colour-chair-race" lang={lang} phoneMaxWidth={480} sizes="(min-width: 800px) 320px, 88vw"/><figcaption>{t('On the track at Sports Day, 2026', 'खेल दिवस, 2026 · दौड़ के मैदान में')}</figcaption></figure>
+  <div class="life-photos">
+    <Illustration id="ai-cricket-practice" {lang} phoneMaxWidth={640} sizes="(min-width: 800px) 320px, 88vw" />
+    <figure class="life-race"><Photo id="house-colour-chair-race" lang={lang} phoneMaxWidth={480} sizes="(min-width: 800px) 320px, 88vw"/><figcaption>{t('On the track at Sports Day, 2026', 'खेल दिवस, 2026 · दौड़ के मैदान में')}</figcaption></figure>
+  </div>
   <div><h2>{t('On the school team', 'एक टीम के साथी')}</h2><p>{t('See pupils in their house colours at Sports Day, follow the steps of an inter-house dance and meet our NCC cadets.', 'खेल दिवस पर सदनों के रंग, अंतर-सदनीय नृत्य के कदम और एनसीसी कैडेटों की तस्वीरें देखें।')}</p>
   <a class="index-link" href={pathFor(lang,'beyond')}>{t('Explore school life', 'स्कूल जीवन देखें')} <span aria-hidden="true"><Arrow/></span></a></div>
 </div></section>
+
+<style>
+  .project-photos, .life-photos { display: grid; gap: 1rem; min-width: 0; }
+  .project-photos figcaption a { text-decoration: underline; text-underline-offset: .17em; }
+  .project-photos figcaption a svg { inline-size: .9rem; block-size: .9rem; }
+</style>
