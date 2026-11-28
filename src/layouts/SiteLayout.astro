@@ -11,6 +11,7 @@ import {site,pick,pathFor,navigation,whatsappUrl,admissionWhatsApp,type Lang} fr
 interface Props {lang:Lang;slug?:string;title?:string;description?:string;canonicalPath?:string;notFound?:boolean}
 const {lang,slug='',title,description,canonicalPath,notFound=false}=Astro.props;
 const name=pick(lang,site.name,site.nameHi);
+const entryHome = slug === '' && !notFound;
 const pageTitle=title?`${title} | ${name}`:pick(lang,'Veer Patta School, Amet | School life, admissions & campus visits','वीर पत्ता स्कूल, आमेट | स्कूल जीवन, प्रवेश और परिसर की मुलाक़ात');
 const desc=description||pick(lang,'Meet Veer Patta pupils at their learning exhibition, on the sports field and around the Amet campus. RBSE, Nursery to Class 12. Explore admissions or plan a visit.','आमेट के वीर पत्ता विद्यालय में बच्चों की प्रदर्शनी, खेल दिवस और परिसर की झलक देखें। राजस्थान बोर्ड, नर्सरी से 12वीं तक। प्रवेश और विद्यालय आने की जानकारी लें।');
 const canonical=site.url+(canonicalPath||pathFor(lang,slug));
@@ -36,6 +37,26 @@ const shareImage = `${shareId}-${share.w}`;
   <title>{pageTitle}</title><meta name="description" content={desc} /><meta name="generator" content={Astro.generator} />
   <meta name="site-release" content={site.release} /><meta name="theme-color" content="#0b3d6b" />
   {notFound && <meta name="robots" content="noindex,follow" />}{!notFound && <><link rel="canonical" href={canonical} /><link rel="alternate" hreflang={lang} href={canonical} /><link rel="alternate" hreflang={altLang} href={site.url+altPath} /><link rel="alternate" hreflang="x-default" href={site.url+defaultPath} /></>}
+  {entryHome && <>
+    <style is:inline>
+      @view-transition { navigation: auto; }
+      [data-root-header-emblem] { view-transition-name: vpps-entry-emblem; }
+      ::view-transition-group(root) { animation-duration: 180ms; }
+      ::view-transition-group(vpps-entry-emblem) { animation-duration: 360ms; animation-timing-function:cubic-bezier(.22,.73,.3,1); }
+      @media (prefers-reduced-motion: reduce) {
+        [data-root-header-emblem] { view-transition-name:none; }
+      }
+    </style>
+    <script is:inline>
+      addEventListener('pagereveal', (event) => {
+        if (!event.viewTransition) return;
+        const from = globalThis.navigation?.activation?.from?.url;
+        const previous = from ? new URL(from) : null;
+        if (!previous || previous.origin !== location.origin || previous.pathname !== '/' ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches) event.viewTransition.skipTransition();
+      });
+    </script>
+  </>}
   <link rel="icon" type="image/png" href="/assets/images/vpps-emblem-48.png" /><link rel="manifest" href="/manifest.webmanifest" />
   <meta property="og:type" content="website" /><meta property="og:site_name" content={name} /><meta property="og:title" content={pageTitle} /><meta property="og:description" content={desc} /><meta property="og:url" content={canonical} /><meta property="og:image" content={`${site.url}/assets/media/photos/${shareImage}.webp`} /><meta property="og:image:alt" content={share.alt[lang]} /><meta property="og:locale" content={lang==='hi'?'hi_IN':'en_IN'} /><meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'School',name:site.name,alternateName:site.fullName,url:site.url,telephone:site.phone,address:{'@type':'PostalAddress',streetAddress:'Opp. Mela Ground',addressLocality:'Amet',addressRegion:'Rajasthan',postalCode:'313332',addressCountry:'IN'}})} />
@@ -44,7 +65,7 @@ const shareImage = `${shareId}-${share.w}`;
   <div class="nav-pending" data-nav-pending data-message={pick(lang,'Opening the next page…','अगला पृष्ठ खुल रहा है…')} aria-hidden="true" hidden><img width="40" height="45" alt="" data-wait-mark/><span>{pick(lang,'Opening page…','पृष्ठ खुल रहा है…')}</span></div><span class="sr-only" role="status" aria-live="polite" data-nav-announcement></span>
   <a class="skip-link" href="#main-content">{pick(lang,'Skip to content','मुख्य सामग्री पर जाएँ')}</a>
   <header class="site-header"><div class="wrap header-inner">
-   <a class="brand" href={pathFor(lang)}><img src="/assets/images/vpps-emblem-144.webp" width="54" height="54" alt="" /><span><strong>{pick(lang,'VEER PATTA','वीर पत्ता')}</strong><span>{pick(lang,'Senior Secondary School','सीनियर सेकेंडरी स्कूल')}</span></span></a>
+   <a class="brand" href={pathFor(lang)}><img src="/assets/images/vpps-emblem-144.webp" width="54" height="54" data-root-header-emblem={entryHome ? "" : undefined} alt="" /><span><strong>{pick(lang,'VEER PATTA','वीर पत्ता')}</strong><span>{pick(lang,'Senior Secondary School','सीनियर सेकेंडरी स्कूल')}</span></span></a>
    <nav class="desktop-nav" aria-label={pick(lang,'Main navigation','मुख्य नेविगेशन')}>{nav.map(n=><a href={pathFor(lang,n.slug)} aria-current={slug===n.slug?'page':undefined}>{n.label}</a>)}</nav>
    <div class="header-actions"><a class="language-link" data-language-switch href={altPath} lang={altLang} hreflang={altLang} aria-label={pick(lang,'हिंदी में देखें','View in English')}>{pick(lang,'हिंदी','English')}</a><a class="header-admit button button-primary" aria-current={admissions?'page':undefined} href={pathFor(lang,'admissions')}>{pick(lang,'Admissions','प्रवेश')}<span aria-hidden="true"><Arrow/></span></a></div>
    <details class="mobile-menu" data-mobile-menu><summary aria-label={pick(lang,'School menu','स्कूल मेनू')}><span class="menu-lines" aria-hidden="true"></span><span>{pick(lang,'Menu','मेनू')}</span></summary><nav aria-label={pick(lang,'Mobile navigation','मोबाइल नेविगेशन')}>{nav.map(n=><a href={pathFor(lang,n.slug)} aria-current={slug===n.slug?'page':undefined}>{n.label}<span aria-hidden="true"><Arrow/></span></a>)}<a href={pathFor(lang,'admissions')}>{pick(lang,'Admissions','प्रवेश')}<span aria-hidden="true"><Arrow/></span></a><a href={pathFor(lang,'digital')}>{pick(lang,'Digital campus','डिजिटल कैंपस')}<span aria-hidden="true"><Arrow/></span></a><a href={pathFor(lang,'news')}>{pick(lang,'News & updates','समाचार')}<span aria-hidden="true"><Arrow/></span></a></nav></details>

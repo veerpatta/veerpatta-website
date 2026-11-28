@@ -1,3 +1,59 @@
 ---
+// Inline the 4 KB approved animation and its still alternative so that the
+// entry document can paint the emblem without a second network request.
+import animated from '../../assets/images/vpps-emblem-wait.gif?inline';
+import still from '../../assets/images/vpps-emblem-48.png?inline';
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta http-equiv="refresh" content="0; url=/en/"/><title>Veer Patta Senior Secondary School, Amet</title><link rel="canonical" href="https://vpps.co.in/en/"/></head><body><p><a href="/en/">Welcome to Veer Patta School · English</a></p><p><a href="/hi/" lang="hi">वीर पत्ता स्कूल में आपका स्वागत है · हिंदी</a></p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#f8f5ee"/>
+  <title>Veer Patta Senior Secondary School, Amet</title>
+  <link rel="canonical" href="https://vpps.co.in/en/"/>
+  <noscript><meta http-equiv="refresh" content="0; url=/en/"/></noscript>
+  <style is:inline>
+    @view-transition { navigation: auto; }
+    :root { color-scheme: light; background:#f8f5ee; color:#172e40; font-family:system-ui,sans-serif; }
+    body { margin:0; }
+    main { box-sizing:border-box; min-block-size:100vh; min-block-size:100svh; display:grid; place-items:center; padding:1.25rem; }
+    .entry { display:grid; justify-items:center; gap:.75rem; text-align:center; }
+    .entry-emblem { display:block; block-size:104px; inline-size:104px; view-transition-name:vpps-entry-emblem; }
+    .entry-emblem img { display:block; width:100%; height:100%; object-fit:contain; }
+    h1 { font-size:1.125rem; margin:0; font-weight:720; }
+    p { font-size:.875rem; margin:0; }
+    nav { display:flex; flex-wrap:wrap; justify-content:center; gap:.55rem; }
+    a { color:inherit; display:inline-grid; place-items:center; min-height:44px; padding:0 .9rem; border:1px solid #a7b2bb; border-radius:6px; text-decoration:none; }
+    a:focus-visible { outline:2px solid #0b3d6b; outline-offset:3px; }
+    @media (prefers-reduced-motion: reduce) { .entry-emblem { view-transition-name:none; } }
+  </style>
+</head>
+<body>
+  <main data-root-splash><div class="entry">
+    <picture class="entry-emblem"><source media="(prefers-reduced-motion: reduce)" srcset={still}/><img src={animated} width="104" height="104" alt="" fetchpriority="high"/></picture>
+    <h1>Veer Patta School, Amet</h1>
+    <p role="status">Opening the school website…</p>
+    <nav aria-label="Choose language"><a href="/en/" data-entry-link>English</a><a href="/hi/" lang="hi" hreflang="hi" data-entry-link>हिंदी</a></nav>
+  </div></main>
+  <script is:inline>
+    addEventListener('pageswap', (event) => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) event.viewTransition?.skipTransition();
+    });
+  </script>
+  <script is:inline>
+    const entryLinks = document.querySelectorAll('[data-entry-link]');
+    entryLinks.forEach(link => { link.href += location.search + location.hash; });
+    const openHome = () => location.replace(entryLinks[0].href);
+    const emblem = document.querySelector('.entry-emblem img');
+    if (!document.hidden && emblem?.decode) {
+      // Give the inline mark its first rendering opportunity rather than
+      // starting navigation halfway through parsing. No timed splash.
+      emblem.decode().catch(() => {}).then(() => {
+        if (document.hidden) openHome();
+        else requestAnimationFrame(openHome);
+      });
+    } else openHome();
+  </script>
+</body>
+</html>
