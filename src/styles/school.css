@@ -20,22 +20,22 @@
   --ink:#172e40; --navy:#0b3d6b; --navy-deep:#102f50;
   --blue:#125784; --paper:#fffcf5; --cream:#f3ecdf; --line:#d8cec0; --saffron:#f5c86b;
   --muted:#46545d; --radius:5px;
-  --serif:'DM Serif Text',Georgia,serif;
+  --serif:'Rozha One','DM Serif Text',Georgia,serif;
   --sans:system-ui,'Noto Sans Devanagari',sans-serif;
-  --heading-hi:'Noto Serif Devanagari','Kohinoor Devanagari','Nirmala UI',serif;
+  --heading-hi:'Rozha One','Noto Serif Devanagari','Kohinoor Devanagari','Nirmala UI',serif;
   /* Home story palette: the school's own trim blue, Amet terrace stone, Sanga
      house marigold and palm green on limewash. */
   --indigo:#1f3f8f; --indigo-deep:#0c1a3d; --stone:#c9b79a; --marigold:#e8a317;
   --marigold-soft:#f6cf72; --palm:#2f6b4f; --limewash:#fafaf6;
   --display:'Rozha One','Noto Serif Devanagari',Georgia,serif;
 }
-html[lang=hi] :is(h1,h2) {font-family:var(--heading-hi);letter-spacing:normal;line-height:1.38}
+html[lang=hi] :is(h1,h2) {font-family:var(--heading-hi);font-weight:400;letter-spacing:normal;line-height:1.3}
 html[lang=hi] :is(h3,p,summary,.button) {letter-spacing:normal}
 .wrap {width:min(calc(100% - 40px),1320px)}
 .site-header {border-top:3px solid var(--navy);border-bottom:1px solid var(--line);background:#fffdf9}
 .header-inner .brand {color:var(--ink)}
 .brand strong {font-family:var(--serif);font-weight:400;letter-spacing:.005em}
-html[lang=hi] .brand strong {font-family:var(--heading-hi);font-weight:700}
+html[lang=hi] .brand strong {font-family:var(--heading-hi);font-weight:400}
 .brand img {object-fit:contain;background:white;border-radius:2px}
 .header-inner .language-link {min-width:44px}
 .desktop-nav a {color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
