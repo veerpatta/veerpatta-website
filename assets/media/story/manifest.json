@@ -1,0 +1,179 @@
+{
+  "_comment": "'A day at Veer Patta' parallax story, AI illustrations made with Nano Banana 3 on real campus photos (9 Dec 2026). Files: <scene>-<desk|phone>-<layer>-<width>.{webp,avif}. Layers, back to front: bg (opaque, people and foreground removed), mid (transparent: the people or terrace), front (transparent: the close foreground). full = the finished flat picture for no-motion / reduced-motion. bg + mid + front re-compose to full. The 'AI illustration' tag is drawn into full and front; front stays on top, so the tag shows in every state. Not yet used by any page.",
+  "scenes": {
+    "morning-cover": {
+      "order": 1,
+      "title": {
+        "en": "Morning",
+        "hi": "सुबह"
+      },
+      "alt": {
+        "en": "The school building above its stone terraces and lawn in early golden light, neem leaves and bougainvillea in the foreground.",
+        "hi": "सुबह की सुनहरी रोशनी में पत्थर की सीढ़ीदार दीवारों और लॉन के ऊपर विद्यालय की इमारत, आगे नीम की पत्तियाँ और बोगनवेलिया।"
+      },
+      "desk": {
+        "w": 2560,
+        "h": 1440,
+        "widths": [
+          960,
+          1600,
+          2560
+        ]
+      },
+      "phone": {
+        "w": 1080,
+        "h": 1920,
+        "widths": [
+          480,
+          720,
+          1080
+        ]
+      }
+    },
+    "front-steps": {
+      "order": 2,
+      "title": {
+        "en": "Arrival",
+        "hi": "आगमन"
+      },
+      "alt": {
+        "en": "Pupils in white and navy uniform climb the school's front steps, marigold pots in the foreground.",
+        "hi": "सफ़ेद और नेवी वर्दी में बच्चे विद्यालय की सामने की सीढ़ियाँ चढ़ते हुए, आगे गेंदे के गमले।"
+      },
+      "desk": {
+        "w": 2560,
+        "h": 1440,
+        "widths": [
+          960,
+          1600,
+          2560
+        ]
+      },
+      "phone": {
+        "w": 1080,
+        "h": 1920,
+        "widths": [
+          480,
+          720,
+          1080
+        ]
+      }
+    },
+    "blue-benches": {
+      "order": 3,
+      "title": {
+        "en": "Lessons",
+        "hi": "पढ़ाई"
+      },
+      "alt": {
+        "en": "A class at the blue benches writes and raises hands while the teacher stands by the board.",
+        "hi": "नीली बेंचों पर बैठी कक्षा लिखती है और हाथ उठाती है, शिक्षिका बोर्ड के पास खड़ी हैं।"
+      },
+      "desk": {
+        "w": 2560,
+        "h": 1440,
+        "widths": [
+          960,
+          1600,
+          2560
+        ]
+      },
+      "phone": {
+        "w": 1080,
+        "h": 1920,
+        "widths": [
+          480,
+          720,
+          1080
+        ]
+      }
+    },
+    "field-houses": {
+      "order": 4,
+      "title": {
+        "en": "Games",
+        "hi": "खेल"
+      },
+      "alt": {
+        "en": "Cricket in the practice net and house teams in red, blue, yellow and green on the field, bunting overhead.",
+        "hi": "अभ्यास जाल में क्रिकेट और मैदान पर लाल, नीले, पीले और हरे सदनों की टीमें, ऊपर रंगीन झंडियाँ।"
+      },
+      "desk": {
+        "w": 2560,
+        "h": 1440,
+        "widths": [
+          960,
+          1600,
+          2560
+        ]
+      },
+      "phone": {
+        "w": 1080,
+        "h": 1920,
+        "widths": [
+          480,
+          720,
+          1080
+        ]
+      }
+    },
+    "exhibition": {
+      "order": 5,
+      "title": {
+        "en": "Exhibition",
+        "hi": "प्रदर्शनी"
+      },
+      "alt": {
+        "en": "Pupils explain their models to visiting parents at a classroom exhibition.",
+        "hi": "कक्षा की प्रदर्शनी में विद्यार्थी आए हुए अभिभावकों को अपने मॉडल समझाते हैं।"
+      },
+      "desk": {
+        "w": 2560,
+        "h": 1440,
+        "widths": [
+          960,
+          1600,
+          2560
+        ]
+      },
+      "phone": {
+        "w": 1080,
+        "h": 1920,
+        "widths": [
+          480,
+          720,
+          1080
+        ]
+      }
+    },
+    "gate-dusk": {
+      "order": 6,
+      "title": {
+        "en": "Home time",
+        "hi": "छुट्टी"
+      },
+      "alt": {
+        "en": "The school entrance at dusk with lit windows as pupils and a parent walk down the steps.",
+        "hi": "शाम को रोशन खिड़कियों वाला विद्यालय का प्रवेश द्वार, सीढ़ियाँ उतरते बच्चे और एक अभिभावक।"
+      },
+      "desk": {
+        "w": 2560,
+        "h": 1440,
+        "widths": [
+          960,
+          1600,
+          2560
+        ]
+      },
+      "phone": {
+        "w": 1080,
+        "h": 1920,
+        "widths": [
+          480,
+          720,
+          1080
+        ]
+      }
+    }
+  }
+}

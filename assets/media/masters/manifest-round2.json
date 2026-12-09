@@ -1,0 +1,531 @@
+{
+  "_comment": "Round 2 (9 Dec 2026) Nano Banana 3 image set. Sizes live in assets/media/photos/<id>-<width>.{webp,avif}; masters here. Nothing is in src/data/published-media.json yet, so none of it is on the live site. 'retouched-photo' = real photo, only the listed defects repaired, every other pixel original (checked: zero change outside the repairs, no person altered). 'ai-illustration' = generated picture built on a real campus photo; every size carries the visible 'AI illustration' tag and must keep it. 'replaces' names the live picture it is meant to swap in for.",
+  "model": "gemini-nano-banana-3 (Nano Banana 3) via gemini-api CLI, 9 Dec 2026",
+  "items": {
+    "campus-front-tidy": {
+      "kind": "retouched-photo",
+      "replaces": "campus-front",
+      "w": 1600,
+      "h": 992,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "source": "assets/media/photos/campus-front-1600.webp",
+      "edit": "Removed overhead wires and the cable by the sign; repainted the stained, peeling base and stair wall. Sign, windows, doors, steps and palms are original pixels.",
+      "alt": {
+        "en": "Main entrance of the school with palm trees and the front staircase",
+        "hi": "विद्यालय का मुख्य प्रवेश द्वार, ताड़ के पेड़ और सामने की सीढ़ियाँ"
+      }
+    },
+    "building-palm-tidy": {
+      "kind": "retouched-photo",
+      "replaces": "building-palm",
+      "w": 1200,
+      "h": 921,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "source": "assets/media/photos/building-palm-1200.webp",
+      "edit": "Repainted the stained base, plinth and step sides; tidied litter. Upper building, windows and palm are original pixels.",
+      "alt": {
+        "en": "Front steps with railings and palm trees",
+        "hi": "रेलिंग वाली सामने की सीढ़ियाँ और ताड़ के पेड़"
+      }
+    },
+    "amet-campus-terrace-tidy": {
+      "kind": "retouched-photo",
+      "replaces": "amet-campus-terrace",
+      "w": 1440,
+      "h": 1036,
+      "widths": [
+        640,
+        960,
+        1440
+      ],
+      "source": "assets/media/photos/amet-campus-terrace-1440.webp",
+      "edit": "Removed school bags, bottles and the mound of cut grass from the lawn below the terrace wall only.",
+      "alt": {
+        "en": "The school entrance and palms above the stone terraces and front lawn in Amet",
+        "hi": "आमेट में पत्थर की दीवारों और लॉन के ऊपर विद्यालय का प्रवेश द्वार और ताड़ के पेड़"
+      }
+    },
+    "volleyball-court-tidy": {
+      "kind": "retouched-photo",
+      "replaces": "volleyball-court",
+      "w": 800,
+      "h": 516,
+      "widths": [
+        480,
+        800
+      ],
+      "source": "assets/media/photos/volleyball-court-800.webp",
+      "edit": "Removed the overhead wire crossing the sky and cleaned dirt along the base of the wall.",
+      "alt": {
+        "en": "A volleyball net stretched across the ground in front of a school building",
+        "hi": "विद्यालय भवन के सामने मैदान में तना वॉलीबॉल नेट"
+      }
+    },
+    "assembly-courtyard-tidy": {
+      "kind": "retouched-photo",
+      "replaces": "assembly-courtyard",
+      "w": 1200,
+      "h": 904,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "source": "assets/media/photos/assembly-courtyard-1200.webp",
+      "edit": "Removed the two long wooden poles leaning against the building on the right.",
+      "alt": {
+        "en": "A blue canopy above the paved assembly courtyard",
+        "hi": "पक्के प्रार्थना प्रांगण के ऊपर नीली छत"
+      }
+    },
+    "classroom-tidy": {
+      "kind": "retouched-photo",
+      "replaces": "classroom",
+      "w": 1200,
+      "h": 1034,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "source": "assets/media/photos/classroom-1200.webp",
+      "edit": "Cleaned smudges and scuff marks on the walls; every chart, board, door and desk is original.",
+      "alt": {
+        "en": "A bright classroom with neat rows of desks",
+        "hi": "डेस्कों की साफ़-सुथरी कतारों वाली रोशन कक्षा"
+      }
+    },
+    "activity-room-tidy": {
+      "kind": "retouched-photo",
+      "replaces": "activity-room",
+      "w": 1200,
+      "h": 917,
+      "widths": [
+        416,
+        480,
+        800,
+        1200
+      ],
+      "source": "assets/media/photos/activity-room-1200.webp",
+      "edit": "Removed the loose TV cable below the television and the heap of cloth on the red stool.",
+      "alt": {
+        "en": "Activity room with low round tables for young learners",
+        "hi": "छोटे बच्चों के लिए गोल मेज़ों वाला गतिविधि कक्ष"
+      }
+    },
+    "first-school-room-tidy": {
+      "kind": "retouched-photo",
+      "replaces": "first-school-room",
+      "w": 1120,
+      "h": 840,
+      "widths": [
+        384,
+        416,
+        640,
+        896,
+        1120
+      ],
+      "source": "assets/media/photos/first-school-room-1120.webp",
+      "edit": "Removed the loose TV cable below the television and the heap of cloth on the red stool.",
+      "alt": {
+        "en": "Round blue tables and small chairs in the activity room",
+        "hi": "गतिविधि कक्ष में गोल नीली मेज़ें और छोटी कुर्सियाँ"
+      }
+    },
+    "school-office-tidy": {
+      "kind": "retouched-photo",
+      "replaces": "school-office",
+      "w": 1200,
+      "h": 914,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "source": "assets/media/photos/school-office-1200.webp",
+      "edit": "Removed the tangled loose cables on the right-hand wall and under the desk.",
+      "alt": {
+        "en": "A desk, chairs and trophy shelves in the school office",
+        "hi": "विद्यालय कार्यालय में मेज़, कुर्सियाँ और ट्रॉफ़ियों वाली अलमारियाँ"
+      }
+    },
+    "veranda-courtyard-tidy": {
+      "kind": "retouched-photo",
+      "replaces": "veranda-courtyard",
+      "w": 1200,
+      "h": 904,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "source": "assets/media/photos/veranda-courtyard-1200.webp",
+      "edit": "Cleaned rust-brown and dirt stains at the base of the pillars and on the floor.",
+      "alt": {
+        "en": "Covered walkway beside the paved courtyard",
+        "hi": "पक्के प्रांगण के साथ ढका हुआ गलियारा"
+      }
+    },
+    "open-air-stage-tidy": {
+      "kind": "retouched-photo",
+      "replaces": "open-air-stage",
+      "w": 800,
+      "h": 528,
+      "widths": [
+        480,
+        800
+      ],
+      "source": "assets/media/photos/open-air-stage-800.webp",
+      "edit": "Cleaned grime on the white stage and removed loose debris and a broken board at the left edge; the plant pot is original.",
+      "alt": {
+        "en": "Steps lead to the open-air stage beside the grounds",
+        "hi": "मैदान के पास खुले मंच की ओर जाती सीढ़ियाँ"
+      }
+    },
+    "cricket-nets-tidy": {
+      "kind": "retouched-photo",
+      "replaces": "cricket-nets",
+      "w": 800,
+      "h": 542,
+      "widths": [
+        480,
+        800
+      ],
+      "source": "assets/media/photos/cricket-nets-800.webp",
+      "edit": "Removed the overhead wire crossing the sky.",
+      "alt": {
+        "en": "Cricket practice nets beside the school building",
+        "hi": "विद्यालय भवन के पास क्रिकेट अभ्यास नेट"
+      }
+    },
+    "ai-cricket-practice-v2": {
+      "kind": "ai-illustration",
+      "replaces": "ai-cricket-practice",
+      "w": 1600,
+      "h": 1200,
+      "widths": [
+        384,
+        640,
+        800,
+        1200,
+        1600
+      ],
+      "source": "sharper re-render of the current ai-cricket-practice illustration, same scene",
+      "alt": {
+        "en": "Children in white polo shirts and navy joggers bat, bowl and field on the lawn below the school building.",
+        "hi": "विद्यालय की इमारत के नीचे लॉन पर सफ़ेद पोलो और नेवी जॉगर पहने बच्चे बल्लेबाज़ी, गेंदबाज़ी और फ़ील्डिंग करते हुए।"
+      },
+      "illustration": {
+        "en": "Cricket practice on the school lawn.",
+        "hi": "विद्यालय के लॉन पर क्रिकेट का अभ्यास।"
+      }
+    },
+    "ai-circuit-classroom-v2": {
+      "kind": "ai-illustration",
+      "replaces": "ai-circuit-classroom",
+      "w": 1600,
+      "h": 1205,
+      "widths": [
+        384,
+        640,
+        800,
+        1200,
+        1600
+      ],
+      "source": "sharper re-render of the current ai-circuit-classroom illustration, same scene",
+      "alt": {
+        "en": "Four pupils watch a small battery light an LED at a blue bench while a teacher in a printed blue saree helps another group.",
+        "hi": "नीली बेंच पर चार विद्यार्थी छोटी बैटरी से जलती एलईडी देखते हुए। नीली छपी साड़ी में शिक्षिका दूसरे समूह की मदद कर रही हैं।"
+      },
+      "illustration": {
+        "en": "A circuit activity at the blue benches.",
+        "hi": "नीली बेंचों पर विद्युत परिपथ की गतिविधि।"
+      }
+    },
+    "ai-early-years-shapes-v2": {
+      "kind": "ai-illustration",
+      "replaces": "ai-early-years-shapes",
+      "w": 1600,
+      "h": 1200,
+      "widths": [
+        384,
+        640,
+        800,
+        1200,
+        1600
+      ],
+      "source": "sharper re-render of the current ai-early-years-shapes illustration, same scene",
+      "alt": {
+        "en": "Three young children and a teacher in a blue saree sort wooden shapes at a low round blue table.",
+        "hi": "नीली साड़ी में शिक्षिका और तीन छोटे बच्चे नीली गोल मेज़ पर लकड़ी की आकृतियाँ छाँटते हुए।"
+      },
+      "illustration": {
+        "en": "Sorting shapes in the activity room.",
+        "hi": "गतिविधि कक्ष में आकृतियों की छँटाई।"
+      }
+    },
+    "ai-reading-partners-v2": {
+      "kind": "ai-illustration",
+      "replaces": "ai-reading-partners",
+      "w": 1600,
+      "h": 1200,
+      "widths": [
+        384,
+        640,
+        800,
+        1200,
+        1600
+      ],
+      "source": "sharper re-render of the current ai-reading-partners illustration, same scene",
+      "alt": {
+        "en": "Two pupils share an open book at a yellow desk while a teacher in a printed blue saree leans in.",
+        "hi": "पीली मेज़ पर दो विद्यार्थी खुली किताब पढ़ते हुए। नीली छपी साड़ी में शिक्षिका उनके पास झुकी हैं।"
+      },
+      "illustration": {
+        "en": "Reading a page together.",
+        "hi": "मिलकर किताब का एक पन्ना पढ़ना।"
+      }
+    },
+    "ai-court-passing-v2": {
+      "kind": "ai-illustration",
+      "replaces": "ai-court-passing",
+      "w": 1600,
+      "h": 747,
+      "widths": [
+        384,
+        640,
+        800,
+        1200,
+        1600
+      ],
+      "source": "sharper re-render of the current ai-court-passing illustration, same scene",
+      "alt": {
+        "en": "Pupils in white polo shirts and navy joggers pass a basketball on the blue court.",
+        "hi": "नीले कोर्ट पर सफ़ेद पोलो और नेवी जॉगर पहने विद्यार्थी बास्केटबॉल पास करते हुए।"
+      },
+      "illustration": {
+        "en": "A passing drill on the basketball court.",
+        "hi": "बास्केटबॉल कोर्ट पर गेंद पास करने का अभ्यास।"
+      }
+    },
+    "ai-senior-study-v2": {
+      "kind": "ai-illustration",
+      "replaces": "ai-senior-study",
+      "w": 1600,
+      "h": 900,
+      "widths": [
+        384,
+        640,
+        800,
+        1200,
+        1600
+      ],
+      "source": "sharper re-render of the current ai-senior-study illustration, same scene",
+      "alt": {
+        "en": "Two older pupils in navy blazers compare a graph in a notebook. One wears the round school crest on the left pocket.",
+        "hi": "नेवी ब्लेज़र पहने दो वरिष्ठ विद्यार्थी कॉपी में बने ग्राफ़ को देखते हुए। एक की बाईं जेब पर विद्यालय का गोल बैज है।"
+      },
+      "illustration": {
+        "en": "Working through a graph together.",
+        "hi": "साथ मिलकर ग्राफ़ समझना।"
+      }
+    },
+    "ai-computer-practice-v2": {
+      "kind": "ai-illustration",
+      "replaces": "ai-computer-practice",
+      "w": 1600,
+      "h": 1230,
+      "widths": [
+        384,
+        640,
+        800,
+        1200,
+        1600
+      ],
+      "source": "sharper re-render of the current ai-computer-practice illustration, same scene",
+      "alt": {
+        "en": "Two pupils read an exercise at a desktop computer while a teacher in a printed blue saree watches.",
+        "hi": "डेस्कटॉप कंप्यूटर पर दो विद्यार्थी अभ्यास पढ़ते हुए। नीली छपी साड़ी में शिक्षिका पास खड़ी हैं।"
+      },
+      "illustration": {
+        "en": "A shared exercise in the computer lab.",
+        "hi": "कंप्यूटर लैब में मिलकर अभ्यास।"
+      }
+    },
+    "ai-veranda-reading-v2": {
+      "kind": "ai-illustration",
+      "replaces": "ai-veranda-reading",
+      "w": 1600,
+      "h": 1067,
+      "widths": [
+        384,
+        640,
+        800,
+        1200,
+        1600
+      ],
+      "source": "sharper re-render of the current ai-veranda-reading illustration, same scene",
+      "alt": {
+        "en": "A pupil and a teacher in a printed blue saree look through a notebook in the shaded veranda.",
+        "hi": "छायादार बरामदे में नीली छपी साड़ी पहने शिक्षिका और एक विद्यार्थी कॉपी देखते हुए।"
+      },
+      "illustration": {
+        "en": "Going over a notebook in the veranda.",
+        "hi": "बरामदे में साथ कॉपी देखना।"
+      }
+    },
+    "ai-science-measurement-v2": {
+      "kind": "ai-illustration",
+      "replaces": "ai-science-measurement",
+      "w": 1600,
+      "h": 1067,
+      "widths": [
+        384,
+        640,
+        800,
+        1200,
+        1600
+      ],
+      "source": "sharper re-render of the current ai-science-measurement illustration, same scene",
+      "alt": {
+        "en": "A pupil in safety glasses and a teacher in a blue saree check a measuring cylinder at the science bench.",
+        "hi": "सुरक्षा चश्मा पहने विद्यार्थी और नीली साड़ी में शिक्षिका विज्ञान की मेज़ पर मापक सिलिंडर देखते हुए।"
+      },
+      "illustration": {
+        "en": "Reading a measuring cylinder in the science lab.",
+        "hi": "विज्ञान प्रयोगशाला में मापक सिलिंडर का माप पढ़ना।"
+      }
+    },
+    "ai-maths-blocks-v2": {
+      "kind": "ai-illustration",
+      "replaces": "ai-maths-blocks",
+      "w": 1600,
+      "h": 900,
+      "widths": [
+        384,
+        640,
+        800,
+        1200,
+        1600
+      ],
+      "source": "sharper re-render of the current ai-maths-blocks illustration, same scene",
+      "alt": {
+        "en": "Two pupils arrange yellow counting blocks and small cubes beside an open notebook.",
+        "hi": "दो विद्यार्थी खुली कॉपी के पास गिनती की पीली पट्टियाँ और छोटे घन रखते हुए।"
+      },
+      "illustration": {
+        "en": "Working with tens and ones.",
+        "hi": "दहाई और इकाई का अभ्यास।"
+      }
+    },
+    "ai-morning-arrivals": {
+      "kind": "ai-illustration",
+      "w": 1600,
+      "h": 992,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "source": "out/new-ai-pupils-arriving.jpg, made from the tidied campus-front photo",
+      "alt": {
+        "en": "Pupils in white and navy uniform with backpacks climb the front staircase of the school in the morning.",
+        "hi": "सुबह बस्ते लिए सफ़ेद और नेवी वर्दी में बच्चे विद्यालय की सामने की सीढ़ियाँ चढ़ते हुए।"
+      },
+      "illustration": {
+        "en": "Morning arrival at the front steps.",
+        "hi": "सामने की सीढ़ियों पर सुबह का आगमन।"
+      }
+    },
+    "ai-morning-assembly": {
+      "kind": "ai-illustration",
+      "w": 1600,
+      "h": 1205,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "source": "made from the tidied assembly-courtyard photo",
+      "alt": {
+        "en": "Pupils stand in neat rows for morning assembly under the blue canopy of the school courtyard.",
+        "hi": "विद्यालय के आँगन में नीली छत के नीचे प्रार्थना सभा के लिए कतारों में खड़े विद्यार्थी।"
+      },
+      "illustration": {
+        "en": "Morning assembly in the courtyard.",
+        "hi": "आँगन में सुबह की प्रार्थना सभा।"
+      }
+    },
+    "ai-classroom-lesson": {
+      "kind": "ai-illustration",
+      "w": 1600,
+      "h": 1378,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "source": "made from the tidied classroom photo",
+      "alt": {
+        "en": "Pupils at yellow desks raise their hands while a teacher leads the lesson at the board.",
+        "hi": "पीली मेज़ों पर बैठे विद्यार्थी हाथ उठाते हैं और शिक्षिका बोर्ड के पास पाठ पढ़ाती हैं।"
+      },
+      "illustration": {
+        "en": "A lesson in one of our classrooms.",
+        "hi": "हमारी एक कक्षा में पाठ।"
+      }
+    },
+    "ai-lab-practical": {
+      "kind": "ai-illustration",
+      "w": 1600,
+      "h": 1078,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "source": "made from the science-bench photo",
+      "alt": {
+        "en": "Senior pupils in safety glasses carry out a practical at the science bench with their teacher.",
+        "hi": "सुरक्षा चश्मा पहने वरिष्ठ विद्यार्थी शिक्षिका के साथ विज्ञान की मेज़ पर प्रयोग करते हुए।"
+      },
+      "illustration": {
+        "en": "A science practical in the lab.",
+        "hi": "प्रयोगशाला में विज्ञान का प्रयोग।"
+      }
+    },
+    "ai-lawn-relay": {
+      "kind": "ai-illustration",
+      "w": 1600,
+      "h": 1151,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "source": "made from the tidied amet-campus-terrace photo",
+      "alt": {
+        "en": "Pupils run a relay race on the front lawn below the school building and its stone terraces.",
+        "hi": "विद्यालय की इमारत और पत्थर की सीढ़ीदार दीवारों के नीचे लॉन पर रिले दौड़ लगाते विद्यार्थी।"
+      },
+      "illustration": {
+        "en": "A relay race on the front lawn.",
+        "hi": "सामने के लॉन पर रिले दौड़।"
+      }
+    }
+  }
+}
