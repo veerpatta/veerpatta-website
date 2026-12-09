@@ -68,6 +68,13 @@ const stages = [
 </StoryScene>
 
 <style>
+  /* House colours on the field chips, in the order the houses are listed. */
+  #field :global(.scene-points li) { display: inline-flex; align-items: center; gap: .5rem; }
+  #field :global(.scene-points li)::before { content: ''; inline-size: .7rem; block-size: .7rem; border-radius: 50%; background: var(--house, var(--stone)); }
+  #field :global(.scene-points li:nth-child(1)) { --house: #b3362b; }
+  #field :global(.scene-points li:nth-child(2)) { --house: #2c5aa0; }
+  #field :global(.scene-points li:nth-child(3)) { --house: #e2ad1f; }
+  #field :global(.scene-points li:nth-child(4)) { --house: #3f7d46; }
   .visit-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
   .visit-actions a { display: inline-flex; align-items: center; gap: .55rem; min-block-size: 48px; padding: .7rem 1.15rem; border-radius: 6px; font-weight: 650; transition: transform .15s, background .2s; }
   .visit-actions a:active { transform: scale(.97); }
