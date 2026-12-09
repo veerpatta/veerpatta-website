@@ -37,9 +37,9 @@ html[lang=hi] .brand strong {font-family:var(--heading-hi);font-weight:700}
 .location-line {display:flex;align-items:center;gap:10px;font:700 .72rem/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
 .location-line::before {content:'';width:24px;height:2px;background:currentColor;flex:none}
 html[lang=hi] .location-line {letter-spacing:0;font-size:.87rem}
-.front h1 {text-wrap:balance;font:400 clamp(2.55rem,7.5vw,5.25rem)/1.04 var(--serif);letter-spacing:-.045em;margin:12px 0 13px}
-.front h1 span {display:block;color:var(--blue)}
-html[lang=hi] .front h1 {font-size:clamp(2.55rem,7vw,4.9rem);line-height:1.34;margin:10px 0}
+.front h2 {text-wrap:balance;font:400 clamp(2.2rem,5.6vw,4.2rem)/1.05 var(--serif);letter-spacing:-.04em;margin:12px 0 13px}
+.front h2 span {display:block;color:var(--blue)}
+html[lang=hi] .front h2 {font-size:clamp(2.2rem,5.4vw,4rem);line-height:1.34;margin:10px 0}
 .front-intro,.home-project p:not(.location-line),.school-album p:not(.location-line),.life-directory p {line-height:1.65;color:var(--muted);max-width:52ch}
 .front-visit {display:none}
 .front-actions {display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;margin-top:19px}
@@ -135,4 +135,24 @@ main section[id] {scroll-margin-block-start:.5rem}
   .front-photo img {aspect-ratio:1.84}
   .front-actions {gap:5px 10px}
   .front-copy {padding-block:18px 23px}
+}
+
+/* Presses answer at once: buttons and links dip slightly under the finger. */
+.front-actions a,.index-link,.stage-link,.mobile-contact > a,.header-admit,.visit-banner .button {transition:transform .14s ease,background-color .2s ease,border-color .2s ease}
+.front-actions a:active,.index-link:active,.mobile-contact > a:active,.header-admit:active,.visit-banner .button:active {transform:scale(.96)}
+.stage-link:active {transform:scale(.985)}
+
+/* Home sections rise into place as they scroll into view. Runs on the
+   compositor through scroll-driven animations; browsers without them, and
+   anyone who prefers less motion, simply see the page as it is. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stage-section .spread-heading,.stage-link,.front-copy,.front-photo,.project-photos figure,.home-project .project-spread > div:last-child,.album-grid > *,.life-photos > *,.life-directory-inner > div:last-child {
+      animation:home-rise linear both;animation-timeline:view();animation-range:entry 4% entry 62%;
+    }
+    .stage-link:nth-child(2),.project-photos figure:nth-child(2),.album-grid > :nth-child(2),.life-photos > :nth-child(2) {animation-range:entry 10% entry 70%}
+    .stage-link:nth-child(3) {animation-range:entry 14% entry 76%}
+    .stage-link:nth-child(4) {animation-range:entry 18% entry 82%}
+    @keyframes home-rise {from {opacity:0;transform:translateY(34px) scale(.985)} to {opacity:1;transform:none}}
+  }
 }

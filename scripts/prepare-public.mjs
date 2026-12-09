@@ -15,6 +15,12 @@ for (const file of ['vpps-emblem-144.webp', 'vpps-emblem-48.png', 'vpps-emblem-w
                     'school-logo-120.webp', 'school-logo-240.webp', 'school-mark-48.png']) {
   copy('images/' + file);
 }
+// Home page cover layers (src/components/ParallaxCover.astro).
+for (const layer of ['scene', 'mid', 'front']) {
+  for (const [kind, widths] of [['wide', [960, 1440]], ['phone', [560, 840]]]) {
+    for (const width of widths) for (const format of ['avif', 'webp']) copy(`media/cover/campus-${layer}-${kind}-${width}.${format}`);
+  }
+}
 for (const [id, photo] of Object.entries(catalogue.photos)) {
   for (const width of photo.widths) copy(`media/photos/${id}-${width}.webp`);
   for (const width of photo.avifWidths ?? []) copy(`media/photos/${id}-${width}.avif`);

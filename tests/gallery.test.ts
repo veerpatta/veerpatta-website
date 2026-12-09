@@ -39,7 +39,11 @@ test('public photo files exactly match the reviewed responsive catalogue', () =>
       assert.deepEqual(photo.avifWidths, photo.widths, id);
     }
   }
-  assert.deepEqual(readdirSync(join(root, '_site/assets/media')).sort(), ['photos', 'videos']);
+  assert.deepEqual(readdirSync(join(root, '_site/assets/media')).sort(), ['cover', 'photos', 'videos']);
+  // Home cover layers: three cut-outs of the real campus photo, no more.
+  const cover = ['scene', 'mid', 'front'].flatMap(layer => [['wide', [960, 1440]], ['phone', [560, 840]]].flatMap(([kind, widths]) =>
+    (widths as number[]).flatMap(width => ['avif', 'webp'].map(format => `campus-${layer}-${kind}-${width}.${format}`))));
+  assert.deepEqual(readdirSync(join(root, '_site/assets/media/cover')).sort(), cover.sort());
 });
 
 test('public films contain their described bilingual VTT tracks and accurate mobile download sizes', () => {
