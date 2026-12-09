@@ -2,6 +2,7 @@
 import Illustration from './Illustration.astro';
 import Arrow from './Arrow.astro';
 import SchoolHero from './SchoolHero.astro';
+import ParallaxCover from './ParallaxCover.astro';
 import Photo from './Photo.astro';
 import VideoCard from './VideoCard.astro';
 import { pick, pathFor, type Lang } from '../data/site';
@@ -15,6 +16,7 @@ const stages = [
   { label:t('Classes 11–12', 'कक्षा 11–12'), photo:'greenhouse-exhibition-group', body:t('After Class 10, explore Arts, Science and Commerce. Ask the office which subjects you can take together.', 'दसवीं के बाद कला, विज्ञान और वाणिज्य के बारे में जानें। विषयों के विकल्प समझने के लिए कार्यालय से बात करें।'), href:'admissions/class-11/' }
 ];
 ---
+<ParallaxCover lang={lang}/>
 <SchoolHero lang={lang}/>
 <section class="stage-section" aria-labelledby="stages-title">
   <div class="wrap">

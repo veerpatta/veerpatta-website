@@ -7,11 +7,11 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = (en: string, hi: string) => pick(lang, en, hi);
 ---
-<section class="front" aria-labelledby="cover-title">
+<section class="front" aria-labelledby="front-title">
   <div class="wrap front-spread">
     <div class="front-copy">
       <p class="location-line">{t('Amet · RBSE · Nursery to Class 12', 'आमेट · राजस्थान बोर्ड · नर्सरी से 12वीं')}</p>
-      <h1 id="cover-title">{t('Veer Patta,', 'बच्चों की नज़र से')} <span>{t('through pupils’ eyes.', 'देखिए वीर पत्ता।')}</span></h1>
+      <h2 id="front-title">{t('See their projects', 'उनके प्रोजेक्ट')} <span>{t('up close.', 'पास से देखिए।')}</span></h2>
       <p class="front-intro">{t('At our learning exhibition, the children show visitors how their geometry projects work. Come and meet us opposite Mela Ground.', 'हमारी प्रदर्शनी में बच्चे खुद समझाते हैं कि ज्यामिति के उनके मॉडल कैसे काम करते हैं। हमसे मिलने मेला ग्राउंड के सामने स्कूल आइए।')}</p>
       <div class="front-actions">
         <a class="front-admit" href={pathFor(lang, 'admissions')}>{t('Admissions', 'प्रवेश की जानकारी')} <span aria-hidden="true"><Arrow/></span></a>
@@ -20,7 +20,7 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
       </div>
       <a class="front-visit" href={pathFor(lang, 'contact') + '#visit'}>{t('Plan a school visit', 'स्कूल आने का रास्ता देखें')} <Arrow/></a>
     </div>
-    <Illustration id="ai-circuit-classroom" {lang} class="front-photo" eager
+    <Illustration id="ai-circuit-classroom" {lang} class="front-photo"
       sizes="(min-width: 1530px) 880px, (min-width: 800px) 57.5vw, 100vw" />
   </div>
 </section>
