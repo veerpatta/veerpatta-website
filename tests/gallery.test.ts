@@ -39,11 +39,14 @@ test('public photo files exactly match the reviewed responsive catalogue', () =>
       assert.deepEqual(photo.avifWidths, photo.widths, id);
     }
   }
-  assert.deepEqual(readdirSync(join(root, '_site/assets/media')).sort(), ['cover', 'photos', 'videos']);
-  // Home cover layers: three cut-outs of the real campus photo, no more.
-  const cover = ['scene', 'mid', 'front'].flatMap(layer => [['wide', [960, 1440]], ['phone', [560, 840]]].flatMap(([kind, widths]) =>
-    (widths as number[]).flatMap(width => ['avif', 'webp'].map(format => `campus-${layer}-${kind}-${width}.${format}`))));
-  assert.deepEqual(readdirSync(join(root, '_site/assets/media/cover')).sort(), cover.sort());
+  assert.deepEqual(readdirSync(join(root, '_site/assets/media')).sort(), ['photos', 'story', 'videos']);
+  // Home story: the bg, mid and front layers of each scene's wide and phone
+  // frames at the manifest's widths. The flat "full" pictures are not published.
+  const story = JSON.parse(readFileSync(join(root, 'assets/media/story/manifest.json'), 'utf8'));
+  const layers = Object.entries(story.scenes).flatMap(([scene, info]: [string, any]) =>
+    (['desk', 'phone'] as const).flatMap(frame => ['bg', 'mid', 'front'].flatMap(layer =>
+      (info[frame].widths as number[]).flatMap(width => ['avif', 'webp'].map(format => `${scene}-${frame}-${layer}-${width}.${format}`)))));
+  assert.deepEqual(readdirSync(join(root, '_site/assets/media/story')).sort(), layers.sort());
 });
 
 test('public films contain their described bilingual VTT tracks and accurate mobile download sizes', () => {

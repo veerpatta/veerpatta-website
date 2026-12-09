@@ -69,11 +69,10 @@ test('high-density phones load the smaller homepage photographs', async ({ brows
     await thumbnail.scrollIntoViewIfNeeded();
     await expect.poll(() => thumbnail.evaluate((img: HTMLImageElement) => img.currentSrc ? new URL(img.currentSrc).pathname : '')).toMatch(/-288\.(?:avif|webp)$/);
   }
-  await expect(page.locator('.cover-scene img')).toHaveAttribute('fetchpriority', 'high');
-  await expect.poll(() => page.locator('.cover-scene img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0 ? new URL(img.currentSrc).pathname : '')).toMatch(/campus-scene-phone-840\.(?:avif|webp)$/);
+  await expect(page.locator('#cover .scene-bg img')).toHaveAttribute('fetchpriority', 'high');
+  await expect.poll(() => page.locator('#cover .scene-bg img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0 ? new URL(img.currentSrc).pathname : '')).toMatch(/morning-cover-phone-bg-(480|720|1080)\.(?:avif|webp)$/);
   const photos = [
-    { selector: '.front-photo img', file: /ai-pupils-arriving-(480|800)\.(?:avif|webp)$/ },
-    { selector: '.food-pyramid-photo img', file: /nutrition-presentation-(384|480|640)\.(?:avif|webp)$/ },
+    { selector: '#arrival .scene-mid img', file: /front-steps-phone-mid-(480|720|1080)\.(?:avif|webp)$/ },
     { selector: '#school-film [data-video-src] img', file: /campus-spaces-poster-(480|640)\.(?:avif|webp)$/ },
   ];
   for (const photo of photos) {
