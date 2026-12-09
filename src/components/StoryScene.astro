@@ -85,7 +85,8 @@ const img = (layer: StoryLayer) => ({
   /* Every layer shares one oversized box, so at rest they line up exactly
      and the moving ones never show an edge. */
   .scene-layer { position: absolute; inset: -11% -2%; display: block; will-change: translate; }
-  .scene-layer img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
+  /* No loading tint: the middle and front layers are see-through. */
+  .scene .scene-layer img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); background: none; }
   .scene-mid { z-index: 2; }
   .scene-front { z-index: 4; pointer-events: none; }
   /* Shade only the lower part, where the chapter title sits, under the front layer. */
@@ -104,13 +105,13 @@ const img = (layer: StoryLayer) => ({
 
   .scene-cover-title {
     position: absolute; z-index: 1; margin: 0; color: var(--indigo-deep);
-    inset-inline-start: max(20px, 5vw); inset-block-start: clamp(1.25rem, 7vh, 4.5rem);
+    inset-inline-start: max(20px, 5vw); inset-block-start: clamp(1rem, 4.5vh, 3rem);
     font-family: var(--display); font-weight: 400; will-change: translate;
   }
   .scene-cover-lead, .scene-cover-word { display: block; }
   .scene-cover-lead { font-size: clamp(1.15rem, min(2.4vw, 4svh), 2.2rem); line-height: 1.2; color: var(--indigo); }
-  .scene-cover-word { font-size: clamp(3.4rem, min(11.5vw, 19svh), 11rem); line-height: .95; letter-spacing: -.02em; white-space: nowrap; }
-  :global(html[lang=hi]) .scene-cover-word { line-height: 1.15; font-size: clamp(3rem, min(10.5vw, 17svh), 10rem); }
+  .scene-cover-word { font-size: clamp(3.4rem, min(9vw, 14svh), 8.5rem); line-height: .95; letter-spacing: -.02em; white-space: nowrap; }
+  :global(html[lang=hi]) .scene-cover-word { line-height: 1.15; font-size: clamp(3rem, min(8.5vw, 13svh), 8rem); }
 
   .scene-note { display: grid; gap: 1.1rem 3rem; padding-block: clamp(1.6rem, 4vw, 3.2rem) clamp(2.2rem, 5vw, 4rem); }
   .scene-body { margin: 0; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.65; max-inline-size: 52ch; }
@@ -134,6 +135,9 @@ const img = (layer: StoryLayer) => ({
   @media (orientation: portrait) and (max-width: 900px) {
     .scene-frame { block-size: min(80svh, 160vw); }
     .scene-cover .scene-frame { block-size: min(calc(100svh - 64px), 170vw); }
+    /* The tall frame puts the neem tree right across the sky, so on phones
+       the title sits in front of every layer to stay readable. */
+    .scene-cover-title { z-index: 5; text-shadow: 0 1px 18px rgb(250 240 215 / .75); }
     .scene-cover-word { font-size: min(19vw, 12svh); }
     .scene-cover-lead { font-size: min(5.6vw, 3.4svh); }
     :global(html[lang=hi]) .scene-cover-word { font-size: min(17vw, 11svh); }
