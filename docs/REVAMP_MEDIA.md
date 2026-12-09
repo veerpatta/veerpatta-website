@@ -130,6 +130,13 @@ The following are marked `illustration: true` in the existing manifest and must 
 
 The manifest describes synthetic pupils and altered campus details in the AI hero images. AI images are excluded from the new film.
 
+### December 2026 Nano Banana 3 set (not yet published)
+
+Made with `gemini-nano-banana-3` on 9 December 2026. Provenance, edits and English/Hindi alt text are in `assets/media/masters/manifest.json`; full-size masters sit beside it. None is listed in `src/data/published-media.json`, so none is on the live site yet.
+
+- **Retouched photographs** – `amet-campus-terrace-clean`, `campus-front-clean`, `building-palm-clean`. Real 5 March 2026 photographs with only named defects repaired: bags and cut grass on the lawn, overhead wires, stained and peeling paint at the base. The AI edit was pasted back only inside those repair zones; every other pixel, including the whole building and sign, is the original. They show the real campus, but they are retouched. Say so if they are used as evidence of the campus condition.
+- **AI illustrations** – `ai-cricket-nets`, `ai-basketball-court` (sharper regenerations of the existing pictures) and `ai-pupils-arriving` (synthetic pupils on the real, cleaned front steps). Every size carries a visible "AI illustration" tag. Keep the tag. Keep these out of the documentary gallery and facilities lists, and use alt text that says they are illustrations.
+
 `assets/images/hero-main.png`, `assets/images/hero-popout.png` and `assets/media/gallery/academic/student-reading.jpg` lack reliable documentary provenance for this review. They should not be promoted into the authentic photo gallery. The reading image also displays an AI-style watermark.
 
 ## Content integrity and privacy
