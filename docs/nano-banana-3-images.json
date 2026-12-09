@@ -1,0 +1,107 @@
+{
+  "_comment": "Masters and provenance for the December 2026 Nano Banana 3 image set. Responsive WebP/AVIF sizes live in assets/media/photos/<id>-<width>.<ext>. None of these is in src/data/published-media.json yet, so nothing here is on the live site until someone adds it there. kind 'retouched-photo' = a real campus photograph whose listed defects were repaired with AI; every pixel outside the repair zones is the untouched original (verified: zero change). kind 'ai-illustration' = generated picture; each size carries a visible 'AI illustration' tag and must keep it.",
+  "model": "gemini-nano-banana-3 (Nano Banana 3) via gemini-api CLI, 9 Dec 2026",
+  "items": {
+    "amet-campus-terrace-clean": {
+      "kind": "retouched-photo",
+      "w": 1440,
+      "h": 1036,
+      "widths": [
+        640,
+        960,
+        1440
+      ],
+      "source": "assets/media/photos/amet-campus-terrace-1440.webp (campus shoot of 5 Mar 2026)",
+      "edit": "Removed school bags and the pile of cut grass from the front lawn. Only the lawn below the terrace wall was replaced.",
+      "alt": {
+        "en": "The school entrance and palms above the stone terraces and front lawn in Amet",
+        "hi": "आमेट में पत्थर की दीवारों और लॉन के ऊपर विद्यालय का प्रवेश द्वार और ताड़ के पेड़"
+      }
+    },
+    "campus-front-clean": {
+      "kind": "retouched-photo",
+      "w": 1600,
+      "h": 992,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "source": "assets/media/photos/campus-front-1600.webp (campus shoot of 5 Mar 2026)",
+      "edit": "Removed the overhead wires and the cable beside the sign; repainted the stained, peeling base of the building and the staircase side wall. Sign, windows, doors, steps and palms are the original pixels.",
+      "alt": {
+        "en": "Main entrance of the school with palm trees and the front staircase",
+        "hi": "विद्यालय का मुख्य प्रवेश द्वार, ताड़ के पेड़ और सामने की सीढ़ियाँ"
+      }
+    },
+    "building-palm-clean": {
+      "kind": "retouched-photo",
+      "w": 1200,
+      "h": 921,
+      "widths": [
+        480,
+        800,
+        1200
+      ],
+      "source": "assets/media/photos/building-palm-1200.webp (campus shoot of 5 Mar 2026)",
+      "edit": "Repainted the stained, peeling base of the building, plinth and step sides; tidied litter on the ground. Upper building, windows and palm are the original pixels.",
+      "alt": {
+        "en": "Front steps with railings and palm trees",
+        "hi": "रेलिंग वाली सामने की सीढ़ियाँ और ताड़ के पेड़"
+      }
+    },
+    "ai-cricket-nets": {
+      "kind": "ai-illustration",
+      "label": "AI illustration",
+      "w": 2456,
+      "h": 1664,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "source": "Regenerated from assets/media/photos/cricket-nets-800.webp as a sharper version of the same scene.",
+      "alt": {
+        "en": "AI illustration of the cricket practice nets beside the school building",
+        "hi": "विद्यालय भवन के पास क्रिकेट अभ्यास नेट का एआई चित्रण"
+      }
+    },
+    "ai-basketball-court": {
+      "kind": "ai-illustration",
+      "label": "AI illustration",
+      "w": 2948,
+      "h": 1376,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "source": "Regenerated from assets/media/photos/basketball-court-1200.webp as a sharper version of the same scene.",
+      "alt": {
+        "en": "AI illustration of the blue school basketball court with hoops at both ends",
+        "hi": "दोनों सिरों पर घेरों वाले विद्यालय के नीले बास्केटबॉल कोर्ट का एआई चित्रण"
+      }
+    },
+    "ai-pupils-arriving": {
+      "kind": "ai-illustration",
+      "label": "AI illustration",
+      "w": 2580,
+      "h": 1600,
+      "widths": [
+        480,
+        800,
+        1200,
+        1600
+      ],
+      "source": "Generated on top of campus-front-clean: the real entrance and front steps, with synthetic pupils added. The pupils are not real children of the school.",
+      "alt": {
+        "en": "AI illustration of pupils in white and navy uniforms arriving up the school's front steps",
+        "hi": "सफ़ेद और नेवी वर्दी में विद्यालय की सामने की सीढ़ियों से आते विद्यार्थियों का एआई चित्रण"
+      }
+    }
+  },
+  "_onSite": "On the site from Dec 2026: amet-campus-terrace-clean (also the home cover layers), campus-front-clean, building-palm-clean, ai-pupils-arriving. Not used: ai-cricket-nets and ai-basketball-court (AI redraws of real facilities; the basketball redraw shows a grey court, not the real blue one). Masters stay on branch images/ai-campus-cleanup-2026-12."
+}

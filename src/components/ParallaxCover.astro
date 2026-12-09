@@ -1,6 +1,6 @@
 ---
 // Layered cover for the home page, in the style of the nano-banana-parallax
-// skill but built only from the school's own photograph (amet-campus-terrace):
+// skill but built only from the school's own photograph (amet-campus-terrace-clean, the real photo with the lawn tidied):
 // the sky is a CSS gradient, and the building, the upper terrace and the
 // front wall are three cut-outs of that one real photo. The title sits
 // between the sky and the building, so the roof and tree tops pass in front
@@ -17,7 +17,7 @@ const set = (layer: string, kind: 'wide' | 'phone', format: 'avif' | 'webp') =>
 const phoneSizes = '104vw';
 const wideSizes = '104vw';
 const layers = [
-  { name: 'scene', lag: 0.22, drift: 4, alt: photos['amet-campus-terrace'].alt[lang] },
+  { name: 'scene', lag: 0.22, drift: 4, alt: photos['amet-campus-terrace-clean'].alt[lang] },
   { name: 'mid', lag: 0.1, drift: 9, alt: '' },
   { name: 'front', lag: 0, drift: 16, alt: '' },
 ];

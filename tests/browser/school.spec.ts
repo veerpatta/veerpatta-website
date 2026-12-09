@@ -72,7 +72,7 @@ test('high-density phones load the smaller homepage photographs', async ({ brows
   await expect(page.locator('.cover-scene img')).toHaveAttribute('fetchpriority', 'high');
   await expect.poll(() => page.locator('.cover-scene img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0 ? new URL(img.currentSrc).pathname : '')).toMatch(/campus-scene-phone-840\.(?:avif|webp)$/);
   const photos = [
-    { selector: '.front-photo img', file: /ai-circuit-classroom-(384|640|800)\.(?:avif|webp)$/ },
+    { selector: '.front-photo img', file: /ai-pupils-arriving-(480|800)\.(?:avif|webp)$/ },
     { selector: '.food-pyramid-photo img', file: /nutrition-presentation-(384|480|640)\.(?:avif|webp)$/ },
     { selector: '#school-film [data-video-src] img', file: /campus-spaces-poster-(480|640)\.(?:avif|webp)$/ },
   ];
