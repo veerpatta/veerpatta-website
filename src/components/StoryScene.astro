@@ -89,12 +89,12 @@ const img = (layer: StoryLayer) => ({
   .scene .scene-layer img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); background: none; }
   .scene-mid { z-index: 2; }
   .scene-front { z-index: 4; pointer-events: none; }
-  /* Shade only the lower part, where the chapter title sits, under the front layer. */
+  /* Shade only the lower part, where the chapter title sits, over every layer. */
   .scene:not(.scene-cover) .scene-frame::after {
-    content: ''; position: absolute; inset: auto 0 0; block-size: 55%; z-index: 3; pointer-events: none;
+    content: ''; position: absolute; inset: auto 0 0; block-size: 55%; z-index: 5; pointer-events: none;
     background: linear-gradient(to top, rgb(12 26 61 / .82), rgb(12 26 61 / .34) 55%, transparent);
   }
-  .scene-head { position: absolute; inset-inline: 0; inset-block-end: clamp(1.25rem, 4vw, 3.25rem); z-index: 5; margin-inline: auto; color: var(--limewash); }
+  .scene-head { position: absolute; inset-inline: 0; inset-block-end: clamp(1.25rem, 4vw, 3.25rem); z-index: 6; margin-inline: auto; color: var(--limewash); }
   .scene-when { font-size: .95rem; color: var(--marigold-soft); margin: 0 0 .35rem; }
   .scene-head h2 {
     font-family: var(--display); font-weight: 400; margin: 0; max-inline-size: 15ch;
@@ -137,7 +137,7 @@ const img = (layer: StoryLayer) => ({
     .scene-cover .scene-frame { block-size: min(calc(100svh - 64px), 170vw); }
     /* The tall frame puts the neem tree right across the sky, so on phones
        the title sits in front of every layer to stay readable. */
-    .scene-cover-title { z-index: 5; text-shadow: 0 1px 18px rgb(250 240 215 / .75); }
+    .scene-cover-title { z-index: 6; text-shadow: 0 1px 18px rgb(250 240 215 / .75); }
     .scene-cover-word { font-size: min(19vw, 12svh); }
     .scene-cover-lead { font-size: min(5.6vw, 3.4svh); }
     :global(html[lang=hi]) .scene-cover-word { font-size: min(17vw, 11svh); }
