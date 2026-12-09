@@ -1,0 +1,133 @@
+---
+// One chapter of the home page's "day at Veer Patta" story: a full-bleed
+// picture that drifts slower than the page, the chapter title set over it,
+// then a short note for parents with one next step.
+import Arrow from './Arrow.astro';
+import Photo from './Photo.astro';
+import { photos } from '../data/media';
+import { pick, type Lang } from '../data/site';
+
+interface Action { href: string; label: string; external?: boolean }
+interface Props {
+  id: string; lang: Lang;
+  when: string; title: string; body: string;
+  points?: string[]; action?: Action;
+  photo: string; focus?: string; tone?: 'day' | 'dusk';
+}
+const { id, lang, when, title, body, points = [], action, photo, focus, tone = 'day' } = Astro.props;
+const picture = photos[photo];
+if (!picture) throw new Error(`Unknown scene photograph: ${photo}`);
+const ai = Boolean(picture.illustration);
+const caption = picture.illustration?.[lang];
+---
+<section class:list={['scene', `scene-${tone}`]} id={id} aria-labelledby={`${id}-title`} data-scene>
+  <div class="scene-frame" style={focus ? `--focus:${focus}` : undefined}>
+    <div class="scene-plate" data-scene-lag="0.18">
+      <Photo id={photo} {lang} phoneMaxWidth={800} sizes="100vw" />
+    </div>
+    <div class="scene-head wrap">
+      <p class="scene-when">{when}</p>
+      <h2 id={`${id}-title`}>{title}</h2>
+    </div>
+    {ai && <p class="scene-ai"><strong>{pick(lang, 'AI illustration', 'एआई से बनाया गया चित्र')}</strong>{caption && <span>{caption}</span>}</p>}
+  </div>
+  <div class="scene-note wrap">
+    <p class="scene-body">{body}</p>
+    {points.length > 0 && <ul class="scene-points">{points.map(point => <li>{point}</li>)}</ul>}
+    {action && <a class="scene-action" href={action.href} {...(action.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{action.label}<span aria-hidden="true"><Arrow/></span></a>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .scene { background: var(--limewash); color: var(--ink); }
+  .scene-frame {
+    position: relative; overflow: hidden; isolation: isolate;
+    block-size: min(86svh, 60vw); min-block-size: 360px;
+    background: var(--indigo-deep);
+  }
+  .scene-plate { position: absolute; inset: -9% 0; will-change: translate; }
+  .scene-plate :global(picture), .scene-plate :global(img) { display: block; inline-size: 100%; block-size: 100%; }
+  .scene-plate :global(img) { object-fit: cover; object-position: var(--focus, 50% 50%); }
+  /* Shade only the lower third, where the title sits. */
+  .scene-frame::after {
+    content: ''; position: absolute; inset: auto 0 0; block-size: 58%; z-index: 1; pointer-events: none;
+    background: linear-gradient(to top, rgb(12 26 61 / .84), rgb(12 26 61 / .38) 55%, transparent);
+  }
+  .scene-dusk .scene-frame::after { block-size: 100%; background: linear-gradient(to top, rgb(12 26 61 / .9), rgb(31 63 143 / .35) 60%, rgb(232 163 23 / .12)); }
+  .scene-head { position: absolute; inset-inline: 0; inset-block-end: clamp(1.25rem, 4vw, 3.25rem); z-index: 2; margin-inline: auto; color: var(--limewash); }
+  .scene-when { font-size: .95rem; color: var(--marigold-soft); margin: 0 0 .35rem; }
+  .scene-head h2 {
+    font-family: var(--display); font-weight: 400; margin: 0; max-inline-size: 15ch;
+    font-size: clamp(2.5rem, 7.4vw, 6.4rem); line-height: .98; letter-spacing: -.01em;
+    text-wrap: balance; text-shadow: 0 2px 24px rgb(12 26 61 / .45);
+  }
+  :global(html[lang=hi]) .scene-head h2 { font-family: var(--display); line-height: 1.12; font-size: clamp(2.3rem, 6.6vw, 5.8rem); }
+  .scene-ai {
+    position: absolute; z-index: 2; inset-block-start: .9rem; inset-inline-end: .9rem; margin: 0;
+    display: flex; gap: .5rem; align-items: baseline; max-inline-size: min(26rem, calc(100% - 1.8rem));
+    padding: .35rem .7rem; border-radius: 4px; background: rgb(250 250 246 / .9); color: var(--ink); font-size: .78rem; line-height: 1.35;
+  }
+  .scene-ai strong { white-space: nowrap; color: var(--indigo); }
+  .scene-note {
+    display: grid; gap: 1.1rem 3rem; padding-block: clamp(1.6rem, 4vw, 3.2rem) clamp(2.2rem, 5vw, 4rem);
+  }
+  .scene-body { margin: 0; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.65; max-inline-size: 52ch; }
+  :global(html[lang=hi]) .scene-body { line-height: 1.85; }
+  .scene-points { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; align-content: start; }
+  .scene-points li { padding: .45rem .8rem; border: 1px solid var(--stone); border-radius: 999px; font-size: .9rem; background: #fff; }
+  .scene-action {
+    justify-self: start; display: inline-flex; align-items: center; gap: .6rem; min-block-size: 48px;
+    padding: .7rem 1.15rem; border-radius: 6px; background: var(--indigo); color: #fff; font-weight: 650;
+    transition: background .2s, transform .15s;
+  }
+  .scene-action:hover { background: var(--indigo-deep); }
+  .scene-action:active { transform: scale(.97); }
+  .scene-action:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+  @media (min-width: 900px) {
+    .scene-note { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+    .scene-points { grid-column: 2; grid-row: 1; }
+    .scene-action { grid-column: 1; }
+    .scene-note > :global(:not(.scene-body):not(.scene-points):not(.scene-action)) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 599px) {
+    .scene-frame { block-size: min(78svh, 135vw); }
+    .scene-ai span { display: none; }
+  }
+</style>
+
+<script>
+  // The picture drifts at a fraction of the scroll speed while its frame is on
+  // screen. One listener serves every scene and runs only while one is visible.
+  const scenes = [...document.querySelectorAll<HTMLElement>('[data-scene]')];
+  if (scenes.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const plates = scenes.map(scene => ({
+      frame: scene.querySelector<HTMLElement>('.scene-frame')!,
+      plate: scene.querySelector<HTMLElement>('[data-scene-lag]')!,
+    })).filter(item => item.frame && item.plate);
+    const shown = new Set<HTMLElement>();
+    let queued = false;
+    const draw = () => {
+      queued = false;
+      const view = innerHeight;
+      for (const { frame, plate } of plates) {
+        if (!shown.has(frame)) continue;
+        const box = frame.getBoundingClientRect();
+        // -1 when the frame enters at the bottom, +1 when it leaves at the top.
+        const p = ((view - box.top) / (view + box.height)) * 2 - 1;
+        const lag = Number(plate.dataset.sceneLag);
+        plate.style.translate = `0 ${(p * box.height * lag * 0.5).toFixed(1)}px`;
+      }
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    const watch = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const frame = entry.target as HTMLElement;
+        if (entry.isIntersecting) shown.add(frame); else shown.delete(frame);
+      }
+      if (shown.size) { addEventListener('scroll', queue, { passive: true }); queue(); }
+      else removeEventListener('scroll', queue);
+    });
+    plates.forEach(({ frame }) => watch.observe(frame));
+  }
+</script>

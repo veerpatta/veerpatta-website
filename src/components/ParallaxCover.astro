@@ -90,16 +90,17 @@ const layers = [
   .cover-tag {
     font: 400 clamp(1.1rem, min(2.6vw, 4.4svh), 2.35rem)/1.2 var(--serif);
     letter-spacing: -.01em;
-    color: var(--blue, #125784);
+    color: var(--indigo, #1f3f8f);
     margin-bottom: .1em;
   }
   .cover-word {
-    font: 400 clamp(3.2rem, min(11vw, 17svh), 10.5rem)/.92 var(--serif);
-    letter-spacing: -.045em;
+    font: 400 clamp(3.2rem, min(11vw, 17svh), 10.5rem)/.95 var(--display);
+    letter-spacing: -.02em;
+    color: var(--indigo-deep);
     white-space: nowrap;
   }
   :global(html[lang=hi]) .cover-tag { font-family: var(--heading-hi); letter-spacing: 0; }
-  :global(html[lang=hi]) .cover-word { font-family: var(--heading-hi); font-weight: 700; letter-spacing: 0; line-height: 1.12; font-size: clamp(2.9rem, min(10vw, 15svh), 9.5rem); }
+  :global(html[lang=hi]) .cover-word { font-family: var(--display); font-weight: 400; letter-spacing: 0; line-height: 1.12; font-size: clamp(2.9rem, min(10vw, 15svh), 9.5rem); }
 
   @media (max-width: 599px) {
     .cover { --roof: 28%; height: min(74svh, 150vw); }
