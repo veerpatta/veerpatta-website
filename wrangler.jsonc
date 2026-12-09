@@ -24,7 +24,7 @@
     "binding": "ASSETS",
 
     // Only video goes through worker.js. Everything else never invokes it.
-    "run_worker_first": ["/assets/media/videos/*"],
+    "run_worker_first": ["/assets/media/videos/*", "/__nb/*"],
 
     // Serve the nearest 404.html with a real 404 status. Without this a
     // missing page returns 404 with no body; "single-page-application" would
