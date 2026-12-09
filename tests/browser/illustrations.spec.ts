@@ -17,7 +17,7 @@ for (const lang of ['en', 'hi'] as const) {
       await expect.poll(() => placement.locator('img').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
     }
     await page.goto(`/${lang}/gallery/#illustrations`);
-    await expect(page.locator('#illustrations [data-illustration]')).toHaveCount(11);
+    await expect(page.locator('#illustrations [data-illustration]')).toHaveCount(13);
     await expect(page.locator('#illustrations [data-gallery-category]')).toHaveCount(0);
     await expect(page.locator('#photos [data-illustration]')).toHaveCount(0);
   });
