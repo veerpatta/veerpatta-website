@@ -238,6 +238,10 @@ a.inside-contact__number { text-decoration: underline; text-decoration-thickness
 .visit-guide__note p { color: var(--inside-muted); margin-block-start: .65rem; max-width: 52ch; }
 .visit-guide__note .inside-link { margin-block-start: .35rem; }
 .visit-guide__photo img { aspect-ratio: 1.35; }
+.society-note > p { margin-block-start: .65rem; max-width: 52ch; }
+.society-note address { display: grid; gap: .13rem; font-style: normal; line-height: 1.6; margin: .75rem 0 0; }
+.society-note address a { text-decoration: underline; text-underline-offset: .22em; }
+.visit-guide__note .society-note > p { color: var(--inside-muted); }
 
 .inside-reading { max-width: 56rem; }
 .inside-faq-group + .inside-faq-group, .inside-policy section + section { margin-block-start: clamp(2.5rem, 5vw, 4rem); }

@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Society name (2026-12-11)**: the footer on every page, the About page and the Contact page now say the school is run by Rani Heer Kanwar Shikshan Sansthan, Rajmahal, Amet, Rajsamand, Rajasthan 313332, with the office phone. Hindi pages show the Hindi name and keep the registered English name beside it. The name is written exactly as registered (the old Jekyll copies said "Trust"), because Meta's business verification matches it against the site
 - **Speed pass (2026-11-25)**:
   - Built CSS and JS under `/_astro/` (hashed names) are cached for a year; the logo and icons, and the school film clips, for a month like the photos. Before, every repeat visit re-checked them
   - The small per-page stylesheet and the site script are now inside each page, so a first visit on a slow connection waits for one CSS file instead of three files
