@@ -1,0 +1,21 @@
+---
+// Names the registered society that runs the school, with its address and the office phone.
+// Shown on About and Contact; the footer carries the same line on every page. The English name stays on Hindi pages
+// too, so the registered name reads exactly as written wherever someone checks it.
+import { pick, site, type Lang } from '../data/site';
+
+interface Props { lang: Lang; heading?: 'h2' | 'h3' }
+const { lang, heading = 'h2' } = Astro.props;
+const t = (en: string, hi: string) => pick(lang, en, hi);
+const Heading = heading;
+---
+<div class="society-note">
+  <Heading id={`society-${heading}`}>{t('Who runs the school', 'विद्यालय का संचालन')}</Heading>
+  <p>{t(`${site.fullName} is run by ${site.society}.`, `श्री वीर पत्ता सीनियर सेकेंडरी स्कूल का संचालन ${site.societyHi} करता है।`)}</p>
+  <address>
+    <strong lang="en">{site.society}</strong>
+    {lang === 'hi' && <span>{site.societyHi}</span>}
+    <span>{t(site.societyAddress, site.societyAddressHi)}</span>
+    <span>{t('Phone', 'फ़ोन')}: <a dir="ltr" href={'tel:' + site.phone}>{site.phoneDisplay}</a></span>
+  </address>
+</div>

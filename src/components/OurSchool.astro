@@ -2,6 +2,7 @@
 import Arrow from './Arrow.astro';
 import { pathFor, pick, type Lang } from '../data/site';
 import Photo from './Photo.astro';
+import SocietyNote from './SocietyNote.astro';
 import VideoCard from './VideoCard.astro';
 
 interface Props { lang: Lang }
@@ -67,5 +68,11 @@ const pupilStories = [
       </a>
     </div>
     <VideoCard id="campus-spaces" lang={lang} large />
+  </div>
+</section>
+
+<section class="inside-section" id="society" aria-labelledby="society-h2">
+  <div class="wrap inside-reading">
+    <SocietyNote {lang} />
   </div>
 </section>

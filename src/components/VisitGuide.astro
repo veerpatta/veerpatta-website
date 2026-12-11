@@ -2,6 +2,7 @@
 import Arrow from './Arrow.astro';
 import { pathFor, pick, site, type Lang } from '../data/site';
 import Photo from './Photo.astro';
+import SocietyNote from './SocietyNote.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -25,6 +26,9 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
         <a class="inside-link" href={pathFor(lang, 'gallery') + '?category=campus#photos'}>
           {t('See the campus in photographs', 'तस्वीरों में परिसर देखें')}<span aria-hidden="true"><Arrow/></span>
         </a>
+      </div>
+      <div class="visit-guide__note" id="society">
+        <SocietyNote {lang} heading="h3" />
       </div>
     </div>
     <figure class="inside-figure visit-guide__photo">

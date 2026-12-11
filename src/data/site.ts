@@ -14,6 +14,12 @@ export const site = {
   whatsapp: '+918302207823', whatsappDisplay: '+91 83022 07823',
   address: 'Opp. Mela Ground, Amet, Rajasthan 313332',
   addressHi: 'मेला ग्राउंड के सामने, आमेट, राजस्थान 313332',
+  // The registered society that runs the school. Meta's business verification matches this name and address against
+  // the site, so keep the English name exactly as registered: no "Trust", no abbreviation.
+  society: 'Rani Heer Kanwar Shikshan Sansthan',
+  societyHi: 'रानी हीर कंवर शिक्षण संस्थान',
+  societyAddress: 'Rajmahal, Amet, Rajsamand, Rajasthan 313332',
+  societyAddressHi: 'राजमहल, आमेट, राजसमंद, राजस्थान 313332',
   maps: 'https://maps.google.com/?q=Shri+Veer+Patta+Senior+Secondary+School+Amet+Rajasthan',
   url: 'https://vpps.co.in',
   release: 'amet-families-20261127'
