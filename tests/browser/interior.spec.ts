@@ -30,7 +30,10 @@ for (const lang of ['en','hi']) {
   await expect(page.locator('[data-gallery-filter=sports]')).toHaveAttribute('aria-pressed','true');
   await expect(page.locator('[data-gallery-category=academic]').first()).toBeHidden();
   await page.locator('main a[href$="/contact/#visit"]').click();
-  await expect(page.locator('#visit address')).toBeVisible();
+  const campus = page.locator('#visit #visit-title + address');
+  await expect(campus).toBeVisible();
+  await expect(campus).toContainText('313332');
+  await expect(page.locator('#visit #society address')).toContainText('Rani Heer Kanwar Shikshan Sansthan');
   await expect(page.locator('#visit a[href^="https://maps.google.com/"]')).toHaveAttribute('rel',/noopener/);
   await expect(page.locator('main a[href^="tel:"]').first()).toHaveAttribute('href','tel:+917976199548');
   // Admissions go to the school's WhatsApp (the hub number), never the call number.

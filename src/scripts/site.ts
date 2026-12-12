@@ -60,6 +60,9 @@ for (const trigger of document.querySelectorAll<HTMLAnchorElement>('[data-photo-
     const img = photoDialog.querySelector('img');
     const caption = photoDialog.querySelector('figcaption');
     if (img) {
+      const modern = photoDialog.querySelector('source');
+      if (modern && trigger.dataset.photoAvif) modern.srcset = trigger.dataset.photoAvif;
+      else modern?.removeAttribute('srcset');
       img.src = trigger.href;
       img.alt = trigger.dataset.photoCaption || '';
     }

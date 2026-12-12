@@ -77,7 +77,7 @@ const albumIds = [
       {albumIds.map(id => {
         const photo = photos[id];
         return <figure class="album-print" data-gallery-category={photo.gallery}>
-          <a href={photoUrl(id, photo.w)} data-photo-open data-photo-caption={photo.alt[lang]}>
+          <a href={photoUrl(id, photo.w)} data-photo-open data-photo-avif={photoUrl(id, photo.w, 'avif')} data-photo-caption={photo.alt[lang]}>
             <Photo id={id} lang={lang} phoneMaxWidth={640} sizes="(min-width: 1400px) 400px, (min-width: 980px) 30vw, (min-width: 580px) 45vw, 92vw"/>
             <span class="album-enlarge" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2h5v5M14 2 8.5 7.5M7 14H2V9m0 5 5.5-5.5"/></svg>
@@ -151,8 +151,12 @@ const albumIds = [
   .album-grid { display:grid; gap:1.7rem clamp(1rem,2.5vw,2.25rem); margin-top:1.4rem; padding-top:1.45rem; border-top:1px solid var(--line); }
   .album-print { margin:0; min-width:0; }
   .album-print a { position:relative; display:block; background:var(--cream); }
-  .album-print :global(picture) { display:block; }
-  .album-print :global(img) { width:100%; height:auto; aspect-ratio:1.55; object-fit:cover; display:block; }
+  .album-print :global(picture) { display:block; height:auto; }
+  .album-print :global(img) { width:100%; height:auto; max-height:74svh; display:block; object-fit:contain; object-position:center!important; }
+  @media (min-width:580px) {
+    .album-print :global(img) { aspect-ratio:3/2; }
+    .album-print a { background:#f1ede4; }
+  }
   .album-enlarge { position:absolute; right:.5rem; bottom:.5rem; padding:.4rem; display:grid; place-items:center; color:white; background:#172e40d9; border-radius:50%; }
   .album-print figcaption { font-size:.88rem; line-height:1.5; color:var(--ink); margin-top:.55rem; }
   .album-films { background:var(--cream); }

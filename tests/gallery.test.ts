@@ -32,21 +32,23 @@ test('public photo files exactly match the reviewed responsive catalogue', () =>
   assert.deepEqual(readdirSync(join(root, '_site/assets/media/photos')).sort(), expected.sort());
   assert.ok(!expected.some(name => /^(hero-exhibition-|early-years-track-|learning-exhibition-|staff-team-)/.test(name)));
   for (const [id, photo] of Object.entries(photos)) {
+    assert.deepEqual(photo.avifWidths, photo.widths, id);
     assert.equal(Boolean(photo.illustration), id.startsWith('ai-'), id);
     if (photo.illustration) {
       assert.ok(photo.illustration.en && photo.illustration.hi, id);
       assert.equal(photo.gallery, undefined, id);
-      assert.deepEqual(photo.avifWidths, photo.widths, id);
     }
   }
   assert.deepEqual(readdirSync(join(root, '_site/assets/media')).sort(), ['photos', 'story', 'videos']);
-  // Home story: the bg, mid and front layers of each scene's wide and phone
-  // frames at the manifest's widths. The flat "full" pictures are not published.
+  // Publish only composited frames and a single lightweight thumbnail per chapter.
   const story = JSON.parse(readFileSync(join(root, 'assets/media/story/manifest.json'), 'utf8'));
-  const layers = Object.entries(story.scenes).flatMap(([scene, info]: [string, any]) =>
-    (['desk', 'phone'] as const).flatMap(frame => ['bg', 'mid', 'front'].flatMap(layer =>
-      (info[frame].widths as number[]).flatMap(width => ['avif', 'webp'].map(format => `${scene}-${frame}-${layer}-${width}.${format}`)))));
-  assert.deepEqual(readdirSync(join(root, '_site/assets/media/story')).sort(), layers.sort());
+  const frames = Object.entries(story.scenes).flatMap(([scene, info]: [string, any]) => [
+    scene + '-desk-full-192.webp',
+    ...(['desk', 'phone'] as const).flatMap(frame =>
+      (info[frame].widths as number[]).flatMap(width => ['avif', 'webp'].map(format =>
+        [scene, frame, 'full', width].join('-') + '.' + format))),
+  ]);
+  assert.deepEqual(readdirSync(join(root, '_site/assets/media/story')).sort(), frames.sort());
 });
 
 test('public films contain their described bilingual VTT tracks and accurate mobile download sizes', () => {

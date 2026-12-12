@@ -15,12 +15,14 @@ for (const file of ['vpps-emblem-144.webp', 'vpps-emblem-48.png', 'vpps-emblem-w
                     'school-logo-120.webp', 'school-logo-240.webp', 'school-mark-48.png']) {
   copy('images/' + file);
 }
-// Home page story scenes (src/components/StoryScene.astro): the three
-// moving layers of each frame. The flat "full" pictures stay in the repo only.
+// The chapter strip uses tiny previews and one finished picture per visible scene.
 const story = JSON.parse(readFileSync(join(root, 'assets/media/story/manifest.json'), 'utf8'));
 for (const [scene, info] of Object.entries(story.scenes)) {
-  for (const frame of ['desk', 'phone']) for (const layer of ['bg', 'mid', 'front']) {
-    for (const width of info[frame].widths) for (const format of ['avif', 'webp']) copy(`media/story/${scene}-${frame}-${layer}-${width}.${format}`);
+  copy(`media/story/${scene}-desk-full-192.webp`);
+  for (const frame of ['desk', 'phone']) {
+    for (const width of info[frame].widths) for (const format of ['avif','webp']) {
+      copy(`media/story/${scene}-${frame}-full-${width}.${format}`);
+    }
   }
 }
 for (const [id, photo] of Object.entries(catalogue.photos)) {

@@ -79,7 +79,7 @@ const shareImage = site.url + photoUrl(shareId, share.w);
    <a class="mobile-whatsapp" href={admissionWhatsApp(lang)} target="_blank" rel="noopener noreferrer" data-whatsapp-enquiry aria-label={pick(lang,'WhatsApp enquiry','WhatsApp पर पूछें')}><WhatsAppIcon size={17} />WhatsApp</a>
    <a class="mobile-call" href={'tel:'+site.phone}>{pick(lang,'Call school','फ़ोन करें')}</a>
   </nav>
-  <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-dialog-caption"><button type="button" class="dialog-close" data-dialog-close aria-label={pick(lang,'Close photo','तस्वीर बंद करें')}>×</button><figure><img id="photo-dialog-image" alt="" width="1200" height="900" /><figcaption id="photo-dialog-caption"></figcaption></figure></dialog>
+  <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-dialog-caption"><button type="button" class="dialog-close" data-dialog-close aria-label={pick(lang,'Close photo','तस्वीर बंद करें')}>×</button><figure><picture><source type="image/avif" /><img id="photo-dialog-image" alt="" width="1200" height="900" /></picture><figcaption id="photo-dialog-caption"></figcaption></figure></dialog>
   <script>import '../scripts/site.ts';import '../scripts/navigation-pending';</script>
  </body>
 </html>

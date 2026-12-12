@@ -1,5 +1,5 @@
 {
-  "_comment": "'A day at Veer Patta' parallax story, AI illustrations made with Nano Banana 3 on real campus photos (9 Dec 2026). Files: <scene>-<desk|phone>-<layer>-<width>.{webp,avif}. Layers, back to front: bg (opaque, people and foreground removed), mid (transparent: the people or terrace), front (transparent: the close foreground). full = the finished flat picture for no-motion / reduced-motion. bg + mid + front re-compose to full. The 'AI illustration' tag is drawn into full and front; front stays on top, so the tag shows in every state. Not yet used by any page.",
+  "_comment": "A day at Veer Patta. Illustrations based on campus photographs, created with Nano Banana 3 on 9 December 2026. All 12 complete phone and desktop frames were retouched on 12 December 2026 with gemini-nano-banana-3. Home uses complete frames and small desktop previews. Files named bg, mid and front are the original 9 December source layers and are not deployed. New frames carry an AI illustration label, with a separate localized caption over crops.",
   "scenes": {
     "morning-cover": {
       "order": 1,

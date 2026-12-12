@@ -1,0 +1,221 @@
+---
+import Photo from './Photo.astro';
+import { photos, photoUrl } from '../data/media';
+import Arrow from './Arrow.astro';
+import { pick, pathFor, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const {lang} = Astro.props;
+const t = (en:string, hi:string) => pick(lang,en,hi);
+const photoId='exhibition-pupils-amet';
+const documentary=photos[photoId];
+const results = [{grade:10, count:29},{grade:12, count:33}];
+const projectUrl = pathFor(lang,'academics')+'#exhibitions';
+---
+<section class="exhibition-lead" id="cover" aria-labelledby="cover-title">
+  <div class="paper">
+    <div class="heading">
+      <p class="kicker">
+        <a href={photoUrl(photoId,documentary.w)} data-photo-open
+          data-photo-avif={photoUrl(photoId,documentary.w,'avif')} data-photo-caption={documentary.alt[lang]}
+          aria-label={t('See the photograph from the Amet learning exhibition','आमेट की शैक्षिक प्रदर्शनी की असली तस्वीर देखें')}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true">
+            <path d="M3 6.5h4l2-3h6l2 3h4a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 21 20.5H3A1.5 1.5 0 0 1 1.5 19V8A1.5 1.5 0 0 1 3 6.5Z"/>
+            <circle cx="12" cy="13" r="4.25"/>
+          </svg>
+          {t('Amet · Exhibition photo','आमेट · प्रदर्शनी की तस्वीर')}
+        </a>
+      </p>
+      <h1 id="cover-title">{t('Today, the','आज बच्चे')} <br/><em>{t('children teach.','सिखाएँगे।')}
+        <svg viewBox="0 0 180 16" fill="none" stroke="#efa922" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 11Q87-2 177 7Q99 4 23 14"/>
+        </svg>
+      </em></h1>
+    </div>
+    <figure class="keepsake" data-cover-illustration>
+      <Photo id="ai-angle-wheel" {lang} eager phoneMaxWidth={800}
+        sizes="(min-width: 1600px) 748px, (min-width: 760px) 45vw, (min-width: 560px) 464px, 82vw" />
+      <span class="tape" aria-hidden="true"></span>
+      <svg aria-hidden="true" class="rays" viewBox="0 0 81 65" fill="none" stroke="#b23b24" stroke-width="5.4" stroke-linecap="round">
+        <path d="M10 31 15 6m11 33L51 8M40 52l32-11"/>
+      </svg>
+      <svg class="set-square" aria-hidden="true" viewBox="0 0 115 98" fill="none" stroke="#18345c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path fill="#ffd868" fill-rule="evenodd" d="M9 7 108 89H7ZM24 40l41 34H23Z"/><path d="M8 9 7 90h99M13 26h5m-5 8h3m-3 8h5m-5 8h3m-3 8h5m-5 8h3m-3 8h5M22 84v-4m9 4v-6m9 6v-4m9 4v-6m9 6v-4m9 4v-6m9 6v-4m9 4v-6" stroke-width="1.55"/></svg>
+      <figcaption>
+        <span>{t('Geometry · Amet','ज्यामिति · आमेट')}</span>
+        <a href={projectUrl} data-angle-open aria-label={t('Try the pupils’ angle wheel','बच्चों का बनाया कोण का पहिया घुमाएँ')}>
+          {t('Try it','आज़माएँ')}<Arrow direction="up-right"/>
+        </a>
+      </figcaption>
+    </figure>
+    <div class="description">
+      <p>{t('Parents turn the wheel. Pupils explain how to measure the angle.','माता-पिता पहिया घुमाते हैं। बच्चे समझाते हैं कि कोण कैसे मापते हैं।')}</p>
+      <div class="actions">
+        <a class="primary" href="#stages">{t('Explore classes','कक्षा चुनें')} <Arrow/></a>
+        <a href={pathFor(lang,'contact')+'#visit'}>{t('Plan a visit','स्कूल आइए')} <Arrow direction="up-right"/></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="report" aria-label={t('RBSE 2026 results','बोर्ड परीक्षा परिणाम 2026')}>
+ <div class="report-row">
+   <h2>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M7 3h10v5q0 7-5 7T7 8V3Zm-.5 2H3v1q0 5 5 5.5M17.5 5H21v1q0 5-5 5.5M12 15v5M8 21h8"/></svg>
+    {t('RBSE 2026 results','बोर्ड परिणाम 2026')}
+   </h2>
+   {results.map(({grade,count})=>
+     <p><span class="score">{count}<i>/</i>{count}</span><span>{t('Class','कक्षा')} {grade}<br/>{t('passed','उत्तीर्ण')}</span></p>
+   )}
+   <a href={pathFor(lang,'academics')+'#results'}>{t('See full results','पूरे परिणाम')} <Arrow direction="up-right"/></a>
+ </div>
+</section>
+<dialog class="angle-activity" id="angle-activity" aria-labelledby="angle-heading">
+  <div class="wheel-head">
+    <strong>{t('Veer Patta · Geometry','वीर पत्ता · ज्यामिति')}</strong>
+    <button type="button" data-dialog-close aria-label={t('Close','बंद करें')}>×</button>
+  </div>
+  <h2 id="angle-heading">{t('Find a right angle.','समकोण बनाइए।')}</h2>
+  <p>{t('Can you turn the red pointer to match the corner of your notebook?','लाल सुई घुमाकर अपनी कॉपी के कोने जैसा कोण बनाइए।')}</p>
+  <div class="wheel">
+    <svg viewBox="0 0 320 160" aria-hidden="true">
+      <path d="M25 145a135 135 0 0 1 270 0Z" fill="#fff4cc" stroke="#142e54" stroke-width="2"/>
+      {Array.from({length:19},(_,i)=>
+        <path d={`M295 145h-${i%3===0?17:9}`} transform={`rotate(-${i*10} 160 145)`} stroke="#193658" stroke-width="1.8"/>
+      )}
+      <path d="M160 145H296" stroke="#162a52" stroke-width="5"/>
+      <path data-pointer d="M160 145h119l-13-7m13 7-13 7" stroke="#be3e25" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-45 160 145)"/>
+      <circle cx="160" cy="145" r="6" fill="#142e54"/>
+    </svg>
+    <label for="angle">{t('Turn the pointer','सुई घुमाएँ')}<output for="angle">45°</output></label>
+    <input type="range" min="0" max="180" value="45" step="5" id="angle"/>
+    <p data-feedback role="status"
+      data-smaller={t('Open the angle a little more.','कोण को थोड़ा और बढ़ाइए।')}
+      data-larger={t('Bring the pointer back a little.','सुई को थोड़ा पीछे घुमाइए।')}
+      data-right={t('Exactly! A right angle measures 90°.','बिल्कुल सही! समकोण 90° का होता है।')}>{t('Open the angle a little more.','कोण को थोड़ा और बढ़ाइए।')}</p>
+  </div>
+  <a class="primary" href={projectUrl}>{t('See the projects','प्रोजेक्ट देखें')} <Arrow/></a>
+</dialog>
+<script>
+ const opener = document.querySelector<HTMLAnchorElement>('[data-angle-open]');
+ const activity = document.querySelector<HTMLDialogElement>('#angle-activity');
+ if (opener && activity && typeof activity.showModal === 'function') {
+   const range = activity.querySelector<HTMLInputElement>('#angle')!;
+   const output = activity.querySelector('output')!;
+   const pointer = activity.querySelector('[data-pointer]')!;
+   const feedback = activity.querySelector<HTMLElement>('[data-feedback]')!;
+   const update = () => {
+     const angle = range.valueAsNumber;
+     pointer.setAttribute('transform', `rotate(-${angle} 160 145)`);
+     output.value = `${angle}°`;
+     range.setAttribute('aria-valuetext', output.value);
+     feedback.textContent = feedback.dataset[angle === 90 ? 'right' : angle < 90 ? 'smaller' : 'larger']!;
+   };
+   opener.addEventListener('click', event => {
+     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+     event.preventDefault();
+     range.value = '45';
+     update();
+     activity.showModal();
+     range.focus({preventScroll:true});
+   });
+   range.addEventListener('input',update);
+   activity.addEventListener('close',()=>opener.focus({preventScroll:true}));
+ }
+</script>
+<style>
+ @font-face{font-family:'Exhibition';src:url('../fonts/dm-serif-display-latin-400-normal.woff2') format('woff2');font-display:swap}
+ @font-face{font-family:'Exhibition';src:url('../fonts/dm-serif-display-latin-400-italic.woff2') format('woff2');font-style:italic;font-display:swap}
+ @font-face{font-family:'Notebook';src:url('../fonts/caveat-latin-600-normal.woff2') format('woff2');font-weight:600;font-display:swap}
+ .exhibition-lead{isolation:isolate;overflow:hidden;position:relative;background:radial-gradient(ellipse at 72% 42%,#f9eacb,transparent 57%),#fcf8ee;color:#112c53}
+ .paper,.report-row{width:min(89%,1470px);margin-inline:auto}
+ .paper{display:grid;grid-template-columns:45fr 55fr;grid-template-rows:1fr auto auto 1fr;align-items:center;padding-block:clamp(60px,5.2vw,104px)}
+ .heading{grid-column:1;grid-row:2;z-index:1}
+ .kicker{display:flex;align-items:center;gap:.65rem;font-size:clamp(.65rem,.82vw,.81rem);letter-spacing:.15em;font-weight:750;text-transform:uppercase;color:#ac341f;margin-bottom:1.35rem}
+ .kicker a{display:inline-flex;gap:.55rem;align-items:center;min-height:44px;margin-block:-12px}
+ .kicker a:hover{text-decoration:underline;text-underline-offset:.28em}
+ .kicker::before{content:"";width:2rem;height:2px;background:currentColor}
+ .heading h1{font:400 min(6.34vw,105px)/1 'Exhibition',var(--heading-hi);letter-spacing:-.05em;color:#112c53}
+ .heading h1 em{display:inline-block;color:#b73f26;position:relative}
+ .heading h1 svg{position:absolute;width:46%;right:1%;bottom:-.13em;transform:rotate(-2deg)}
+ .description{grid-column:1;grid-row:3;z-index:1}
+ .description p{font-size:clamp(1rem,1.32vw,1.3rem);margin:1.8rem 0;max-width:min(91%,425px);text-wrap:balance;color:#364661;line-height:1.52}
+ .actions,.actions a,.report a,.primary{display:flex;align-items:center;gap:.65rem;font-weight:680;min-height:44px}
+ .actions{gap:clamp(15px,2.25vw,40px);font-size:clamp(.84rem,1.15vw,1.04rem);flex-wrap:wrap}
+ .primary{width:fit-content;color:white;background:#112c53;padding:.85rem 1.5rem;border-radius:60px}
+ .primary:hover{background:#1d4476}
+ .actions a:not(.primary):hover,.report a:hover{text-decoration:underline;text-underline-offset:5px}
+ .keepsake{position:relative;grid-row:1/5;grid-column:2;transform:rotate(2.35deg);background:#fffef9;padding:clamp(8px,.88vw,14px);box-shadow:0 3px 4px #493a2314,0 18px 40px #573d1d25;margin:0 1.7% 0 4%;transition:transform .3s}
+ .keepsake:focus-within,.keepsake:has(a:hover){transform:rotate(.7deg) translateY(-3px)}
+ .keepsake :global(.modern-photo){height:auto}
+ .keepsake :global(img){width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+ .keepsake figcaption{display:flex;align-items:center;justify-content:space-between;font:600 clamp(20px,1.9vw,31px)/1.2 'Notebook',var(--sans);padding:1.45% 2% 0;color:#193359}
+ .keepsake figcaption span{margin-left:11%}
+ .keepsake figcaption a{display:flex;align-items:center;gap:.32rem;font:700 clamp(13px,1.15vw,17px)/1.3 var(--sans);color:#a33622;min-height:36px}
+ .keepsake figcaption a::after{content:'';position:absolute;inset:0;z-index:2}
+ .tape{position:absolute;top:-2.6%;left:36%;width:29%;height:8%;background:#edc869c7;transform:rotate(-7deg);clip-path:polygon(0 0,100% 0,99% 12%,100% 26%,98% 40%,100% 55%,99% 70%,100% 88%,99% 100%,0 100%,1% 83%,0 67%,1% 50%,0 33%,1% 19%);mix-blend-mode:multiply}
+ .rays{position:absolute;top:-8%;right:-6%;width:12.5%}
+ .set-square{position:absolute;left:-8.2%;bottom:3%;width:19%;transform:rotate(-14deg);filter:drop-shadow(0 3px 1.5px #583e251a)}
+ .report{background:#112d51;color:#fff}
+ .report-row{min-height:112px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:20px}
+ .report h2,.report p{display:flex;margin:0;gap:13px;align-items:center;font-family:var(--sans)}
+ .report h2{font-size:.78rem;letter-spacing:.1em;font-weight:700;text-transform:uppercase;color:#f8d078}
+ .report h2 svg{width:33px;height:33px}
+ .report p{color:#e0ecff;font-size:.89rem;line-height:1.36}
+ .report p::before,.report a::before{content:'';display:block;height:40px;width:1px;background:#fff4;margin-right:clamp(.8rem,4vw,5rem)}
+ .report .score{font:400 clamp(24px,2.5vw,40px)/1 'Exhibition',serif;color:white;white-space:nowrap}
+ .score i{font-size:.68em;opacity:.72;margin:0 .1em}
+ .report a{font-size:.9rem}
+ .report a:focus-visible{outline-color:#f8d078}
+ .angle-activity{border:0;border-radius:20px;padding:clamp(18px,5vw,32px);background:#fffdf8;color:#112c53;max-height:90svh;width:min(95%,490px);box-shadow:0 14px 55px #07192e44}
+ .angle-activity::backdrop{background:#081d3cb8;backdrop-filter:blur(4px)}
+ :global(body:has(.angle-activity[open])){overflow:hidden}
+ .wheel-head,.wheel label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:650}
+ .wheel-head strong{color:#a73821;font-size:.85rem}
+ .wheel-head button{border-radius:50%;background:#e9edf1;width:42px;height:42px;font-size:24px}
+ .angle-activity h2{font:400 clamp(30px,4vw,42px)/1.2 'Exhibition',var(--heading-hi);margin:1.1rem 0 .65rem}
+ .wheel{padding:1rem;background:white;border:1px solid #ddd5c8;border-radius:14px;margin:1rem 0 1.25rem}
+ .wheel svg{width:100%;max-height:146px}
+ .wheel input{width:100%;height:38px;accent-color:#b64228;margin:0}
+ .wheel output{color:#ac321b;font-weight:700;font-size:1.3rem}
+ .wheel p{font-size:.9rem}
+ :global(html[lang=hi]) .kicker{letter-spacing:0;font-size:.88rem}
+ :global(html[lang=hi]) .heading h1{font:400 min(5.9vw,98px)/1.14 var(--heading-hi);letter-spacing:0}
+ :global(html[lang=hi]) .heading h1 em{font-style:normal}
+ :global(html[lang=hi]) .keepsake figcaption{font:600 clamp(14px,1.25vw,18px)/1.45 var(--sans)}
+ :global(html[lang=hi]) .report h2{font:650 .9rem/1.5 var(--sans)}
+ @media(max-width:1030px){
+   .paper,.report-row{width:91%}
+   .actions{gap:16px}.actions .primary{padding:.7rem 1rem}.actions a{gap:.4rem}
+   .report p::before,.report a::before{display:none}
+   .report h2{font-size:.68rem;letter-spacing:.07em}.report h2 svg{width:25px}
+   .report p{font-size:.78rem}.report a{font-size:.83rem}.report p,.report h2{gap:9px}
+   .description p{margin:1.6rem 0 1.25rem}
+ }
+ @media(max-width:759px){
+   .paper{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:clamp(27px,7.7vw,43px) 34px}
+   .kicker{justify-content:center;gap:10px;font-size:.64rem;margin-bottom:14px}
+   .kicker::before,.kicker::after{content:'';background:currentColor;width:21px;height:1px}
+   .heading h1{font-size:min(13.55vw,78px)}
+   .keepsake{width:min(92.5%,478px);margin:36px 0 0;padding:8px 8px 5px}
+   .keepsake figcaption{font-size:clamp(16px,5vw,24px);padding:2px 2% 0}
+   .keepsake figcaption a{font-size:.8rem}
+   .keepsake figcaption span{margin-left:12%}
+   .set-square{left:-6.25%;width:19%}
+   .rays{right:-5.5%}
+   .description p{font-size:clamp(.94rem,4.1vw,1.1rem);text-wrap:balance;margin:26px auto 18px;max-width:min(96%,380px)}
+   .actions{justify-content:center;gap:clamp(.85rem,5vw,1.65rem);font-size:clamp(.8rem,3.6vw,1rem)}
+   .actions .primary{padding:.78rem 1.18rem}
+   .report-row{width:88%;display:grid;grid-template-columns:1fr 1fr;gap:.75rem 1rem;padding-block:15px 28px}
+   .report h2{grid-row:1;white-space:nowrap;letter-spacing:.06em;font-size:clamp(.59rem,2.55vw,.74rem)}
+   .report h2 svg{width:23px}
+   .report p{border-top:1px solid #fff4;padding-top:1rem}
+   .report .score{font-size:clamp(24px,6.9vw,32px)}
+   .report a{grid-row:1;grid-column:2;justify-self:end;font-size:.8rem;gap:.32rem}
+   :global(html[lang=hi]) .heading h1{font-size:min(11.4vw,69px)}
+   :global(html[lang=hi]) .kicker{font-size:.8rem}
+   :global(html[lang=hi]) .report h2{font-size:.78rem}
+ }
+ @media(max-width:360px){
+   .actions .primary{padding:.75rem .85rem}.actions{gap:12px}.report-row{width:91%}
+   .report p{gap:7px;font-size:.7rem}.report a{font-size:.76rem}
+ }
+ @media(prefers-reduced-motion:reduce){.keepsake{transition:none}}
+</style>

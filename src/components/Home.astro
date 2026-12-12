@@ -1,4 +1,6 @@
 ---
+import ExhibitionLead from './ExhibitionLead.astro';
+import Illustration from './Illustration.astro';
 import Arrow from './Arrow.astro';
 import StoryScene from './StoryScene.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
@@ -15,66 +17,49 @@ const stages = [
   { label:t('Classes 11–12', 'कक्षा 11–12'), photo:'greenhouse-exhibition-group', body:t('After Class 10, explore Arts, Science and Commerce. Ask the office which subjects you can take together.', 'दसवीं के बाद कला, विज्ञान और वाणिज्य के बारे में जानें। विषयों के विकल्प समझने के लिए कार्यालय से बात करें।'), href:'admissions/class-11/' }
 ];
 ---
-<StoryScene scene="morning-cover" id="cover" {lang} cover
-  when={t('Morning', 'सुबह')} titleLead={t('Through pupils’ eyes,', 'बच्चों की नज़र से')} title={t('Veer Patta', 'वीर पत्ता')} />
-<StoryScene scene="front-steps" id="arrival" {lang}
-  when={t('Morning', 'सुबह')}
-  title={t('Up the front steps', 'सामने की सीढ़ियों से')}
-  body={t('Children from Nursery to Class 12 come through the same front door in Amet. Before you choose a school, come and see ours for yourself.', 'नर्सरी से कक्षा 12 तक के बच्चे आमेट में इसी दरवाज़े से स्कूल आते हैं। स्कूल चुनने से पहले एक बार हमारा स्कूल ख़ुद आकर देखिए।')}
-  points={[t('English medium', 'अंग्रेज़ी माध्यम'), t('RBSE board', 'राजस्थान बोर्ड'), t('Nursery to Class 12', 'नर्सरी से कक्षा 12'), t('Opposite Mela Ground', 'मेला ग्राउंड के सामने')]}
-  action={{ href: pathFor(lang, 'contact') + '#visit', label: t('Plan a school visit', 'स्कूल आने की योजना बनाएँ') }} />
-<section class="stage-section" aria-labelledby="stages-title">
+<ExhibitionLead {lang} />
+<StoryScene {lang} />
+<section class="stage-section" id="stages" aria-labelledby="stages-title">
   <div class="wrap">
     <div class="spread-heading"><h2 id="stages-title">{t('Find your child’s class', 'अपने बच्चे की कक्षा चुनें')}</h2><a class="index-link" href={pathFor(lang,'admissions')+'#classes'}>{t('All admission options', 'प्रवेश के सभी विकल्प')} <span aria-hidden="true"><Arrow/></span></a></div>
     <div class="stage-index">{stages.map(stage =>
       <a class="stage-link" href={pathFor(lang)+stage.href}>
-        <div class="stage-image"><Photo id={stage.photo} lang={lang} sizes="(min-width: 1460px) 315px, (min-width: 1000px) 23vw, (min-width: 600px) 43vw, (min-width: 391px) 90px, 80px"/></div>
+        <div class="stage-image"><Photo id={stage.photo} lang={lang} phoneMaxWidth={288} sizes="(min-width: 1460px) 315px, (min-width: 1000px) 23vw, (min-width: 600px) 43vw, (min-width: 391px) 90px, 80px"/></div>
         <div class="stage-text"><h3>{stage.label}</h3><p>{stage.body}</p></div><span class="stage-go" aria-hidden="true"><Arrow direction="up-right"/></span>
       </a>)}</div>
   </div>
 </section>
-<StoryScene scene="blue-benches" id="classroom" {lang}
-  when={t('In class', 'कक्षा में')}
-  title={t('Learning they can explain', 'जो सीखें, वह समझा सकें')}
-  body={t('Pupils write, ask and answer at the blue benches while the teacher moves around the room. After Class 10, they choose Arts, Science or Commerce.', 'नीली बेंचों पर बच्चे लिखते हैं, सवाल पूछते हैं और जवाब देते हैं, और शिक्षक पूरी कक्षा में घूमकर मदद करते हैं। दसवीं के बाद बच्चे कला, विज्ञान या वाणिज्य चुनते हैं।')}
-  points={[t('RBSE syllabus', 'राजस्थान बोर्ड का पाठ्यक्रम'), t('Arts, Science, Commerce', 'कला, विज्ञान, वाणिज्य')]}
-  action={{ href: pathFor(lang, 'academics'), label: t('How learning works', 'पढ़ाई कैसे होती है') }} />
-<StoryScene scene="field-houses" id="field" {lang}
-  when={t('On the field', 'मैदान पर')}
-  title={t('Four houses, one field', 'चार सदन, एक मैदान')}
-  body={t('Pupils play cricket and basketball, race for their houses at Sports Day, and cadets train with the NCC.', 'बच्चे क्रिकेट और बास्केटबॉल खेलते हैं, खेल दिवस पर अपने सदन के लिए दौड़ते हैं, और कैडेट एनसीसी में प्रशिक्षण लेते हैं।')}
-  points={[t('Rana Pratap', 'राणा प्रताप'), t('Rana Kumbha', 'राणा कुम्भा'), t('Rana Sanga', 'राणा सांगा'), t('Bappa Rawal', 'बप्पा रावल')]}
-  action={{ href: pathFor(lang, 'beyond'), label: t('Explore school life', 'स्कूल जीवन देखें') }} />
-<StoryScene scene="exhibition" id="exhibition" {lang}
-  when={t('Exhibition day', 'प्रदर्शनी का दिन')}
-  title={t('Come and see their work', 'बच्चों का काम देखने आइए')}
-  body={t('On exhibition days, pupils stand by their models and explain them to visiting families. At the 2026 exhibition, the projects were about geometry.', 'प्रदर्शनी के दिन बच्चे अपने मॉडल के पास खड़े होकर आने वाले परिवारों को उन्हें समझाते हैं। 2026 की प्रदर्शनी के प्रोजेक्ट ज्यामिति पर थे।')}
-  action={{ href: pathFor(lang, 'academics') + '#exhibitions', label: t('See the projects', 'प्रोजेक्ट देखें') }} />
 <section class="school-album" id="school-film"><div class="wrap album-grid">
   <div><p class="location-line">{t('Around the campus', 'परिसर की झलक')}</p><h2>{t('A walk through the school', 'चलिए, स्कूल देखें')}</h2>
   <p>{t('See the spaces before you visit. Tap to play a short, silent film made from school photographs.', 'आने से पहले स्कूल को देख लें। स्कूल की तस्वीरों से बनी यह छोटी, मूक फ़िल्म देखने के लिए टैप करें।')}</p>
   <a class="index-link" href={pathFor(lang,'gallery')}>{t('Open the school album', 'विद्यालय का एल्बम खोलें')} <span aria-hidden="true"><Arrow/></span></a></div>
   <VideoCard id="campus-spaces" lang={lang} large/>
 </div></section>
-<StoryScene scene="gate-dusk" id="visit" {lang}
-  when={t('Your visit', 'आपकी मुलाक़ात')}
-  title={t('Opposite Mela Ground, Amet', 'मेला ग्राउंड के सामने, आमेट')}
-  body={t('Call the office to agree on a time, and bring your child along. We will show you the classrooms, the field and the work on the walls.', 'समय तय करने के लिए कार्यालय में फ़ोन करें और अपने बच्चे को साथ लाइए। हम आपको कक्षाएँ, मैदान और बच्चों का काम दिखाएँगे।')}>
+<section class="visit-strip" id="visit" aria-labelledby="visit-title">
+  <div class="wrap visit-layout">
+    <Illustration id="ai-pupils-arriving" {lang} sizes="(min-width: 1400px) 580px, (min-width: 850px) 44vw, 91vw"/>
+    <div>
+      <p class="location-line">{t('Your visit', 'आपकी मुलाक़ात')}</p>
+      <h2 id="visit-title">{t('Opposite Mela Ground, Amet', 'मेला ग्राउंड के सामने, आमेट')}</h2>
+      <p>{t('Bring your child to see the classrooms, the grounds and the work on the walls. Call the office to agree on a time first.', 'बच्चे के साथ कक्षाएँ, खेल का मैदान और दीवारों पर लगे प्रोजेक्ट देखिए। आने से पहले कार्यालय में फ़ोन करके समय तय कर लें।')}</p>
+      <a class="index-link" href={pathFor(lang,'contact')+'#visit'}>{t('Plan a school visit','स्कूल आने की जानकारी लें')} <Arrow direction="up-right"/></a>
   <div class="visit-actions">
     <a class="visit-admit" href={pathFor(lang, 'admissions')}>{t('Admissions', 'प्रवेश')}<span aria-hidden="true"><Arrow/></span></a>
     <a class="visit-wa" href={admissionWhatsApp(lang)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18} />{t('Ask on WhatsApp', 'WhatsApp पर पूछें')}</a>
     <a class="visit-call" href={`tel:${site.phone}`}>{t('Call the office', 'कार्यालय को फ़ोन करें')}</a>
   </div>
-</StoryScene>
+    </div>
+  </div>
+</section>
 
 <style>
-  /* House colours on the field chips, in the order the houses are listed. */
-  #field :global(.scene-points li) { display: inline-flex; align-items: center; gap: .5rem; }
-  #field :global(.scene-points li)::before { content: ''; inline-size: .7rem; block-size: .7rem; border-radius: 50%; background: var(--house, var(--stone)); }
-  #field :global(.scene-points li:nth-child(1)) { --house: #b3362b; }
-  #field :global(.scene-points li:nth-child(2)) { --house: #2c5aa0; }
-  #field :global(.scene-points li:nth-child(3)) { --house: #e2ad1f; }
-  #field :global(.scene-points li:nth-child(4)) { --house: #3f7d46; }
+  .visit-strip{padding-block:clamp(36px,5vw,84px);background:#f5f0e7}
+  .visit-layout{display:grid;align-items:center;gap:clamp(24px,5vw,83px)}
+  .visit-layout h2{font-size:clamp(2rem,3.7vw,3.8rem);margin:.75rem 0}
+  .visit-layout .index-link{margin:1rem 0}
+  .visit-layout .visit-actions{font-size:.94rem}
+  .stage-image :global(picture){display:block;height:100%}
+  @media(min-width:850px){.visit-layout{grid-template-columns:.95fr 1.05fr}}
   .visit-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
   .visit-actions a { display: inline-flex; align-items: center; gap: .55rem; min-block-size: 48px; padding: .7rem 1.15rem; border-radius: 6px; font-weight: 650; transition: transform .15s, background .2s; }
   .visit-actions a:active { transform: scale(.97); }
