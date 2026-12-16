@@ -35,7 +35,7 @@ for (const lang of ['en','hi']) {
   await expect(campus).toContainText('313332');
   await expect(page.locator('#visit #society address')).toContainText('Rani Heer Kanwar Shikshan Sansthan');
   await expect(page.locator('#visit a[href^="https://maps.google.com/"]')).toHaveAttribute('rel',/noopener/);
-  await expect(page.locator('main a[href^="tel:"]').first()).toHaveAttribute('href','tel:+917976199548');
+  await expect(page.locator('main a[href^="tel:"]').first()).toHaveAttribute('href','tel:+919413748575');
   // Admissions go to the school's WhatsApp (the hub number), never the call number.
   await expect(page.locator('main a[href*="wa.me"]')).toHaveCount(1);
   await expect(page.locator('main a[href*="wa.me"]')).toHaveAttribute('href',/^https:\/\/wa\.me\/918302207823\?text=/);

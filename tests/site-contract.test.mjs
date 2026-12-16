@@ -23,7 +23,7 @@ test('admissions are WhatsApp-first in both languages: no public form, Call Scho
    assert.doesNotMatch(html,/formspree/i,`${lang}/${page} must not post to Formspree`);
    assert.doesNotMatch(html,/data-admission-form|data-campaign-form|enquiry-dialog/,`${lang}/${page} must not carry the old enquiry form`);
    assert.match(html,new RegExp(`href="https://wa.me/918302207823\\?text=${words}"`),`${lang}/${page} quick bar opens the school WhatsApp`);
-   assert.match(html,/href="tel:\+917976199548"/,`${lang}/${page} keeps Call School`);
+   assert.match(html,/href="tel:\+919413748575"/,`${lang}/${page} keeps Call School`);
   }
   for(const page of ['admissions','admissions/pre-primary','admissions/class-11']){
    const html=fs.readFileSync(new URL(`_site/${lang}/${page}/index.html`,root),'utf8');
@@ -44,10 +44,16 @@ test('every page has a search title, description and school schema that match th
   assert.ok(desc.length>=90&&desc.length<=170,`${lang}/${page} description is ${desc.length} characters`);
   const ld=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   const school=ld['@graph'].find(n=>Array.isArray(n['@type'])&&n['@type'].includes('School'));
-  assert.equal(school.telephone,'+917976199548');
+  assert.equal(school.telephone,'+919413748575');
   assert.equal(school.address.postalCode,'313332');
+  assert.deepEqual([school.openingHoursSpecification.opens,school.openingHoursSpecification.closes,school.openingHoursSpecification.dayOfWeek.length],['08:00','14:00',6]);
   assert.ok(school.sameAs.some(u=>u.includes('facebook.com/veerpattaschool')));
   if(page) assert.ok(ld['@graph'].some(n=>n['@type']==='BreadcrumbList'),`${lang}/${page} has breadcrumbs`);
+ }
+ for(const lang of ['en','hi']){
+  const contact=fs.readFileSync(new URL(`_site/${lang}/contact/index.html`,root),'utf8');
+  assert.match(contact,/\+91 94137 48575/,`${lang}/contact shows the school phone`);
+  assert.match(contact,lang==='hi'?/सोमवार से शनिवार/:/Monday to Saturday, 8 AM to 2 PM/,`${lang}/contact shows the hours`);
  }
  const sitemap=fs.readFileSync(new URL('_site/sitemap.xml',root),'utf8');
  assert.equal((sitemap.match(/<url>/g)||[]).length,(pages.length+1)*2);

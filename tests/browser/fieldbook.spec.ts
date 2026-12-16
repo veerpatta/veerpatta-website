@@ -34,7 +34,7 @@ for (const lang of ['en', 'hi']) {
       await expect(choice).toHaveAttribute('rel', /noopener/);
     }
     await expect(page.locator('#enquiry form')).toHaveCount(0);
-    await expect(page.locator('#enquiry a[href^="tel:"]')).toHaveAttribute('href', 'tel:+917976199548');
+    await expect(page.locator('#enquiry a[href^="tel:"]')).toHaveAttribute('href', 'tel:+919413748575');
     expect(external).toEqual([]);
     await context.close();
   });
@@ -64,7 +64,7 @@ for (const lang of ['hi', 'en']) for (const stage of ['pre-primary', 'class-11']
       expect(url.searchParams.get('text')).toBe(expectedDraft(lang, grade));
       await expect(link).toHaveAttribute('target', '_blank');
     }
-    await expect(page.locator('.stage-actions a[href^="tel:"]')).toHaveAttribute('href', 'tel:+917976199548');
+    await expect(page.locator('.stage-actions a[href^="tel:"]')).toHaveAttribute('href', 'tel:+919413748575');
     await expect(page.locator('#enquiry form')).toHaveCount(0);
     await expect(page.locator('#enquiry')).toContainText('+91 83022 07823');
     expect(posts).toEqual([]);
@@ -73,7 +73,7 @@ for (const lang of ['hi', 'en']) for (const stage of ['pre-primary', 'class-11']
  test(`${lang}/${stage}: seven widths, native fallbacks, serious/critical axe`,async({page,browser})=>{
   await page.goto(`/${lang}/admissions/${stage}/`);for(const width of [320,375,414,768,1024,1280,1920]){await page.setViewportSize({width,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${width}px`).toBe(true);}
   await page.setViewportSize({width:390,height:844});const a=await new AxeBuilder({page}).analyze();expect(a.violations.filter(x=>x.impact==='critical'||x.impact==='serious').map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
-  const c=await browser.newContext({javaScriptEnabled:false});const p=await c.newPage();await p.goto(`http://127.0.0.1:4321/${lang}/admissions/${stage}/`);await expect(p.locator('#enquiry [data-whatsapp-enquiry]')).toBeVisible();await expect(p.locator('a[href^="tel:"]').first()).toHaveAttribute('href','tel:+917976199548');expect(await p.locator('a[href^="https://wa.me/918302207823"]').count()).toBeGreaterThan(0);await expect(p.locator('form')).toHaveCount(0);await c.close();
+  const c=await browser.newContext({javaScriptEnabled:false});const p=await c.newPage();await p.goto(`http://127.0.0.1:4321/${lang}/admissions/${stage}/`);await expect(p.locator('#enquiry [data-whatsapp-enquiry]')).toBeVisible();await expect(p.locator('a[href^="tel:"]').first()).toHaveAttribute('href','tel:+919413748575');expect(await p.locator('a[href^="https://wa.me/918302207823"]').count()).toBeGreaterThan(0);await expect(p.locator('form')).toHaveCount(0);await c.close();
  });
 }
 test('Parent guide works as native HTML; the quick enquiry is the school WhatsApp, not a form',async({page})=>{

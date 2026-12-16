@@ -32,7 +32,7 @@ test('the school WhatsApp is the verified hub number, never the call number', ()
   assert.equal(site.whatsapp, '+918302207823');
   assert.equal(site.whatsappDisplay, '+91 83022 07823');
   assert.notEqual(site.whatsapp, site.phone);
-  assert.equal(site.phone, '+917976199548');
+  assert.equal(site.phone, '+919413748575');
 });
 for (const lang of ['en', 'hi'] as const) {
   test(`${lang} admission link opens the school chat with the words that start an enquiry`, () => {

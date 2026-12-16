@@ -19,7 +19,7 @@ for(const lang of ['en','hi']){
  test(`${lang} menu closes and restores focus; the quick bar opens WhatsApp and keeps Call school`,async({page})=>{
   await page.setViewportSize({width:375,height:800});await page.goto(`/${lang}/`);
   const menu=page.locator('[data-mobile-menu]');const summary=menu.locator('summary');await summary.click();await expect(menu).toHaveAttribute('open','');await page.keyboard.press('Escape');await expect(menu).not.toHaveAttribute('open','');await expect(summary).toBeFocused();
-  const bar=page.locator('.mobile-contact');await expect(bar).toBeVisible();await expect(bar.locator('a[href^="tel:"]')).toHaveAttribute('href','tel:+917976199548');
+  const bar=page.locator('.mobile-contact');await expect(bar).toBeVisible();await expect(bar.locator('a[href^="tel:"]')).toHaveAttribute('href','tel:+919413748575');
   const wa=bar.locator('[data-whatsapp-enquiry]');await expect(wa).toBeVisible();const url=new URL((await wa.getAttribute('href'))!);
   expect(url.origin+url.pathname).toBe('https://wa.me/918302207823');expect(url.searchParams.get('text')).toBe(lang==='hi'?'प्रवेश पूछताछ':'Admission enquiry');
   await expect(wa).toHaveAttribute('target','_blank');await expect(wa).toHaveAttribute('rel',/noopener/);await expect(page.locator('#enquiry-dialog')).toHaveCount(0);
@@ -40,7 +40,7 @@ test('admissions enquiry opens the school WhatsApp in a new tab and the page its
  await context.route('https://wa.me/**',r=>r.fulfill({status:200,contentType:'text/html',body:'<title>WhatsApp</title>'}));
  for(const lang of ['en','hi']){
   await page.goto(`/${lang}/admissions/`);const card=page.locator('#enquiry');await expect(card.locator('form')).toHaveCount(0);
-  await expect(card).toContainText('+91 83022 07823');await expect(card.locator('a[href^="tel:"]')).toHaveAttribute('href','tel:+917976199548');
+  await expect(card).toContainText('+91 83022 07823');await expect(card.locator('a[href^="tel:"]')).toHaveAttribute('href','tel:+919413748575');
   const [popup]=await Promise.all([page.waitForEvent('popup'),card.locator('[data-whatsapp-enquiry]').click()]);
   expect(popup.url()).toBe(lang==='hi'?'https://wa.me/918302207823?text=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B5%E0%A5%87%E0%A4%B6%20%E0%A4%AA%E0%A5%82%E0%A4%9B%E0%A4%A4%E0%A4%BE%E0%A4%9B':'https://wa.me/918302207823?text=Admission%20enquiry');await popup.close();
  }

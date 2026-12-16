@@ -131,6 +131,12 @@ export function structuredData(lang: Lang, slug: string, pageTitle: string, cano
     logo: `${site.url}/assets/images/school-logo-240.webp`,
     image: `${site.url}/assets/media/photos/campus-front-clean-1600.webp`,
     telephone: site.phone,
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: site.hours.opens,
+      closes: site.hours.closes
+    },
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Opp. Mela Ground, Amet–Kelwa Road',

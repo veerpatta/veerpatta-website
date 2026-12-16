@@ -8,7 +8,10 @@ export const site = {
   name: 'Veer Patta Senior Secondary School',
   nameHi: 'वीर पत्ता सीनियर सेकेंडरी स्कूल',
   fullName: 'Shri Veer Patta Senior Secondary School',
-  phone: '+917976199548', phoneDisplay: '+91 79761 99548',
+  // The school's public number, the same one on the Google listing and the Facebook Page (his choice, 16 Dec 2026).
+  phone: '+919413748575', phoneDisplay: '+91 94137 48575',
+  // School and office hours, as on the Google listing.
+  hours: { days: 'Mo-Sa', opens: '08:00', closes: '14:00', en: 'Monday to Saturday, 8 AM to 2 PM', hi: 'सोमवार से शनिवार, सुबह 8 से दोपहर 2 बजे तक' },
   // The school's WhatsApp number, verified 21 Nov 2026: messages to it reach the school's WhatsApp service, which takes an
   // admission enquiry inside the chat and puts it on the office's Admissions board. Never infer it from the phone.
   whatsapp: '+918302207823', whatsappDisplay: '+91 83022 07823',
