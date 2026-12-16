@@ -32,3 +32,24 @@ test('admissions are WhatsApp-first in both languages: no public form, Call Scho
   }
  }
 });
+test('every page has a search title, description and school schema that match the listings',()=>{
+ const pages=['', 'about','academics','admissions','admissions/pre-primary','admissions/class-11','beyond','digital','contact','faq','gallery','news','privacy'];
+ const titles=new Set();
+ for(const lang of ['en','hi']) for(const page of pages){
+  const html=fs.readFileSync(new URL(`_site/${lang}/${page ? page+'/' : ''}index.html`,root),'utf8');
+  const title=html.match(/<title>(.*?)<\/title>/)[1];
+  assert.ok(!titles.has(title),`${lang}/${page} title is unique`); titles.add(title);
+  assert.match(title,lang==='hi'?/आमेट/:/Amet/,`${lang}/${page} title names Amet`);
+  const desc=html.match(/<meta name="description" content="([^"]*)"/)[1];
+  assert.ok(desc.length>=90&&desc.length<=170,`${lang}/${page} description is ${desc.length} characters`);
+  const ld=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  const school=ld['@graph'].find(n=>Array.isArray(n['@type'])&&n['@type'].includes('School'));
+  assert.equal(school.telephone,'+917976199548');
+  assert.equal(school.address.postalCode,'313332');
+  assert.ok(school.sameAs.some(u=>u.includes('facebook.com/veerpattaschool')));
+  if(page) assert.ok(ld['@graph'].some(n=>n['@type']==='BreadcrumbList'),`${lang}/${page} has breadcrumbs`);
+ }
+ const sitemap=fs.readFileSync(new URL('_site/sitemap.xml',root),'utf8');
+ assert.equal((sitemap.match(/<url>/g)||[]).length,(pages.length+1)*2);
+ assert.match(sitemap,/hreflang="hi" href="https:\/\/vpps.co.in\/hi\/admissions\/"/);
+});

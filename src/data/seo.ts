@@ -1,0 +1,170 @@
+import { site, pick, type Lang } from './site.ts';
+
+/**
+ * Search titles and descriptions for each page, kept apart from the visible page copy in content.ts.
+ * Titles stay near 60 characters and descriptions near 155, so Google shows them whole on a phone.
+ * Each one names the place (Amet, Rajsamand) and what a parent searches for: board, classes, streams.
+ * Keep the school facts here the same as on the Google listing and the Facebook Page.
+ */
+type Meta = { title: [string, string]; description: [string, string] };
+
+export const brandSuffix = (lang: Lang) => pick(lang, 'Veer Patta School, Amet', 'वीर पत्ता स्कूल, आमेट');
+
+export const pageMeta: Record<string, Meta> = {
+  '': {
+    title: ['Veer Patta Senior Secondary School, Amet | English medium, RBSE', 'वीर पत्ता सीनियर सेकेंडरी स्कूल, आमेट | अंग्रेज़ी माध्यम, आरबीएसई'],
+    description: [
+      'English-medium RBSE school in Amet, Rajsamand, from Nursery to Class 12, with Science, Commerce and Arts in Classes 11–12. Opposite Mela Ground.',
+      'आमेट, राजसमंद का अंग्रेज़ी माध्यम आरबीएसई विद्यालय। नर्सरी से कक्षा 12 तक, कक्षा 11–12 में विज्ञान, वाणिज्य और कला। मेला ग्राउंड के सामने।'
+    ]
+  },
+  about: {
+    title: ['About our school', 'हमारे विद्यालय के बारे में'],
+    description: [
+      'Veer Patta Senior Secondary School, Amet (Rajsamand): an English-medium RBSE school, Nursery to Class 12, run by Rani Heer Kanwar Shikshan Sansthan.',
+      'वीर पत्ता सीनियर सेकेंडरी स्कूल, आमेट (राजसमंद): नर्सरी से कक्षा 12 तक अंग्रेज़ी माध्यम आरबीएसई विद्यालय, रानी हीर कंवर शिक्षण संस्थान द्वारा संचालित।'
+    ]
+  },
+  academics: {
+    title: ['Classes, streams & RBSE results', 'कक्षाएँ, संकाय और बोर्ड परिणाम'],
+    description: [
+      'Learning at Veer Patta, Amet: Nursery to Class 10, then Science, Commerce or Arts in Classes 11–12. See the 2026 RBSE Class 12 results and pupils’ projects.',
+      'वीर पत्ता, आमेट में पढ़ाई: नर्सरी से कक्षा 10, फिर कक्षा 11–12 में विज्ञान, वाणिज्य या कला। 2026 के कक्षा 12 बोर्ड परिणाम और बच्चों के प्रोजेक्ट देखें।'
+    ]
+  },
+  admissions: {
+    title: ['Admissions, Nursery to Class 12', 'प्रवेश, नर्सरी से कक्षा 12'],
+    description: [
+      'School admission in Amet, Rajsamand: choose a class from Nursery to Class 12, ask about fees on WhatsApp, or call the office to arrange a campus visit.',
+      'आमेट, राजसमंद में स्कूल प्रवेश: नर्सरी से कक्षा 12 तक कक्षा चुनें, WhatsApp पर फ़ीस पूछें या स्कूल देखने के लिए कार्यालय में फ़ोन करें।'
+    ]
+  },
+  'admissions/pre-primary': {
+    title: ['Nursery & KG admission in Amet', 'आमेट में नर्सरी और केजी प्रवेश'],
+    description: [
+      'Nursery, Junior KG and Senior KG admission at Veer Patta, Amet. See the early-years activity room and ask about entry age, fees and a campus visit.',
+      'वीर पत्ता, आमेट में नर्सरी, जूनियर केजी और सीनियर केजी प्रवेश। गतिविधि कक्ष देखें और प्रवेश की उम्र, फ़ीस और स्कूल आने का समय पूछें।'
+    ]
+  },
+  'admissions/class-11': {
+    title: ['Class 11 Science, Commerce, Arts', 'कक्षा 11 विज्ञान, वाणिज्य, कला प्रवेश'],
+    description: [
+      'Class 11 admission in Amet, Rajsamand: Science, Commerce and Arts streams under RBSE. Ask about subject combinations, eligibility, fees and a visit.',
+      'आमेट, राजसमंद में कक्षा 11 प्रवेश: आरबीएसई के विज्ञान, वाणिज्य और कला संकाय। विषय, पात्रता, फ़ीस और स्कूल आने का समय पूछें।'
+    ]
+  },
+  beyond: {
+    title: ['Sports, NCC & house events', 'खेल, एनसीसी और सदन कार्यक्रम'],
+    description: [
+      'School life at Veer Patta, Amet: Annual Sports Day, NCC cadets, inter-house dance, and cricket, basketball and volleyball on the school grounds.',
+      'वीर पत्ता, आमेट का स्कूल जीवन: वार्षिक खेल दिवस, एनसीसी कैडेट, अंतर-सदन नृत्य, और विद्यालय मैदान पर क्रिकेट, बास्केटबॉल और वॉलीबॉल।'
+    ]
+  },
+  digital: {
+    title: ['Computer lab & digital campus', 'कंप्यूटर लैब और डिजिटल कैंपस'],
+    description: [
+      'The computer lab and pupils’ app projects at Veer Patta, Amet, and how families find class notices, use the parent login and pay school fees online.',
+      'वीर पत्ता, आमेट की कंप्यूटर लैब और बच्चों के ऐप प्रोजेक्ट। अभिभावक कक्षा की सूचनाएँ, पेरेंट लॉगिन और ऑनलाइन फ़ीस भुगतान कैसे करें।'
+    ]
+  },
+  contact: {
+    title: ['Contact, directions & visits', 'संपर्क, रास्ता और मुलाक़ात'],
+    description: [
+      `Veer Patta Senior Secondary School is opposite Mela Ground on Amet–Kelwa Road, Amet, Rajsamand 313332. Call ${site.phoneDisplay} or ask on WhatsApp.`,
+      `वीर पत्ता सीनियर सेकेंडरी स्कूल, आमेट–केलवा रोड पर मेला ग्राउंड के सामने, आमेट, राजसमंद 313332। फ़ोन ${site.phoneDisplay} या WhatsApp पर पूछें।`
+    ]
+  },
+  faq: {
+    title: ['Admission & fee questions', 'प्रवेश और फ़ीस के सवाल'],
+    description: [
+      'Answers for parents in Amet: classes from Nursery to Class 12, the RBSE board, Class 11 streams, school fees and what to check before a campus visit.',
+      'आमेट के अभिभावकों के सवालों के जवाब: नर्सरी से कक्षा 12, आरबीएसई बोर्ड, कक्षा 11 के संकाय, स्कूल फ़ीस और स्कूल आने से पहले क्या देखें।'
+    ]
+  },
+  gallery: {
+    title: ['School photos & videos', 'स्कूल की तस्वीरें और वीडियो'],
+    description: [
+      'Photos and short films of Veer Patta school in Amet: the campus, classrooms, science and computer labs, Sports Day, NCC and house events.',
+      'आमेट के वीर पत्ता स्कूल की तस्वीरें और छोटी फ़िल्में: परिसर, कक्षाएँ, विज्ञान और कंप्यूटर लैब, खेल दिवस, एनसीसी और सदन कार्यक्रम।'
+    ]
+  },
+  news: {
+    title: ['School news', 'विद्यालय समाचार'],
+    description: [
+      'News from Veer Patta school in Amet: the Children’s Day film, early-years track games and a conference led by pupils. Call the office for this term’s dates.',
+      'आमेट के वीर पत्ता स्कूल के समाचार: बाल दिवस की फ़िल्म, छोटे बच्चों के खेल और विद्यार्थियों का सम्मेलन। इस सत्र की तारीख़ों के लिए कार्यालय से पूछें।'
+    ]
+  },
+  privacy: {
+    title: ['Privacy policy', 'गोपनीयता नीति'],
+    description: [
+      'How admission enquiries work on WhatsApp, what stays on your device and how to contact Veer Patta school, Amet, about a correction or a photograph.',
+      'WhatsApp पर प्रवेश की पूछताछ कैसे होती है, आपके डिवाइस पर क्या रहता है और सुधार या तस्वीर के लिए वीर पत्ता स्कूल, आमेट से कैसे संपर्क करें।'
+    ]
+  }
+};
+
+/** The search title and description for a page, or undefined when a page sets its own (news articles). */
+export function metaFor(lang: Lang, slug: string): { title: string; description: string } | undefined {
+  const meta = pageMeta[slug];
+  if (!meta) return undefined;
+  return { title: pick(lang, ...meta.title), description: pick(lang, ...meta.description) };
+}
+
+/** Public profiles of the school, for schema.org sameAs. Same school, same name, phone and address. */
+export const profiles = {
+  googleMaps: 'https://maps.google.com/maps?cid=7136954552208713093',
+  facebook: 'https://www.facebook.com/veerpattaschool',
+  instagram: 'https://www.instagram.com/veerpatta/'
+};
+
+/** schema.org data for every page: the school, the website, and where the page sits in the site. */
+export function structuredData(lang: Lang, slug: string, pageTitle: string, canonical: string) {
+  const schoolId = `${site.url}/#school`;
+  const school = {
+    '@type': ['School', 'EducationalOrganization'],
+    '@id': schoolId,
+    name: site.name,
+    alternateName: [site.fullName, 'Veer Patta School', 'VPPS', site.nameHi],
+    description: pick(lang, ...pageMeta[''].description),
+    url: `${site.url}/en/`,
+    logo: `${site.url}/assets/images/school-logo-240.webp`,
+    image: `${site.url}/assets/media/photos/campus-front-clean-1600.webp`,
+    telephone: site.phone,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Opp. Mela Ground, Amet–Kelwa Road',
+      addressLocality: 'Amet',
+      addressRegion: 'Rajasthan',
+      postalCode: '313332',
+      addressCountry: 'IN'
+    },
+    areaServed: [
+      { '@type': 'City', name: 'Amet' },
+      { '@type': 'AdministrativeArea', name: 'Rajsamand district' }
+    ],
+    hasMap: profiles.googleMaps,
+    sameAs: [profiles.googleMaps, profiles.facebook, profiles.instagram],
+    knowsLanguage: ['en', 'hi'],
+    parentOrganization: { '@type': 'Organization', name: site.society, address: site.societyAddress }
+  };
+  const website = {
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    url: `${site.url}/`,
+    name: site.name,
+    inLanguage: ['en-IN', 'hi-IN'],
+    publisher: { '@id': schoolId }
+  };
+  const graph: object[] = [school, website];
+  if (slug) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: pick(lang, 'Home', 'होम'), item: `${site.url}/${lang}/` },
+        { '@type': 'ListItem', position: 2, name: pageTitle, item: canonical }
+      ]
+    });
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
