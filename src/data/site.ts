@@ -20,7 +20,8 @@ export const site = {
   societyHi: 'रानी हीर कंवर शिक्षण संस्थान',
   societyAddress: 'Rajmahal, Amet, Rajsamand, Rajasthan 313332',
   societyAddressHi: 'राजमहल, आमेट, राजसमंद, राजस्थान 313332',
-  maps: 'https://maps.google.com/?q=Shri+Veer+Patta+Senior+Secondary+School+Amet+Rajasthan',
+  // The school's own Google Business Profile listing, so directions land on the right pin.
+  maps: 'https://maps.google.com/maps?cid=7136954552208713093',
   url: 'https://vpps.co.in',
   release: 'amet-families-20261127'
 };
