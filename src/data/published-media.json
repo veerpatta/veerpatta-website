@@ -1,5 +1,5 @@
 {
-  "photoRevision": "20261216-cee2e45ba12f",
+  "photoRevision": "20261216-90a81fb1a510",
   "illustrationRevision": "20261212-772db604f2e5",
   "photos": {
     "ai-angle-wheel": {"widths": [384, 640, 800, 1200, 1600], "w": 1600, "h": 1067, "avifWidths": [384, 640, 800, 1200, 1600], "alt": {"en": "AI illustration. Two pupils in school blazers point to the moving hands of a cardboard angle wheel on a yellow desk.", "hi": "एआई से बनाया गया चित्र। स्कूल के ब्लेज़र पहने दो बच्चे पीली मेज़ पर रखे गत्ते के पहिए की सुइयों से कोण समझ रहे हैं।"}, "illustration": {"en": "How wide is the angle?", "hi": "यह कोण कितने अंश का है?"}},
@@ -62,7 +62,7 @@
     "robotics-kit": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 514, "avifWidths": [320, 480, 800, 1200], "gallery": "academic", "alt": {"en": "Kit trays, connecting strips and hands at a teacher robotics workshop", "hi": "शिक्षकों की रोबोटिक्स कार्यशाला में हाथ, पुर्ज़ों की ट्रे और जोड़ने वाली पट्टियाँ"}},
     "veranda": {"widths": [320, 480, 800, 1080], "w": 1080, "h": 1440, "avifWidths": [320, 480, 800, 1080], "gallery": "campus", "alt": {"en": "Pupils and a teacher walk along the long shaded veranda outside the classrooms", "hi": "कक्षाओं के बाहर लंबे छायादार बरामदे में चलते विद्यार्थी और शिक्षिका"}},
     "amet-campus-wide": {"widths": [320, 480, 640, 800, 1200, 1600, 2400], "w": 2400, "h": 1029, "avifWidths": [320, 480, 640, 800, 1200, 1600, 2400], "alt": {"en": "The blue-trimmed school building above oleander bushes and a stone terrace", "hi": "कनेर की झाड़ियों और पत्थर की दीवार के ऊपर नीली किनारी वाला विद्यालय भवन"}},
-    "campus-spaces-poster": {"widths": [480, 640, 800, 1200], "w": 1200, "h": 675, "avifWidths": [480, 640, 800, 1200], "alt": {"en": "The front steps, glass doors and palm outside the school building", "hi": "विद्यालय भवन के सामने सीढ़ियाँ, काँच के दरवाज़े और ताड़ का पेड़"}},
+    "campus-spaces-poster": {"widths": [480, 640, 800, 1200], "w": 1200, "h": 675, "avifWidths": [480, 640, 800, 1200], "alt": {"en": "The Veer Patta crest and name over the main building, the opening of the school film", "hi": "स्कूल की फ़िल्म की शुरुआत: मुख्य भवन के ऊपर वीर पत्ता का प्रतीक चिह्न और नाम"}},
     "activity-room": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [320, 480, 640, 800, 1200, 1600], "alt": {"en": "Young children draw and build with blocks at a round table with their teacher in the activity room", "hi": "गतिविधि कक्ष में गोल मेज़ पर शिक्षिका के साथ चित्र बनाते और ब्लॉक जोड़ते छोटे बच्चे"}},
     "computer-lab": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 900, "avifWidths": [320, 480, 800, 1200], "alt": {"en": "Two pupils work at computers in the computer lab", "hi": "कंप्यूटर लैब में कंप्यूटर पर काम करते दो विद्यार्थी"}},
     "building-palm-clean": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 900, "avifWidths": [320, 480, 800, 1200], "alt": {"en": "Front steps with railings and palm trees", "hi": "रेलिंग वाली सामने की सीढ़ियाँ और ताड़ के पेड़"}},
@@ -130,43 +130,103 @@
   },
   "videos": {
     "campus-spaces": {
-      "file": "campus-spaces-480.mp4",
-      "bytes": 1029010,
+      "file": "school-overview-540.mp4",
+      "bytes": 3274041,
       "poster": "campus-spaces-poster",
-      "seconds": 20,
+      "seconds": 36,
       "caption": {
-        "en": "A walk through the campus",
-        "hi": "परिसर की एक सैर"
+        "en": "A tour of Veer Patta",
+        "hi": "वीर पत्ता की एक सैर"
       },
       "description": {
-        "en": "Five school photographs take you from the entrance to the activity room, computer lab, science bench and basketball court.",
-        "hi": "विद्यालय की पाँच तस्वीरों में प्रवेश द्वार से गतिविधि कक्ष, कंप्यूटर लैब, विज्ञान की मेज़ और बास्केटबॉल कोर्ट तक की सैर करें।"
+        "en": "From the main building and classrooms to Sports Day, the inter-house dance, the Annual Function and our teachers.",
+        "hi": "मुख्य भवन और कक्षाओं से लेकर खेल दिवस, अंतर-सदनीय नृत्य, वार्षिक समारोह और हमारे शिक्षकों तक।"
       },
       "scenes": [
         {
           "start": 0,
-          "en": "Steps and a palm tree outside the main entrance.",
-          "hi": "विद्यालय के मुख्य द्वार पर सीढ़ियाँ और ताड़ का पेड़।"
+          "en": "The Veer Patta crest and name appear over the main building.",
+          "hi": "मुख्य भवन के ऊपर वीर पत्ता का प्रतीक चिह्न और नाम।"
         },
         {
-          "start": 4,
-          "en": "Round blue tables and small chairs in the activity room.",
-          "hi": "गतिविधि कक्ष में गोल नीली मेज़ें और छोटी कुर्सियाँ।"
+          "start": 3,
+          "en": "The cream and blue school building, its palm-lined steps and paved forecourt in warm evening light.",
+          "hi": "शाम की सुनहरी रोशनी में क्रीम और नीले रंग का विद्यालय भवन, ताड़ के पेड़ों वाली सीढ़ियाँ और पक्का आँगन."
         },
         {
-          "start": 8,
-          "en": "Rows of monitors and keyboards in the computer lab.",
-          "hi": "कंप्यूटर लैब में कतार से रखे मॉनिटर और कीबोर्ड।"
+          "start": 5,
+          "en": "A parent and child at the front desk of the school reception.",
+          "hi": "विद्यालय के स्वागत कक्ष की डेस्क पर एक अभिभावक और बच्चा."
         },
         {
-          "start": 12,
-          "en": "Glassware, stands and a sink on the science bench.",
-          "hi": "विज्ञान की मेज़ पर काँच के बर्तन, स्टैंड और सिंक।"
+          "start": 7,
+          "en": "Pupils walk through the arched colonnade into the marble courtyard.",
+          "hi": "मेहराबदार गलियारे से संगमरमर के आँगन में आते विद्यार्थी."
         },
         {
-          "start": 16,
-          "en": "Tree shadows fall across the blue basketball court beside the school building.",
-          "hi": "विद्यालय भवन के पास नीले बास्केटबॉल कोर्ट पर पेड़ों की परछाइयाँ।"
+          "start": 9,
+          "en": "Pupils work at the desktop computers in the computer lab while a teacher helps.",
+          "hi": "कंप्यूटर लैब में कंप्यूटर पर काम करते विद्यार्थी, साथ में मदद करती शिक्षिका."
+        },
+        {
+          "start": 11,
+          "en": "A pupil speaks beside her desk while her classmates listen.",
+          "hi": "छात्रा अपनी डेस्क के पास खड़ी होकर बोल रही है और सहपाठी सुन रहे हैं।"
+        },
+        {
+          "start": 13,
+          "en": "Young children draw and build with blocks at a round table with their teacher in the activity room.",
+          "hi": "गतिविधि कक्ष में गोल मेज़ पर शिक्षिका के साथ चित्र बनाते और ब्लॉक जोड़ते छोटे बच्चे."
+        },
+        {
+          "start": 15,
+          "en": "Pupils in navy blazers show a visitor how to turn their handmade angle wheel.",
+          "hi": "नेवी ब्लेज़र पहने विद्यार्थी एक आगंतुक को अपने बनाए कोण-चक्र का इस्तेमाल दिखाते हुए।."
+        },
+        {
+          "start": 17,
+          "en": "Four pupils in blazers present their butterfly life-cycle project at the 2023 student-led conference.",
+          "hi": "2023 के विद्यार्थी-संचालित सम्मेलन में तितली के जीवन-चक्र का प्रोजेक्ट दिखाते ब्लेज़र पहने चार विद्यार्थी."
+        },
+        {
+          "start": 18,
+          "en": "Pupils sprint down the chalk lanes on Sports Day as the crowd watches.",
+          "hi": "खेल दिवस पर दर्शकों के सामने चूने की लेनों में दौड़ते विद्यार्थी।"
+        },
+        {
+          "start": 21,
+          "en": "Guests hand the team trophy to the cheering girls of the green house.",
+          "hi": "खुशी से झूमती हरे सदन की लड़कियों को टीम ट्रॉफ़ी देते अतिथि."
+        },
+        {
+          "start": 23,
+          "en": "Dancers in yellow skirts perform on the lawn at the inter-house dance.",
+          "hi": "अंतर-सदनीय नृत्य में लॉन पर पीले घाघरों में नृत्य करती छात्राएँ।"
+        },
+        {
+          "start": 25,
+          "en": "The winning dance team in white and gold sarees cheers with their trophy.",
+          "hi": "सफ़ेद-सुनहरी साड़ियों में विजेता नृत्य टीम ट्रॉफ़ी के साथ खुशी मनाती हुई."
+        },
+        {
+          "start": 27,
+          "en": "Pupils dance in front of a glowing Ganesh backdrop at the Annual Function 2024.",
+          "hi": "वार्षिक समारोह 2024 में गणेश जी की चमकती पृष्ठभूमि के सामने नृत्य करते विद्यार्थी."
+        },
+        {
+          "start": 29,
+          "en": "NCC cadets in khaki and green berets stand in a line on the school ground.",
+          "hi": "विद्यालय के मैदान पर खाकी वर्दी और हरी बेरेट में पंक्ति में खड़े एनसीसी कैडेट."
+        },
+        {
+          "start": 30,
+          "en": "The school's teachers stand together on the terrace at sunset, the women in navy sarees.",
+          "hi": "सूर्यास्त के समय छत पर एक साथ खड़े विद्यालय के शिक्षक, शिक्षिकाएँ नीली साड़ियों में."
+        },
+        {
+          "start": 33,
+          "en": "The school name, Nursery to Class 12 on the RBSE board, and Admissions 2027–28.",
+          "hi": "विद्यालय का नाम, आरबीएसई बोर्ड पर नर्सरी से कक्षा 12, और प्रवेश 2027–28।"
         }
       ]
     },
