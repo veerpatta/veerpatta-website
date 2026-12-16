@@ -4,10 +4,10 @@ for (const lang of ['hi', 'en']) {
   test(`${lang} pupils’ wheel responds to the keyboard and releases focus`, async ({page}) => {
     await page.setViewportSize({width: 360, height: 760});
     await page.goto(`/${lang}/`);
-    await expect(page.locator('[data-cover-illustration] img')).toHaveAttribute('alt', lang === 'hi' ? /एआई/ : /AI illustration/);
+    await expect(page.locator('#cover .hero-media img')).toHaveAttribute('alt', /\S/);
     const original = page.locator('#cover [data-photo-open]');
     await original.click();
-    await expect(page.locator('#photo-dialog img')).toHaveAttribute('src', /exhibition-pupils-amet-/);
+    await expect(page.locator('#photo-dialog img')).toHaveAttribute('src', /building-evening-light-/);
     await page.keyboard.press('Escape');
     await expect(original).toBeFocused();
     const opener = page.locator('[data-angle-open]');
@@ -54,7 +54,7 @@ for (const lang of ['hi', 'en']) {
     const photo = visible.locator('[data-photo-open]');
     await photo.click();
     await expect(page.locator('#photo-dialog')).toBeVisible();
-    await expect(page.locator('#photo-dialog img')).toHaveAttribute('src', /classroom-benches-1200/);
+    await expect(page.locator('#photo-dialog img')).toHaveAttribute('src', /classroom-benches-1600/);
     await page.keyboard.press('Escape');
     await expect(photo).toBeFocused();
     await page.close();

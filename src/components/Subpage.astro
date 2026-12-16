@@ -90,7 +90,7 @@ const services = [
 {slug !== 'admissions' && (
   <div class="inside-article-head">
   <PageHead lang={lang} kicker={page.kicker[lang]} title={page.title[lang]}
-    description={page.description[lang]} image={slug === 'beyond' ? 'ai-cricket-practice' : page.image} caption={page.caption?.[lang]}
+    description={page.description[lang]} image={page.image} caption={page.caption?.[lang]}
     links={pageLinks[slug]} />
   </div>
 )}

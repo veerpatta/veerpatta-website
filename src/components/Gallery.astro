@@ -19,9 +19,10 @@ const labels: Record<GalleryCategory, string> = {
   ncc: t('NCC', 'एनसीसी'),
 };
 const openingPhotos = [
-  'exhibition-pupils-amet', 'sports-podium-amet', 'house-colour-chair-race',
-  'language-exhibition', 'cadets-at-display', 'dance-footwork',
-  'nutrition-presentation', 'student-headset-desk',
+  'sports-day-girls-trophy', 'ihd-student-hosts', 'annual-function-ganesh-dance',
+  'exhibition-pupils-amet', 'ncc-cadets-line', 'ihd-white-gold-cheer',
+  'building-evening-light', 'slc-butterfly-project', 'sports-day-boys-podium',
+  'ihd-folk-dance', 'reception-lobby', 'sports-day-sprint',
 ];
 const albumIds = [
   ...openingPhotos.filter(id => galleryIds.includes(id)),
@@ -52,10 +53,10 @@ const albumIds = [
       </figure>
       <figure class="album-cover-print album-planets">
         <div class="album-cover-frame">
-          <Photo id="solar-system-visitors" lang={lang} phoneMaxWidth={384}
+          <Photo id="sports-day-girls-trophy" lang={lang} phoneMaxWidth={480}
             sizes="(min-width: 1460px) 355px, (min-width: 800px) 26vw, (min-width: 600px) 255px, 42vw" />
         </div>
-        <figcaption>{t('Visitors explore the pupils’ solar system.', 'विद्यार्थियों के बनाए सौरमंडल को देखते बच्चे।')}</figcaption>
+        <figcaption>{t('The green house girls lift the team trophy on Sports Day.', 'खेल दिवस पर टीम ट्रॉफ़ी उठाती हरे सदन की लड़कियाँ।')}</figcaption>
       </figure>
     </div>
   </div>
@@ -73,12 +74,12 @@ const albumIds = [
     <div class="album-filters" data-enhanced-gallery hidden role="group" aria-label={t('Filter photographs by subject', 'विषय के अनुसार तस्वीरें चुनें')}>
       {galleryCategories.map(category => <button type="button" data-gallery-filter={category} aria-pressed={category === 'all'}>{labels[category]}</button>)}
     </div>
-    <div class="album-grid">
+    <div class="album-masonry">
       {albumIds.map(id => {
         const photo = photos[id];
         return <figure class="album-print" data-gallery-category={photo.gallery}>
           <a href={photoUrl(id, photo.w)} data-photo-open data-photo-avif={photoUrl(id, photo.w, 'avif')} data-photo-caption={photo.alt[lang]}>
-            <Photo id={id} lang={lang} phoneMaxWidth={640} sizes="(min-width: 1400px) 400px, (min-width: 980px) 30vw, (min-width: 580px) 45vw, 92vw"/>
+            <Photo id={id} lang={lang} phoneMaxWidth={640} sizes="(min-width: 1400px) 330px, (min-width: 980px) 30vw, (min-width: 580px) 45vw, 92vw"/>
             <span class="album-enlarge" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2h5v5M14 2 8.5 7.5M7 14H2V9m0 5 5.5-5.5"/></svg>
             </span>
@@ -131,7 +132,7 @@ const albumIds = [
   .album-cover-frame :global(img) { object-fit: cover; }
   .album-dance .album-cover-frame { aspect-ratio: 4 / 5; }
   .album-planets .album-cover-frame { aspect-ratio: 2.1; }
-  .album-planets :global(img) { object-position: 38% center; }
+  .album-planets :global(img) { object-position: center 40%; }
   .album-cover-print figcaption { color: #2a4434; padding: .43rem .2rem .15rem; font-size: .8rem; line-height: 1.45; }
   @media (min-width: 800px) {
     .album-cover { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
@@ -148,23 +149,24 @@ const albumIds = [
   .album-filters button { border:1px solid #bdb2a3; font:inherit; font-weight:600; font-size:.86rem; color:var(--ink); background:transparent; min-height:44px; padding:.35rem .85rem; border-radius:2rem; }
   .album-filters button[aria-pressed=true] { border-color:var(--blue); color:white; background:var(--blue); }
   .album-filters button:hover:not([aria-pressed=true]) { background:var(--cream); }
-  .album-grid { display:grid; gap:1.7rem clamp(1rem,2.5vw,2.25rem); margin-top:1.4rem; padding-top:1.45rem; border-top:1px solid var(--line); }
-  .album-print { margin:0; min-width:0; }
-  .album-print a { position:relative; display:block; background:var(--cream); }
+  /* Masonry: every photograph keeps its own shape, nothing is cropped or letterboxed. */
+  .album-masonry { columns:1; column-gap:clamp(.8rem,2vw,1.4rem); margin-top:1.4rem; padding-top:1.45rem; border-top:1px solid var(--line); }
+  .album-print { margin:0 0 clamp(1.1rem,2.2vw,1.6rem); min-width:0; break-inside:avoid; }
+  .album-print[hidden] { display:none; }
+  .album-print a { position:relative; display:block; overflow:hidden; border-radius:12px; background:var(--cream); box-shadow:0 10px 26px -18px #0c1a3d99; }
   .album-print :global(picture) { display:block; height:auto; }
-  .album-print :global(img) { width:100%; height:auto; max-height:74svh; display:block; object-fit:contain; object-position:center!important; }
-  @media (min-width:580px) {
-    .album-print :global(img) { aspect-ratio:3/2; }
-    .album-print a { background:#f1ede4; }
-  }
+  .album-print :global(img) { width:100%; height:auto; max-height:78svh; object-fit:cover; display:block; object-position:center!important; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+  .album-print a:hover :global(img) { transform:scale(1.035); }
+  .album-print a:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
   .album-enlarge { position:absolute; right:.5rem; bottom:.5rem; padding:.4rem; display:grid; place-items:center; color:white; background:#172e40d9; border-radius:50%; }
-  .album-print figcaption { font-size:.88rem; line-height:1.5; color:var(--ink); margin-top:.55rem; }
+  .album-print figcaption { font-size:.86rem; line-height:1.5; color:var(--ink); margin-top:.5rem; }
   .album-films { background:var(--cream); }
   .album-film-grid { display:grid; gap:2rem; margin-top:1.7rem; }
   .album-visit { padding-block:clamp(2.4rem,5.5vw,4.6rem); background:var(--paper); }
   .album-visit .button { align-self:center; }
   :global(html[lang=hi]) .album-section-head h2, :global(html[lang=hi]) .album-visit h2 { line-height:1.35; }
-  @media (min-width:580px) { .album-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (min-width:580px) { .album-masonry { columns:2; } .album-print :global(img) { max-height:none; } }
   @media (min-width:760px) { .album-film-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media (min-width:980px) { .album-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (min-width:980px) { .album-masonry { columns:3; } }
+  @media (min-width:1400px) { .album-masonry { columns:4; } }
 </style>

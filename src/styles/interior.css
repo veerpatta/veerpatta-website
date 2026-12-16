@@ -77,6 +77,24 @@
   display: block;
   height: auto;
 }
+/* Photo headers: a rounded, softly shadowed print that settles in as the page opens. */
+.inside-head--photo figure.inside-head__media > .modern-photo {
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 22px 48px -28px #0c1a3dcc, 0 2px 6px #0c1a3d1f;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inside-head--photo figure.inside-head__media img { animation: inside-settle 1.1s cubic-bezier(.2,.7,.2,1) both; }
+  @supports (animation-timeline: scroll()) {
+    .inside-head--photo figure.inside-head__media img {
+      animation: inside-settle 1.1s cubic-bezier(.2,.7,.2,1) both, inside-drift linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 80svh;
+    }
+  }
+}
+@keyframes inside-settle { from { transform: scale(1.08); opacity: .4; } to { transform: scale(1.02); opacity: 1; } }
+@keyframes inside-drift { from { object-position: center 40%; } to { object-position: center 62%; } }
 .inside-head__media img {
   display: block;
   width: 100%;
