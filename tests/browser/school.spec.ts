@@ -67,11 +67,11 @@ test('high-density phones load the smaller homepage photographs', async ({ brows
   expect(new Set(stageSources).size).toBe(4);
   for (const thumbnail of await page.locator('.stage-image img').all()) {
     await thumbnail.scrollIntoViewIfNeeded();
-    await expect.poll(() => thumbnail.evaluate((img: HTMLImageElement) => img.currentSrc ? new URL(img.currentSrc).pathname : '')).toMatch(/-288\.(?:avif|webp)$/);
+    await expect.poll(() => thumbnail.evaluate((img: HTMLImageElement) => img.currentSrc ? new URL(img.currentSrc).pathname : '')).toMatch(/-(?:288|320)\.(?:avif|webp)$/);
   }
-  await expect(page.locator('#cover .keepsake img')).toHaveAttribute('fetchpriority', 'high');
+  await expect(page.locator('#cover .hero-media img')).toHaveAttribute('fetchpriority', 'high');
   const photos = [
-    { selector: '#cover .keepsake img', file: /ai-angle-wheel-(640|800)\.(?:avif|webp)$/ },
+    { selector: '#cover .hero-media img', file: /building-evening-light-(640|800)\.(?:avif|webp)$/ },
     { selector: '#morning img', file: /morning-cover-phone-full-(480|720)\.(?:avif|webp)$/ },
     { selector: '#school-film [data-video-src] img', file: /campus-spaces-poster-(480|640)\.(?:avif|webp)$/ },
   ];

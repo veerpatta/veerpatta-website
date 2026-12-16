@@ -1,34 +1,134 @@
 ---
 import ExhibitionLead from './ExhibitionLead.astro';
-import Illustration from './Illustration.astro';
 import Arrow from './Arrow.astro';
 import StoryScene from './StoryScene.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 import Photo from './Photo.astro';
 import VideoCard from './VideoCard.astro';
+import { photos, photoUrl } from '../data/media';
+import { schoolHouses } from '../data/content';
 import { pick, pathFor, admissionWhatsApp, site, type Lang } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = (en: string, hi: string) => pick(lang, en, hi);
 const stages = [
-  { label:t('Nursery & KG', 'नर्सरी और केजी'), photo:'junior-track-games-2025', body:t('Start with a glimpse of the early-years track games. Plan a first visit for Nursery, Junior KG or Senior KG.', 'छोटे बच्चों के खेलों की झलक देखें। नर्सरी, जूनियर केजी या सीनियर केजी के लिए विद्यालय आने की जानकारी लें।'), href:'admissions/pre-primary/' },
-  { label:t('Classes 1–5', 'कक्षा 1–5'), photo:'place-value-table', body:t('Place-value blocks, projects and English groups that follow each child’s learning level.', 'स्थानीय मान के लिए ब्लॉक, प्रोजेक्ट और सीखने के स्तर के अनुसार अंग्रेज़ी के समूह।'), href:'academics/#elga' },
-  { label:t('Classes 6–10', 'कक्षा 6–10'), photo:'basketball-court', body:t('Spot geometry on the basketball court. Follow the stages of learning up to the Class 10 board exams.', 'बास्केटबॉल कोर्ट पर ज्यामिति तलाशें। जानें कि छठी से दसवीं की बोर्ड परीक्षा तक पढ़ाई कैसे आगे बढ़ती है।'), href:'academics/#middle' },
-  { label:t('Classes 11–12', 'कक्षा 11–12'), photo:'greenhouse-exhibition-group', body:t('After Class 10, explore Arts, Science and Commerce. Ask the office which subjects you can take together.', 'दसवीं के बाद कला, विज्ञान और वाणिज्य के बारे में जानें। विषयों के विकल्प समझने के लिए कार्यालय से बात करें।'), href:'admissions/class-11/' }
+  { label:t('Nursery & KG', 'नर्सरी और केजी'), photo:'activity-room', body:t('Low round tables, bright blocks and crayons in the activity room. Plan a first visit for Nursery, Junior KG or Senior KG.', 'गतिविधि कक्ष में नीची गोल मेज़ें, रंग-बिरंगे ब्लॉक और क्रेयॉन। नर्सरी, जूनियर केजी या सीनियर केजी के लिए पहली मुलाक़ात तय करें।'), href:'admissions/pre-primary/' },
+  { label:t('Classes 1–5', 'कक्षा 1–5'), photo:'classroom-participation', body:t('Place-value blocks, projects and English groups that follow each child’s learning level.', 'स्थानीय मान के लिए ब्लॉक, प्रोजेक्ट और सीखने के स्तर के अनुसार अंग्रेज़ी के समूह।'), href:'academics/#elga' },
+  { label:t('Classes 6–10', 'कक्षा 6–10'), photo:'classroom-benches', body:t('Hands up in class, projects at the exhibition and every step of learning up to the Class 10 board exams.', 'कक्षा में उठते हाथ, प्रदर्शनी के प्रोजेक्ट और दसवीं की बोर्ड परीक्षा तक पढ़ाई का हर पड़ाव।'), href:'academics/#middle' },
+  { label:t('Classes 11–12', 'कक्षा 11–12'), photo:'science-lab', body:t('After Class 10, explore Arts, Science and Commerce. Ask the office which subjects you can take together.', 'दसवीं के बाद कला, विज्ञान और वाणिज्य के बारे में जानें। विषयों के विकल्प समझने के लिए कार्यालय से बात करें।'), href:'admissions/class-11/' }
 ];
+const campus = [
+  { id:'reception-lobby', label:t('Reception','स्वागत कक्ष') },
+  { id:'computer-lab-wide', label:t('Computer lab','कंप्यूटर लैब') },
+  { id:'campus-courtyard-colonnade', label:t('Courtyard','आँगन') },
+  { id:'classroom', label:t('Classrooms','कक्षाएँ') },
+  { id:'basketball-court', label:t('Basketball court','बास्केटबॉल कोर्ट') },
+  { id:'assembly-courtyard', label:t('Morning assembly','सुबह की प्रार्थना सभा') },
+  { id:'campus-green-field', label:t('Playing field','खेल का मैदान') },
+];
+const moments = [
+  { id:'sports-day-girls-trophy', label:t('Team trophy at the Annual Sports Day','वार्षिक खेल दिवस पर टीम ट्रॉफ़ी') },
+  { id:'ihd-white-gold-cheer', label:t('A trophy at the inter-house dance','अंतर-सदनीय नृत्य में ट्रॉफ़ी') },
+  { id:'annual-function-ganesh-dance', label:t('On stage at the Annual Function 2024','वार्षिक समारोह 2024 के मंच पर') },
+  { id:'prize-giving-podium', label:t('Medals on the Sports Day podium','खेल दिवस के विजय मंच पर पदक') },
+  { id:'slc-butterfly-project', label:t('Projects at the 2023 student-led conference','2023 के विद्यार्थी सम्मेलन के प्रोजेक्ट') },
+  { id:'ncc-cadets-line', label:t('NCC cadets on the school ground','विद्यालय के मैदान पर एनसीसी कैडेट') },
+  { id:'ihd-folk-dance', label:t('Folk dance on the lawn','लॉन पर लोकनृत्य') },
+  { id:'sports-day-sprint', label:t('The Sports Day sprint','खेल दिवस की दौड़') },
+];
+const projectUrl = pathFor(lang,'academics')+'#exhibitions';
+const open = (id: string) => ({ href: photoUrl(id, photos[id].w), 'data-photo-open': '', 'data-photo-avif': photoUrl(id, photos[id].w, 'avif'), 'data-photo-caption': photos[id].alt[lang] });
 ---
 <ExhibitionLead {lang} />
-<StoryScene {lang} />
 <section class="stage-section" id="stages" aria-labelledby="stages-title">
   <div class="wrap">
     <div class="spread-heading"><h2 id="stages-title">{t('Find your child’s class', 'अपने बच्चे की कक्षा चुनें')}</h2><a class="index-link" href={pathFor(lang,'admissions')+'#classes'}>{t('All admission options', 'प्रवेश के सभी विकल्प')} <span aria-hidden="true"><Arrow/></span></a></div>
     <div class="stage-index">{stages.map(stage =>
       <a class="stage-link" href={pathFor(lang)+stage.href}>
-        <div class="stage-image"><Photo id={stage.photo} lang={lang} phoneMaxWidth={288} sizes="(min-width: 1460px) 315px, (min-width: 1000px) 23vw, (min-width: 600px) 43vw, (min-width: 391px) 90px, 80px"/></div>
+        <div class="stage-image"><Photo id={stage.photo} lang={lang} phoneMaxWidth={320} sizes="(min-width: 1460px) 315px, (min-width: 1000px) 23vw, (min-width: 600px) 43vw, (min-width: 391px) 90px, 80px"/></div>
         <div class="stage-text"><h3>{stage.label}</h3><p>{stage.body}</p></div><span class="stage-go" aria-hidden="true"><Arrow direction="up-right"/></span>
       </a>)}</div>
   </div>
 </section>
+
+<section class="glance" id="campus" aria-labelledby="glance-title">
+  <div class="wrap">
+    <div class="spread-heading spread-heading--light">
+      <div><p class="location-line">{t('Opposite Mela Ground, Amet','मेला ग्राउंड के सामने, आमेट')}</p><h2 id="glance-title">{t('Step inside the campus','परिसर के भीतर चलिए')}</h2></div>
+      <a class="index-link" href={pathFor(lang,'gallery')+'?category=campus#photos'}>{t('More campus photos','परिसर की और तस्वीरें')} <span aria-hidden="true"><Arrow/></span></a>
+    </div>
+    <ul class="glance-grid">{campus.map((item, index) =>
+      <li class={`glance-tile glance-tile--${index + 1}`}>
+        <a {...open(item.id)} aria-label={`${item.label}: ${t('open the photograph','तस्वीर खोलें')}`}>
+          <Photo id={item.id} {lang} phoneMaxWidth={index === 0 ? 800 : 480} sizes={index === 0 ? '(min-width: 1000px) 640px, 92vw' : '(min-width: 1000px) 320px, 46vw'} />
+          <span class="glance-label">{item.label}</span>
+        </a>
+      </li>)}</ul>
+  </div>
+</section>
+
+<section class="doing" id="learning" aria-labelledby="doing-title">
+  <div class="wrap doing-layout">
+    <figure class="doing-photo">
+      <a {...open('angle-wheel-demonstration')}><Photo id="angle-wheel-demonstration" {lang} phoneMaxWidth={800} sizes="(min-width: 900px) 52vw, 92vw" /></a>
+      <figcaption>{t('Pupils explain their handmade angle wheel at the learning exhibition.','शैक्षिक प्रदर्शनी में अपना बनाया कोण-चक्र समझाते विद्यार्थी।')}</figcaption>
+    </figure>
+    <div class="doing-copy">
+      <p class="location-line">{t('Learning by doing','करके सीखना')}</p>
+      <h2 id="doing-title">{t('Today, the','आज बच्चे')} <em>{t('children teach.','सिखाएँगे।')}</em></h2>
+      <p>{t('At the learning exhibition, pupils show their families how a handmade angle wheel works, how blood moves between the heart and lungs and how the seasons change. Turn the pointer yourself.','शैक्षिक प्रदर्शनी में बच्चे अपने परिवारों को दिखाते हैं कि हाथ से बना कोण-चक्र कैसे काम करता है, दिल और फेफड़ों के बीच ख़ून कैसे बहता है और मौसम कैसे बदलते हैं। सुई ख़ुद घुमाकर देखिए।')}</p>
+      <div class="doing-actions">
+        <a class="doing-try" href={projectUrl} data-angle-open>{t('Try the angle wheel','कोण-चक्र घुमाएँ')} <Arrow direction="up-right"/></a>
+        <a class="index-link" href={projectUrl}>{t('See the projects','प्रोजेक्ट देखें')} <span aria-hidden="true"><Arrow/></span></a>
+      </div>
+      <ul class="doing-strip">{['slc-butterfly-project','exhibition-seasons-model','circulatory-model'].map(id =>
+        <li><a {...open(id)} aria-label={photos[id].alt[lang]}><Photo {id} {lang} phoneMaxWidth={320} sizes="(min-width: 900px) 12vw, 28vw" /></a></li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<StoryScene {lang} />
+
+<section class="houses" id="houses" aria-labelledby="houses-band-title">
+  <div class="houses-media"><Photo id="sports-day-house-flags" {lang} phoneMaxWidth={800} sizes="100vw" /></div>
+  <div class="wrap houses-inner">
+    <p class="location-line">{t('Sports Day and the inter-house dance','खेल दिवस और अंतर-सदनीय नृत्य')}</p>
+    <h2 id="houses-band-title">{t('Four houses, one school','चार सदन, एक विद्यालय')}</h2>
+    <p>{t('Every pupil belongs to a house named from Mewar’s history. On Sports Day and at the inter-house dance, the houses compete hard and cheer each other on.','हर विद्यार्थी किसी एक सदन का सदस्य है, जिसका नाम मेवाड़ के इतिहास से लिया गया है। खेल दिवस और अंतर-सदनीय नृत्य में सदन जमकर मुकाबला करते हैं और एक-दूसरे का हौसला भी बढ़ाते हैं।')}</p>
+    <ul class="house-chips">{schoolHouses.map(house =>
+      <li data-house={house.key}><span aria-hidden="true"></span><strong>{house.name[lang]}</strong><small>{house.colour[lang]}</small></li>)}</ul>
+    <a class="index-link" href={pathFor(lang,'beyond')+'#houses'}>{t('School life','स्कूल जीवन')} <span aria-hidden="true"><Arrow/></span></a>
+  </div>
+</section>
+
+<section class="moments" id="moments" aria-labelledby="moments-title">
+  <div class="wrap">
+    <div class="spread-heading">
+      <h2 id="moments-title">{t('Proud moments','गर्व के पल')}</h2>
+      <a class="index-link" href={pathFor(lang,'gallery')+'#photos'}>{t('Open the school album','विद्यालय का एल्बम खोलें')} <span aria-hidden="true"><Arrow/></span></a>
+    </div>
+  </div>
+  <ul class="moment-rail" aria-label={t('Photographs from school events','विद्यालय के कार्यक्रमों की तस्वीरें')}>{moments.map(item =>
+    <li class="moment">
+      <a {...open(item.id)}>
+        <Photo id={item.id} {lang} phoneMaxWidth={480} sizes="(min-width: 1000px) 340px, 72vw" />
+        <span>{item.label}</span>
+      </a>
+    </li>)}</ul>
+</section>
+
+<section class="teachers" id="teachers" aria-labelledby="teachers-title">
+  <div class="wrap teachers-layout">
+    <figure class="teachers-photo"><a {...open('teachers-sunset')}><Photo id="teachers-sunset" {lang} phoneMaxWidth={800} sizes="(min-width: 900px) 60vw, 92vw" /></a></figure>
+    <div class="teachers-copy">
+      <p class="location-line">{t('Our teachers','हमारे शिक्षक')}</p>
+      <h2 id="teachers-title">{t('The people your child will learn from','जिनसे आपका बच्चा सीखेगा')}</h2>
+      <p>{t('Meet the teachers on a school visit and ask them about your child’s class. Our teachers keep learning too, here at a robotics workshop.','स्कूल आएँ तो शिक्षकों से मिलिए और बच्चे की कक्षा के बारे में पूछिए। हमारे शिक्षक भी सीखते रहते हैं, जैसे इस रोबोटिक्स कार्यशाला में।')}</p>
+      <a class="teachers-inset" {...open('teachers-robotics-training')} aria-label={photos['teachers-robotics-training'].alt[lang]}><Photo id="teachers-robotics-training" {lang} phoneMaxWidth={480} sizes="(min-width: 900px) 260px, 60vw" /></a>
+    </div>
+  </div>
+</section>
+
 <section class="school-album" id="school-film"><div class="wrap album-grid">
   <div><p class="location-line">{t('Around the campus', 'परिसर की झलक')}</p><h2>{t('A walk through the school', 'चलिए, स्कूल देखें')}</h2>
   <p>{t('See the spaces before you visit. Tap to play a short, silent film made from school photographs.', 'आने से पहले स्कूल को देख लें। स्कूल की तस्वीरों से बनी यह छोटी, मूक फ़िल्म देखने के लिए टैप करें।')}</p>
@@ -37,7 +137,7 @@ const stages = [
 </div></section>
 <section class="visit-strip" id="visit" aria-labelledby="visit-title">
   <div class="wrap visit-layout">
-    <Illustration id="ai-pupils-arriving" {lang} sizes="(min-width: 1400px) 580px, (min-width: 850px) 44vw, 91vw"/>
+    <figure class="visit-photo"><Photo id="campus-approach" {lang} phoneMaxWidth={800} sizes="(min-width: 1400px) 580px, (min-width: 850px) 44vw, 91vw"/></figure>
     <div>
       <p class="location-line">{t('Your visit', 'आपकी मुलाक़ात')}</p>
       <h2 id="visit-title">{t('Opposite Mela Ground, Amet', 'मेला ग्राउंड के सामने, आमेट')}</h2>
@@ -68,4 +168,109 @@ const stages = [
   .visit-wa { background: var(--palm); color: #fff; }
   .visit-call { border: 1px solid var(--indigo); color: var(--indigo); }
 
+  .visit-photo{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px #0c1a3d26}
+  .visit-photo :global(picture){display:block}
+  .visit-photo :global(img){width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+
+  /* Shared: tiles open the full photograph in the page's photo dialog. */
+  .glance a,.doing a,.moment a,.teachers a{display:block}
+  .glance :global(img),.moment :global(img),.doing-strip :global(img),.teachers-photo :global(img),.teachers-inset :global(img){width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .glance :global(picture),.moment :global(picture),.doing-strip :global(picture),.teachers-photo :global(picture),.teachers-inset :global(picture){display:block;height:100%}
+  .glance a:hover :global(img),.moment a:hover :global(img),.doing-strip a:hover :global(img),.teachers a:hover :global(img){transform:scale(1.045)}
+  .glance a:focus-visible,.moment a:focus-visible,.doing a:focus-visible,.teachers a:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+
+  /* Campus at a glance: a bento of the real rooms and grounds. */
+  .glance{padding-block:clamp(40px,6vw,96px);background:#0c1a3d;color:#fff}
+  .glance h2{color:#fff}
+  .glance .location-line{color:#f6cf72}
+  .glance .index-link{color:#f6cf72}
+  .glance-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:clamp(130px,38vw,200px);gap:10px}
+  .glance-tile{position:relative;overflow:hidden;border-radius:14px;background:#1a2b55}
+  .glance-tile a{height:100%}
+  .glance-tile--1{grid-column:1/-1;grid-row:span 2}
+  .glance-label{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;background:linear-gradient(transparent,#0a1633d9);font-weight:700;font-size:.9rem;line-height:1.3}
+  @media(min-width:1000px){
+    .glance-grid{grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,14vw,215px);gap:14px}
+    .glance-grid{grid-template-rows:repeat(3,clamp(150px,14vw,215px))}
+    .glance-tile--1{grid-area:1/1/3/3}
+    .glance-tile--2{grid-area:1/3/2/4}
+    .glance-tile--3{grid-area:1/4/2/5}
+    .glance-tile--4{grid-area:2/3/4/4}
+    .glance-tile--5{grid-area:2/4/3/5}
+    .glance-tile--6{grid-area:3/4/4/5}
+    .glance-tile--7{grid-area:3/1/4/3}
+    .glance-label{font-size:1rem;padding:36px 16px 14px}
+  }
+
+  /* Learning by doing: the exhibition and the angle wheel. */
+  .doing{padding-block:clamp(40px,6vw,96px);background:#fbf7ee}
+  .doing-layout{display:grid;gap:clamp(22px,4vw,64px);align-items:center}
+  .doing-photo{margin:0}
+  .doing-photo a{border-radius:18px;overflow:hidden;box-shadow:0 20px 50px #3b2a1226;transform:rotate(-1.2deg)}
+  .doing-photo :global(picture){display:block}
+  .doing-photo :global(img){width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+  .doing-photo figcaption{margin-top:.8rem;font-size:.84rem;color:var(--muted)}
+  .doing-copy h2{font:400 clamp(2.3rem,5vw,4.4rem)/1.03 'Exhibition',var(--display);letter-spacing:-.04em;margin:.7rem 0 1rem}
+  .doing-copy h2 em{color:#b73f26}
+  .doing-copy p:not(.location-line){color:var(--muted);line-height:1.65;max-width:50ch}
+  .doing-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;margin-top:1.3rem}
+  .doing-try{display:inline-flex !important;align-items:center;gap:.6rem;min-height:48px;padding:.8rem 1.35rem;border-radius:999px;background:#112c53;color:#fff;font-weight:700}
+  .doing-try:hover{background:#1d4476}
+  .doing-strip{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .doing-strip li{aspect-ratio:1;border-radius:12px;overflow:hidden;background:#eadfca}
+  .doing-strip a{height:100%}
+  :global(html[lang=hi]) .doing-copy h2{font:400 clamp(2.1rem,4.6vw,3.9rem)/1.25 var(--heading-hi);letter-spacing:0}
+  :global(html[lang=hi]) .doing-copy h2 em{font-style:normal}
+  @media(min-width:900px){.doing-layout{grid-template-columns:1.08fr .92fr}}
+
+  /* Houses: the four house flags on the Sports Day track behind the copy. */
+  .houses{position:relative;isolation:isolate;overflow:hidden;color:#fff;padding-block:clamp(70px,14vw,190px) clamp(40px,6vw,80px);background:#0c1a3d}
+  .houses-media{position:absolute;inset:0;z-index:-2}
+  .houses-media :global(picture){display:block;height:100%}
+  .houses-media :global(img){width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+  .houses::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0a163340,#0a1633b3 55%,#0a1633f0)}
+  .houses .location-line{color:#f6cf72}
+  .houses h2{color:#fff;font-size:clamp(2.2rem,5vw,4.4rem);margin:.6rem 0 .8rem;text-shadow:0 2px 18px #0a163399}
+  .houses-inner > p:not(.location-line){max-width:52ch;color:#e9eef8;line-height:1.65}
+  .house-chips{list-style:none;padding:0;margin:1.5rem 0 1rem;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px}
+  .house-chips li{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:.7rem;align-items:center;padding:.75rem .9rem;border-radius:12px;background:#ffffff14;border:1px solid #ffffff2e;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .house-chips span{grid-row:1/3;width:14px;height:36px;border-radius:4px;background:var(--house)}
+  .house-chips strong{font-size:.98rem;line-height:1.25}
+  .house-chips small{font-size:.78rem;color:#d7deeb}
+  .house-chips [data-house=red]{--house:#d9342b}
+  .house-chips [data-house=blue]{--house:#12a7e0}
+  .house-chips [data-house=yellow]{--house:#f2b705}
+  .house-chips [data-house=green]{--house:#2f9a4c}
+  .houses .index-link{color:#f6cf72}
+  @media(min-width:760px){.house-chips{grid-template-columns:repeat(4,1fr)}}
+
+  /* Proud moments: a swipeable rail of event photographs. */
+  .moments{padding-block:clamp(40px,6vw,96px) clamp(30px,4vw,60px)}
+  .moment-rail{list-style:none;margin:0;padding:4px max(20px,calc((100vw - 1320px)/2)) 22px;display:grid;grid-auto-flow:column;grid-auto-columns:min(72vw,340px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,calc((100vw - 1320px)/2));scrollbar-width:thin;scrollbar-color:#c9b79a transparent;overscroll-behavior-x:contain}
+  .moment{scroll-snap-align:start}
+  .moment a{position:relative;height:100%;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#e8dfcd;box-shadow:0 10px 28px #172e401f}
+  .moment span{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,#0a1633e6);color:#fff;font-weight:700;font-size:.92rem;line-height:1.35}
+  @media(min-width:600px){.moment-rail{padding-inline:max(32px,calc((100vw - 1320px)/2));scroll-padding-inline:max(32px,calc((100vw - 1320px)/2))}}
+
+  /* Teachers */
+  .teachers{padding-block:clamp(30px,5vw,80px) clamp(40px,6vw,96px)}
+  .teachers-layout{display:grid;gap:clamp(22px,4vw,64px);align-items:center}
+  .teachers-photo{margin:0}
+  .teachers-photo a{border-radius:18px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 20px 50px #0c1a3d26}
+  .teachers-copy h2{font-size:clamp(2rem,3.8vw,3.6rem);margin:.7rem 0 .9rem;letter-spacing:-.035em}
+  .teachers-copy p:not(.location-line){color:var(--muted);line-height:1.65;max-width:48ch}
+  .teachers-inset{margin-top:1.3rem;width:min(60%,260px);aspect-ratio:4/3;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px #0c1a3d2e;border:4px solid #fff;transform:rotate(1.6deg)}
+  @media(min-width:900px){.teachers-layout{grid-template-columns:1.35fr .9fr}}
+
+  /* Reveal on scroll: compositor-only, skipped for reduced motion. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .glance-tile,.doing-photo,.doing-copy,.moment,.teachers-photo,.teachers-copy,.houses-inner{animation:home-rise-in linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+      .glance-tile:nth-child(even),.moment:nth-child(even){animation-range:entry 8% entry 65%}
+      .houses-media{inset:-12% 0}
+      .houses-media :global(img){animation:houses-drift linear both;animation-timeline:view();animation-range:cover}
+      @keyframes home-rise-in{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:none}}
+      @keyframes houses-drift{from{transform:translateY(-8%)}to{transform:translateY(8%)}}
+    }
+  }
 </style>

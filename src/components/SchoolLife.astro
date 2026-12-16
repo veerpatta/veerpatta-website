@@ -1,7 +1,7 @@
 ---
-import Illustration from './Illustration.astro';
 import Arrow from './Arrow.astro';
-import { pageContent, schoolHouses } from '../data/content';
+import { schoolHouses } from '../data/content';
+import { photos } from '../data/media';
 import { pathFor, pick, type Lang } from '../data/site';
 import Photo from './Photo.astro';
 import VideoCard from './VideoCard.astro';
@@ -33,19 +33,25 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
       </article>
     </div>
     <div class="inside-life-pair sports-visuals">
-      <Illustration id="ai-court-passing" {lang} sizes="(min-width: 770px) 43vw, 94vw" />
-      <figure class="inside-figure">
-        <Photo id="sports-podium-amet" {lang} phoneMaxWidth={800} sizes="(min-width: 770px) 43vw, 94vw" />
-        <figcaption>{pageContent.beyond.caption?.[lang]}</figcaption>
-      </figure>
+      {['basketball-court', 'sports-day-girls-trophy'].map(id => (
+        <figure class="inside-figure">
+          <Photo id={id} {lang} phoneMaxWidth={800} sizes="(min-width: 770px) 43vw, 94vw" />
+          <figcaption>{photos[id].alt[lang]}</figcaption>
+        </figure>
+      ))}
     </div>
     <div class="inside-life-pair sports-visuals">
-      <Illustration id="ai-cricket-nets" {lang} sizes="(min-width: 770px) 43vw, 94vw" />
-      <Illustration id="ai-basketball-court" {lang} sizes="(min-width: 770px) 43vw, 94vw" />
+      {['cricket-nets', 'football-match'].map(id => (
+        <figure class="inside-figure">
+          <Photo id={id} {lang} phoneMaxWidth={800} sizes="(min-width: 770px) 43vw, 94vw" />
+          <figcaption>{photos[id].alt[lang]}</figcaption>
+        </figure>
+      ))}
     </div>
-    <div class="sports-visuals">
-      <Illustration id="ai-lawn-relay" {lang} sizes="(min-width: 1360px) 1320px, 94vw" />
-    </div>
+    <figure class="inside-figure sports-visuals sports-wide">
+      <Photo id="sports-day-sprint" {lang} phoneMaxWidth={800} sizes="(min-width: 1360px) 1320px, 94vw" />
+      <figcaption>{photos['sports-day-sprint'].alt[lang]}</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -86,4 +92,6 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
 
 <style>
   .sports-visuals { margin-block-start: clamp(1.25rem, 3vw, 2.5rem); }
+  .sports-wide :global(img) { aspect-ratio: 16 / 9; object-fit: cover; }
+  @media (min-width: 770px) { .sports-wide :global(img) { aspect-ratio: 21 / 9; } }
 </style>
