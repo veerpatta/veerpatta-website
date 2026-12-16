@@ -33,7 +33,7 @@ for (const lang of ['en', 'hi']) {
       expect(size?.height).toBeGreaterThanOrEqual(44);
       expect(size?.width).toBeGreaterThanOrEqual(44);
     }
-    await expect(actions.locator('.mobile-call')).toHaveAttribute('href','tel:+917976199548');
+    await expect(actions.locator('.mobile-call')).toHaveAttribute('href','tel:+919413748575');
     await actions.locator('.mobile-admission').click();
     await expect(page).toHaveURL(new RegExp(`/${lang}/admissions/#classes$`));
     await expect(page.locator('#classes [data-admission-class]')).toHaveCount(15);

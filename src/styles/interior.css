@@ -234,6 +234,7 @@ a.inside-contact__number { text-decoration: underline; text-decoration-thickness
 }
 .visit-guide__grid { align-items: start; }
 .visit-guide address { display: grid; gap: .13rem; font-style: normal; font-size: 1.05rem; line-height: 1.6; margin: 1rem 0 1.2rem; }
+.visit-guide address a { justify-self: start; min-block-size: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: .22em; }
 .visit-guide__note { margin-block-start: 1.5rem; padding-block-start: 1.25rem; border-top: 1px solid var(--inside-rule); }
 .visit-guide__note p { color: var(--inside-muted); margin-block-start: .65rem; max-width: 52ch; }
 .visit-guide__note .inside-link { margin-block-start: .35rem; }
