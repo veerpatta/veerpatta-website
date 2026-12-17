@@ -9,7 +9,7 @@ const {lang}=Astro.props;
 const t=(en:string,hi:string)=>pick(lang,en,hi);
 const prefix=t('AI illustration','एआई से बनाया गया चित्र');
 const chapters=[
-  {scene:'morning-cover',photo:'amet-campus-terrace-clean',id:'morning',lead:t('A day at','वीर पत्ता में'),title:t('Veer Patta.','एक दिन।'),href:'#school-film',action:t('Campus film · 0:20','स्कूल की फ़िल्म · 0:20')},
+  {scene:'morning-cover',photo:'amet-campus-terrace-clean',id:'morning',lead:t('A day at','वीर पत्ता में'),title:t('Veer Patta.','एक दिन।'),href:'#school-film',action:t('Campus film · 0:36','स्कूल की फ़िल्म · 0:36')},
   {scene:'front-steps',photo:'campus-front-clean',id:'arrival',lead:t('Up the','स्कूल की'),title:t('front steps.','सीढ़ियाँ।'),href:pathFor(lang,'about'),action:t('Our school','हमारा स्कूल')},
   {scene:'blue-benches',photo:'classroom-benches',id:'classroom',lead:t('At the','नीली बेंचों'),title:t('blue benches.','पर पढ़ाई।'),href:pathFor(lang,'academics'),action:t('How we learn','पढ़ाई कैसे होती है')},
   {scene:'exhibition',photo:'angle-wheel-demonstration',id:'exhibition',lead:t('See what','बच्चों के बनाए'),title:t('we made.','मॉडल।'),href:pathFor(lang,'academics')+'#exhibitions',action:t('Explore the projects','प्रोजेक्ट देखें')},
