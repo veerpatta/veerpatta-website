@@ -15,7 +15,7 @@ const stages = [
   { label:t('Nursery & KG', 'नर्सरी और केजी'), photo:'activity-room', body:t('Low round tables, bright blocks and crayons in the activity room. Plan a first visit for Nursery, Junior KG or Senior KG.', 'गतिविधि कक्ष में नीची गोल मेज़ें, रंग-बिरंगे ब्लॉक और क्रेयॉन। नर्सरी, जूनियर केजी या सीनियर केजी के लिए पहली मुलाक़ात तय करें।'), href:'admissions/pre-primary/' },
   { label:t('Classes 1–5', 'कक्षा 1–5'), photo:'classroom-participation', body:t('Place-value blocks, projects and English groups that follow each child’s learning level.', 'स्थानीय मान के लिए ब्लॉक, प्रोजेक्ट और सीखने के स्तर के अनुसार अंग्रेज़ी के समूह।'), href:'academics/#elga' },
   { label:t('Classes 6–10', 'कक्षा 6–10'), photo:'classroom-benches', body:t('Hands up in class, projects at the exhibition and every step of learning up to the Class 10 board exams.', 'कक्षा में उठते हाथ, प्रदर्शनी के प्रोजेक्ट और दसवीं की बोर्ड परीक्षा तक पढ़ाई का हर पड़ाव।'), href:'academics/#middle' },
-  { label:t('Classes 11–12', 'कक्षा 11–12'), photo:'science-lab', body:t('After Class 10, explore Arts, Science and Commerce. Ask the office which subjects you can take together.', 'दसवीं के बाद कला, विज्ञान और वाणिज्य के बारे में जानें। विषयों के विकल्प समझने के लिए कार्यालय से बात करें।'), href:'admissions/class-11/' }
+  { label:t('Classes 11–12', 'कक्षा 11–12'), photo:'science-lab', body:t('Choose Science, Commerce or Arts. Mathematics is available too. Ask which subjects you can take together.', 'विज्ञान, वाणिज्य या कला चुनें। गणित भी उपलब्ध है। साथ में कौन-से विषय ले सकते हैं, यह पूछें।'), href:'admissions/class-11/' }
 ];
 const campus = [
   { id:'reception-lobby', label:t('Reception','स्वागत कक्ष') },
@@ -54,7 +54,7 @@ const open = (id: string) => ({ href: photoUrl(id, photos[id].w), 'data-photo-op
 <section class="glance" id="campus" aria-labelledby="glance-title">
   <div class="wrap">
     <div class="spread-heading spread-heading--light">
-      <div><p class="location-line">{t('Opposite Mela Ground, Amet','मेला ग्राउंड के सामने, आमेट')}</p><h2 id="glance-title">{t('Step inside the campus','परिसर के भीतर चलिए')}</h2></div>
+      <div><a class="location-line" href={pathFor(lang,'about')+'#school-records'}>{t('Opposite Mela Ground, Amet','मेला ग्राउंड के सामने, आमेट')} <Arrow/></a><h2 id="glance-title">{t('Step inside the campus','परिसर के भीतर चलिए')}</h2></div>
       <a class="index-link" href={pathFor(lang,'gallery')+'?category=campus#photos'}>{t('More campus photos','परिसर की और तस्वीरें')} <span aria-hidden="true"><Arrow/></span></a>
     </div>
     <ul class="glance-grid">{campus.map((item, index) =>

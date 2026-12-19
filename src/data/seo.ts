@@ -12,17 +12,17 @@ export const brandSuffix = (lang: Lang) => pick(lang, 'Veer Patta School, Amet',
 
 export const pageMeta: Record<string, Meta> = {
   '': {
-    title: ['Veer Patta Senior Secondary School, Amet | English medium, RBSE', 'वीर पत्ता सीनियर सेकेंडरी स्कूल, आमेट | अंग्रेज़ी माध्यम, आरबीएसई'],
+    title: ['Veer Patta School, Amet | K–12, English Medium, RBSE', 'वीर पत्ता स्कूल, आमेट | अंग्रेज़ी माध्यम, आरबीएसई, नर्सरी से 12वीं'],
     description: [
-      'English-medium RBSE school in Amet, Rajsamand, from Nursery to Class 12, with Science, Commerce and Arts in Classes 11–12. Opposite Mela Ground.',
-      'आमेट, राजसमंद का अंग्रेज़ी माध्यम आरबीएसई विद्यालय। नर्सरी से कक्षा 12 तक, कक्षा 11–12 में विज्ञान, वाणिज्य और कला। मेला ग्राउंड के सामने।'
+      'Veer Patta is an English-medium RBSE school in Amet, Rajsamand 313332, from Nursery to Class 12 (K–12). Classes 11–12 offer Science, Commerce and Arts.',
+      'आमेट, राजसमंद 313332 में वीर पत्ता अंग्रेज़ी माध्यम का आरबीएसई (RBSE) विद्यालय है। नर्सरी से कक्षा 12 तक पढ़ाई और कक्षा 11–12 में विज्ञान, वाणिज्य और कला।'
     ]
   },
   about: {
-    title: ['About our school', 'हमारे विद्यालय के बारे में'],
+    title: ['Our campus, Nursery to Class 12', 'हमारा परिसर, नर्सरी से कक्षा 12 तक'],
     description: [
-      'Veer Patta Senior Secondary School, Amet (Rajsamand): an English-medium RBSE school, Nursery to Class 12, run by Rani Heer Kanwar Shikshan Sansthan.',
-      'वीर पत्ता सीनियर सेकेंडरी स्कूल, आमेट (राजसमंद): नर्सरी से कक्षा 12 तक अंग्रेज़ी माध्यम आरबीएसई विद्यालय, रानी हीर कंवर शिक्षण संस्थान द्वारा संचालित।'
+      'Veer Patta Public School Amet and Shri Veer Patta Senior Secondary School share one campus opposite Mela Ground. English-medium RBSE, Nursery to Class 12.',
+      'वीर पत्ता पब्लिक स्कूल आमेट और श्री वीर पत्ता सीनियर सेकेंडरी स्कूल एक ही परिसर में हैं। अंग्रेज़ी माध्यम, आरबीएसई, नर्सरी से कक्षा 12 तक।'
     ]
   },
   academics: {
@@ -49,8 +49,8 @@ export const pageMeta: Record<string, Meta> = {
   'admissions/class-11': {
     title: ['Class 11 Science, Commerce, Arts', 'कक्षा 11 विज्ञान, वाणिज्य, कला प्रवेश'],
     description: [
-      'Class 11 admission in Amet, Rajsamand: Science, Commerce and Arts streams under RBSE. Ask about subject combinations, eligibility, fees and a visit.',
-      'आमेट, राजसमंद में कक्षा 11 प्रवेश: आरबीएसई के विज्ञान, वाणिज्य और कला संकाय। विषय, पात्रता, फ़ीस और स्कूल आने का समय पूछें।'
+      'Class 11 admission in Amet, Rajsamand. English-medium RBSE Science, Commerce and Arts. Mathematics is available. Ask about subject combinations and fees.',
+      'आमेट, राजसमंद में कक्षा 11 में प्रवेश। अंग्रेज़ी माध्यम, आरबीएसई के विज्ञान, वाणिज्य और कला संकाय। गणित भी उपलब्ध है। विषयों के विकल्प और फ़ीस पूछें।'
     ]
   },
   beyond: {
@@ -121,11 +121,28 @@ export const profiles = {
 /** schema.org data for every page: the school, the website, and where the page sits in the site. */
 export function structuredData(lang: Lang, slug: string, pageTitle: string, canonical: string) {
   const schoolId = `${site.url}/#school`;
+  const campus = {
+    '@type': 'Place',
+    '@id': site.url + '/#amet-campus',
+    name: 'Veer Patta School, Amet',
+    hasMap: profiles.googleMaps,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Opp. Mela Ground, Amet–Kelwa Road',
+      addressLocality: 'Amet',
+      addressRegion: 'Rajasthan',
+      postalCode: '313332',
+      addressCountry: 'IN'
+    }
+  };
+  const identifier = (propertyID: string, value: string) => ({ '@type': 'PropertyValue', propertyID, value });
   const school = {
     '@type': ['School', 'EducationalOrganization'],
     '@id': schoolId,
     name: site.name,
-    alternateName: [site.fullName, 'Veer Patta School', 'VPPS', site.nameHi],
+    alternateName: [site.fullName, 'Veer Patta School', 'VPPS', site.nameHi, site.fullNameHi],
+    identifier: [identifier('UDISE', site.seniorUdise), identifier('RBSE school code', site.rbseCode)],
+    location: { '@id': campus['@id'] },
     description: pick(lang, ...pageMeta[''].description),
     url: `${site.url}/en/`,
     logo: `${site.url}/assets/images/school-logo-240.webp`,
@@ -137,14 +154,7 @@ export function structuredData(lang: Lang, slug: string, pageTitle: string, cano
       opens: site.hours.opens,
       closes: site.hours.closes
     },
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Opp. Mela Ground, Amet–Kelwa Road',
-      addressLocality: 'Amet',
-      addressRegion: 'Rajasthan',
-      postalCode: '313332',
-      addressCountry: 'IN'
-    },
+    address: campus.address,
     areaServed: [
       { '@type': 'City', name: 'Amet' },
       { '@type': 'AdministrativeArea', name: 'Rajsamand district' }
@@ -154,15 +164,26 @@ export function structuredData(lang: Lang, slug: string, pageTitle: string, cano
     knowsLanguage: ['en', 'hi'],
     parentOrganization: { '@type': 'Organization', name: site.society, address: site.societyAddress }
   };
+  const publicSchool = {
+    '@type': 'School',
+    '@id': site.url + '/#public-school',
+    name: site.publicName,
+    alternateName: site.publicNameHi,
+    identifier: identifier('UDISE', site.publicUdise),
+    location: { '@id': campus['@id'] },
+    url: site.url + '/en/about/#school-records'
+  };
   const website = {
     '@type': 'WebSite',
     '@id': `${site.url}/#website`,
     url: `${site.url}/`,
     name: site.name,
+    alternateName: [site.publicName, site.publicNameHi, site.fullName, site.fullNameHi],
+    about: [{ '@id': schoolId }, { '@id': publicSchool['@id'] }],
     inLanguage: ['en-IN', 'hi-IN'],
     publisher: { '@id': schoolId }
   };
-  const graph: object[] = [school, website];
+  const graph: object[] = [school, publicSchool, campus, website];
   if (slug) {
     graph.push({
       '@type': 'BreadcrumbList',

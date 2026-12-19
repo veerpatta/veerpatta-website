@@ -1,6 +1,6 @@
 ---
 import Arrow from './Arrow.astro';
-import { pathFor, pick, type Lang } from '../data/site';
+import { pathFor, pick, site, type Lang } from '../data/site';
 import Photo from './Photo.astro';
 import SocietyNote from './SocietyNote.astro';
 import VideoCard from './VideoCard.astro';
@@ -10,8 +10,8 @@ const { lang } = Astro.props;
 const t = (en: string, hi: string) => pick(lang, en, hi);
 
 const facts = [
-  { label: t('Location', 'स्थान'), value: t('Amet, Rajsamand', 'आमेट, राजसमंद') },
-  { label: t('School stages', 'कक्षाएँ'), value: t('Nursery to Class 12', 'नर्सरी से कक्षा 12') },
+  { label: t('Medium of instruction', 'पढ़ाई का माध्यम'), value: t('English', 'अंग्रेज़ी') },
+  { label: t('School stages', 'कक्षाएँ'), value: t('Nursery to Class 12 (K–12)', 'नर्सरी से कक्षा 12 तक (K–12)') },
   { label: t('Board', 'बोर्ड'), value: t('RBSE, Rajasthan', 'माध्यमिक शिक्षा बोर्ड, राजस्थान') },
   { label: t('Classes 11–12', 'कक्षा 11–12'), value: t('Science, Commerce, Arts', 'विज्ञान, वाणिज्य, कला') },
 ];
@@ -33,6 +33,34 @@ const pupilStories = [
   },
 ];
 ---
+<section id="school-records" class="inside-section inside-soft" aria-labelledby="school-records-title">
+  <div class="wrap inside-split">
+    <div class="inside-copy">
+      <h2 id="school-records-title">{t('Why are there two school names?', 'विद्यालय के दो नाम क्यों दिखते हैं?')}</h2>
+      <p>{t('Each school has its own UDISE code. Both share one campus opposite Mela Ground on Amet–Kelwa Road, Amet, Rajsamand 313332.', 'दोनों विद्यालयों के यूडाइस कोड अलग हैं। दोनों का परिसर मेला ग्राउंड के सामने, आमेट–केलवा रोड, आमेट, राजसमंद 313332 में है।')}</p>
+      <p>{t('Your child can study here after Class 8, all the way through Class 12. Mathematics is available in Classes 11–12. Please ask the office which subjects can be taken together.', 'आठवीं के बाद भी आपका बच्चा यहीं बारहवीं तक पढ़ सकता है। कक्षा 11–12 में गणित भी उपलब्ध है। गणित के साथ कौन-से विषय ले सकते हैं, यह कार्यालय से पूछें।')}</p>
+      <a class="inside-link" href={pathFor(lang, 'admissions/class-11')}>
+        {t('Class 11 admissions', 'कक्षा 11 में प्रवेश')}<span aria-hidden="true"><Arrow/></span>
+      </a>
+    </div>
+    <div class="inside-copy">
+      <dl class="inside-service-list inside-records">
+        <div>
+          <dt>{t(site.publicName, site.publicNameHi)}</dt>
+          <dd>{t('UDISE code', 'यूडाइस कोड (UDISE)')} {site.publicUdise}</dd>
+        </div>
+        <div>
+          <dt>{t(site.fullName, site.fullNameHi)}</dt>
+          <dd>{t('UDISE code', 'यूडाइस कोड (UDISE)')} {site.seniorUdise}<br />{t('RBSE school code', 'आरबीएसई विद्यालय कोड')} {site.rbseCode}</dd>
+        </div>
+      </dl>
+      <a class="inside-link" href={pathFor(lang, 'academics') + '#results'}>
+        {t('Class 10 and 12 board results', 'कक्षा 10 और 12 के बोर्ड परिणाम')}<span aria-hidden="true"><Arrow/></span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section id="campus" class="inside-section" aria-labelledby="campus-title">
   <div class="wrap">
     <div class="inside-section-head">

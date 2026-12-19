@@ -4,6 +4,26 @@ import AxeBuilder from '@axe-core/playwright';
 const publicInteriors = ['about','academics','beyond','digital','contact','faq','gallery','news','privacy'];
 
 for (const lang of ['en','hi']) {
+ test(lang + ': families can follow the school records to senior admissions and board results', async ({page}) => {
+  await page.setViewportSize({width:375,height:812});
+  await page.goto('/' + lang + '/');
+  await page.locator('#campus a[href$="/about/#school-records"]').click();
+  const records = page.locator('#school-records');
+  await expect(records).toBeVisible();
+  await expect(records.locator('dd')).toHaveText([/08250314904/, /08250314903.*1300187/s]);
+  for (const width of [320,375,414,768,1024,1280,1920]) {
+   await page.setViewportSize({width,height:820});
+   const overflow = await records.evaluate(el => [el, ...el.querySelectorAll('dt,dd,p,a')].some(node => node.scrollWidth > node.clientWidth + 1));
+   expect(overflow, 'school records at ' + width + 'px').toBe(false);
+  }
+  await page.setViewportSize({width:375,height:812});
+  await records.locator('a[href$="/admissions/class-11/"]').click();
+  await expect(page.locator('main')).toContainText(lang === 'hi' ? 'गणित' : 'Mathematics');
+  await page.locator('.stage-links a[href$="/academics/#results"]').click();
+  await expect(page.locator('#results')).toContainText('1300187');
+  await expect(page.locator('#results a')).toHaveAttribute('href','https://rajeduboard.rajasthan.gov.in/statistics2026.htm');
+ });
+
  test(`${lang}: interior pages are readable at 320px and all hero jump targets exist`,async({page})=>{
   await page.setViewportSize({width:320,height:760});
   for(const slug of publicInteriors){

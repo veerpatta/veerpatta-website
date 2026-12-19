@@ -59,3 +59,38 @@ test('every page has a search title, description and school schema that match th
  assert.equal((sitemap.match(/<url>/g)||[]).length,(pages.length+1)*2);
  assert.match(sitemap,/hreflang="hi" href="https:\/\/vpps.co.in\/hi\/admissions\/"/);
 });
+
+test('the Amet campus connects two distinct school records in both languages', () => {
+ for (const lang of ['en', 'hi']) {
+  const read = path => fs.readFileSync(new URL('_site/' + lang + '/' + path + 'index.html', root), 'utf8');
+  const home = read('');
+  const about = read('about/');
+  const hero = home.match(/<p class="hero-lead"[^>]*>(.*?)<\/p>/s)[1];
+  assert.match(hero, lang === 'hi' ? /अंग्रेज़ी माध्यम/ : /English-medium/);
+  assert.match(hero, lang === 'hi' ? /नर्सरी से कक्षा 12/ : /Nursery to Class 12/);
+  assert.match(hero, /RBSE/);
+  assert.ok(home.includes('href="/' + lang + '/about/#school-records"'));
+  for (const html of [home, about]) {
+   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+   const senior = graph.find(n => n.alternateName?.includes('Shri Veer Patta Senior Secondary School') && n.identifier);
+   const primary = graph.find(n => n.name === 'Veer Patta Public School Amet');
+   assert.equal(primary.identifier.propertyID, 'UDISE');
+   assert.equal(primary.identifier.value, '08250314904');
+   assert.deepEqual(senior.identifier.map(i => [i.propertyID, i.value]), [['UDISE', '08250314903'], ['RBSE school code', '1300187']]);
+   assert.equal(primary.location['@id'], senior.location['@id']);
+   const campus = graph.find(n => n['@id'] === senior.location['@id']);
+   assert.equal(campus.address.postalCode, '313332');
+  }
+  const records = about.match(/<section id="school-records".*?<\/section>/s)[0];
+  const rows = [...records.matchAll(/<dt>(.*?)<\/dt>\s*<dd>(.*?)<\/dd>/gs)];
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0][1], lang === 'hi' ? 'वीर पत्ता पब्लिक स्कूल आमेट' : 'Veer Patta Public School Amet');
+  assert.match(rows[0][2], /08250314904/);
+  assert.equal(rows[1][1], lang === 'hi' ? 'श्री वीर पत्ता सीनियर सेकेंडरी स्कूल' : 'Shri Veer Patta Senior Secondary School');
+  assert.match(rows[1][2], /08250314903.*1300187/);
+  assert.ok(records.includes('href="/' + lang + '/academics/#results"'));
+  assert.match(read('faq/'), lang === 'hi' ? /आठवीं के बाद.*कक्षा 9 से 12/s : /after Class 8.*Classes 9 to 12/s);
+  assert.match(read('admissions/class-11/'), lang === 'hi' ? /कक्षा 11–12 में गणित उपलब्ध/ : /Mathematics is available in Classes 11–12/);
+  assert.ok(read('academics/').includes('https://rajeduboard.rajasthan.gov.in/statistics2026.htm'));
+ }
+});

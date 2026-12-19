@@ -8,6 +8,13 @@ export const site = {
   name: 'Veer Patta Senior Secondary School',
   nameHi: 'वीर पत्ता सीनियर सेकेंडरी स्कूल',
   fullName: 'Shri Veer Patta Senior Secondary School',
+  fullNameHi: 'श्री वीर पत्ता सीनियर सेकेंडरी स्कूल',
+  publicName: 'Veer Patta Public School Amet',
+  publicNameHi: 'वीर पत्ता पब्लिक स्कूल आमेट',
+  // Two school records share the Amet campus. Preserve the leading zeros in UDISE codes.
+  publicUdise: '08250314904',
+  seniorUdise: '08250314903',
+  rbseCode: '1300187',
   // The school's public number, the same one on the Google listing and the Facebook Page (his choice, 16 Dec 2026).
   phone: '+919413748575', phoneDisplay: '+91 94137 48575',
   // School and office hours, as on the Google listing.
