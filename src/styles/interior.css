@@ -197,6 +197,8 @@
 .inside-stage > div > p { max-width: 62ch; margin-block-start: .45rem; }
 .inside-results { background: var(--inside-accent); color: #fff9ed; }
 .inside-results .inside-section-head { margin-bottom: 1.4rem; }
+.inside-results__source { margin-block-start: 1.6rem; line-height: 1.65; }
+.inside-results__source .inside-link { color: inherit; margin-block-start: .4rem; }
 .inside-result { border-top: 1px solid #c7a0a0; padding-block-start: 1rem; }
 .inside-result h3 { color: #ffdfab; font: 700 .96rem/1.4 var(--sans); letter-spacing: .015em; }
 .inside-result p { color: #fff9ed; }
@@ -310,7 +312,7 @@ html[lang="hi"] .inside-faq-group h2, html[lang="hi"] .inside-policy h2 { font-s
 
 @media (min-width: 640px) {
   .inside-contact, .inside-life-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .inside-service-list > div { grid-template-columns: 1fr 2fr; }
+  .inside-service-list:not(.inside-records) > div { grid-template-columns: 1fr 2fr; }
   .inside-stage { grid-template-columns: minmax(7.2rem, .75fr) 3fr; gap: 1.3rem; }
   .inside-stage .inside-label { padding-top: .3rem; }
   .inside-archive article { grid-template-columns: minmax(9.5rem, .65fr) 2fr; gap: 2rem; }

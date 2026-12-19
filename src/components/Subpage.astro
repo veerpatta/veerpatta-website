@@ -21,6 +21,7 @@ const page = pageContent[slug];
 const link = (href: string, en: string, hi: string) => ({ href, label: t(en, hi) });
 const pageLinks = {
   about: [
+    link('#school-records', 'School names and codes', 'विद्यालयों के नाम और कोड'),
     link('#campus', 'Pupils at work and play', 'पढ़ाई और खेल की झलक'),
     link(pathFor(lang, 'contact') + '#visit', 'Plan a visit', 'आने की जानकारी'),
   ],

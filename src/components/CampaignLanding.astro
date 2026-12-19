@@ -28,8 +28,8 @@ const questions = earlyYears ? [
   },
 ] : [
   {
-    question: t('Which streams can we consider?', 'किन संकायों के विकल्प हैं?'),
-    answer: t('Speak with the office about Science, Commerce and Arts. Check which subjects can be taken together and whether those combinations are available.', 'कार्यालय से विज्ञान, वाणिज्य और कला संकायों पर बात करें। पूछें कि किन विषयों को एक साथ ले सकते हैं और वे विकल्प अभी उपलब्ध हैं या नहीं।'),
+    question: t('Can I take Mathematics in Class 11?', 'क्या कक्षा 11 में गणित ले सकते हैं?'),
+    answer: t('Yes. Mathematics is available in Classes 11–12. Ask the office which subjects you can take with it in your preferred stream.', 'हाँ। कक्षा 11–12 में गणित उपलब्ध है। अपने पसंदीदा संकाय में गणित के साथ कौन-से विषय ले सकते हैं, यह कार्यालय से पूछें।'),
   },
   {
     question: t('Which documents will we need?', 'किन दस्तावेज़ों की ज़रूरत होगी?'),
@@ -49,7 +49,7 @@ const questions = earlyYears ? [
         <a href={pathFor(lang, 'admissions')}>{t('Admissions', 'प्रवेश')}</a><span aria-hidden="true">/</span><span>{segment}</span>
       </nav>
       <h1>{earlyYears ? t('Nursery & KG admissions', 'नर्सरी और केजी में प्रवेश') : t('Class 11 admissions', 'कक्षा 11 में प्रवेश')}</h1>
-      <p class="stage-intro">{earlyYears ? t('Come and see the activity room with your child. Ask about the school day, entry age and fees for Nursery, Junior KG or Senior KG.', 'अपने बच्चे के साथ गतिविधि कक्ष देखने आएँ। नर्सरी, जूनियर केजी या सीनियर केजी की दिनचर्या, प्रवेश की उम्र और फ़ीस के बारे में पूछें।') : t('Which subjects have you enjoyed in Class 10? Talk with the office about your options in Science, Commerce and Arts, then check subject combinations, eligibility and fees.', 'कक्षा 10 में आपको कौन-से विषय पसंद आए? विज्ञान, वाणिज्य और कला के विकल्पों पर कार्यालय से बात करें। विषयों के मेल, पात्रता और फ़ीस की जानकारी भी लें।')}</p>
+      <p class="stage-intro">{earlyYears ? t('Come and see the activity room with your child. Ask about the school day, entry age and fees for Nursery, Junior KG or Senior KG.', 'अपने बच्चे के साथ गतिविधि कक्ष देखने आएँ। नर्सरी, जूनियर केजी या सीनियर केजी की दिनचर्या, प्रवेश की उम्र और फ़ीस के बारे में पूछें।') : t('Choose Science, Commerce or Arts in Classes 11–12 at our English-medium RBSE school in Amet. Ask the office about subjects, eligibility and fees.', 'आमेट में हमारे अंग्रेज़ी माध्यम के आरबीएसई विद्यालय में कक्षा 11–12 के लिए विज्ञान, वाणिज्य या कला चुनें। विषयों के विकल्प, पात्रता और फ़ीस की जानकारी कार्यालय से लें।')}</p>
       {earlyYears && <p class="choose-label"><WhatsAppIcon size={18} />{t('Choose a class to open a WhatsApp draft', 'WhatsApp संदेश खोलने के लिए कक्षा चुनें')}</p>}
       <div class="stage-actions">
         {earlyYears ? admissionClassGroups[0].classes.map(grade => <AdmissionClassLink lang={lang} grade={grade} />) : (
@@ -89,6 +89,7 @@ const questions = earlyYears ? [
 <nav class="stage-links" aria-label={t('More admissions information', 'प्रवेश से जुड़ी अन्य जानकारी')}>
   <div class="wrap">
     <a href={pathFor(lang, 'admissions') + '#classes'}>{t('All classes', 'सभी कक्षाएँ')} <span aria-hidden="true"><Arrow/></span></a>
+    {!earlyYears && <a href={pathFor(lang, 'academics') + '#results'}>{t('RBSE results by stream', 'संकायवार बोर्ड परिणाम')} <span aria-hidden="true"><Arrow/></span></a>}
     <a href={pathFor(lang, 'admissions') + '#budget'}>{t('School budget planner', 'स्कूल के खर्च का अनुमान')} <span aria-hidden="true"><Arrow/></span></a>
     <a href={pathFor(lang, 'contact') + '#visit'}>{t('Directions and visits', 'रास्ता और मुलाक़ात')} <span aria-hidden="true"><Arrow/></span></a>
   </div>

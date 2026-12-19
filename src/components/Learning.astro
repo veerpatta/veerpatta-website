@@ -1,7 +1,7 @@
 ---
 import Arrow from './Arrow.astro';
 import { schoolStages } from '../data/content';
-import { pathFor, pick, type Lang } from '../data/site';
+import { pathFor, pick, site, type Lang } from '../data/site';
 import Photo from './Photo.astro';
 
 interface Props { lang: Lang }
@@ -149,6 +149,12 @@ const streamResults = [
           <tbody>{streamResults.map(row => <tr><th scope="row">{row.stream}</th><td>{row.sat}</td><td>{row.passed}</td><td>{row.high}</td></tr>)}</tbody>
         </table>
       </div>
+    </div>
+    <div class="inside-results__source">
+      <p>{t('To find Veer Patta in the board’s 2026 result summaries, search for school code', 'बोर्ड के 2026 के परिणामों में वीर पत्ता के लिए विद्यालय कोड')} <strong>{site.rbseCode}</strong>{t('.', ' खोजें।')}</p>
+      <a class="inside-link" href="https://rajeduboard.rajasthan.gov.in/statistics2026.htm">
+        {t('RBSE 2026 exam reports', 'आरबीएसई परीक्षा रिपोर्ट 2026')}<span aria-hidden="true"><Arrow direction="up-right"/></span>
+      </a>
     </div>
   </div>
 </section>

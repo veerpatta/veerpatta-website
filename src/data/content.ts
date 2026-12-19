@@ -14,10 +14,10 @@ export interface PageContent {
 export const pageContent: Record<PageSlug, PageContent> = {
   about: {
     kicker: copy('Our school', 'हमारा विद्यालय'),
-    title: copy('Meet the pupils of Veer Patta', 'वीर पत्ता के विद्यार्थियों से मिलिए'),
+    title: copy('One campus in Amet, Nursery to Class 12', 'आमेट में एक ही परिसर, नर्सरी से कक्षा 12 तक'),
     description: copy(
-      'Pupils play cricket on the lawn in front of their school in Amet. Opposite Mela Ground, Veer Patta brings together children from Nursery through Class 12 for lessons, exhibitions, sports and house events.',
-      'आमेट में विद्यालय भवन के सामने लॉन पर बच्चे क्रिकेट खेलते हैं। मेला ग्राउंड के सामने स्थित वीर पत्ता में नर्सरी से कक्षा 12 तक पढ़ाई होती है। प्रदर्शनी, खेल और सदनों के कार्यक्रमों में भी बच्चे साथ आते हैं।'
+      'Veer Patta is an English-medium RBSE school in Amet, Rajsamand. Children can start in Nursery, continue through KG and Classes 1–10, then choose Science, Commerce or Arts in Classes 11–12.',
+      'वीर पत्ता आमेट, राजसमंद में अंग्रेज़ी माध्यम का आरबीएसई विद्यालय है। बच्चे यहाँ नर्सरी और केजी से लेकर दसवीं तक पढ़ सकते हैं। कक्षा 11–12 में विज्ञान, वाणिज्य या कला चुन सकते हैं।'
     ),
     image: 'school-lawn-cricket',
     caption: copy('Cricket on the school lawn in Amet, March 2026.', 'आमेट में विद्यालय के लॉन पर क्रिकेट, मार्च 2026।'),
@@ -138,8 +138,8 @@ export const schoolStages = [
     label: copy('Classes 11–12', 'कक्षा 11–12'),
     title: copy('Science, Commerce or Arts', 'विज्ञान, वाणिज्य या कला'),
     text: copy(
-      'After Class 10, pupils choose a stream. The office can confirm subject combinations and eligibility before a family makes its Class 11 decision.',
-      'दसवीं के बाद विद्यार्थी अपना संकाय चुनते हैं। कक्षा 11 के लिए निर्णय लेने से पहले कार्यालय से विषय-संयोजन और पात्रता की पुष्टि करें।'
+      'Mathematics is available in Classes 11–12. Ask the school office which subjects you can take with it and what you need for admission.',
+      'कक्षा 11–12 में गणित भी उपलब्ध है। गणित के साथ कौन-से विषय ले सकते हैं और प्रवेश के लिए क्या ज़रूरी है, यह विद्यालय कार्यालय से पूछें।'
     ),
   },
 ];
@@ -154,8 +154,13 @@ export const schoolHouses = [
 export const schoolFaqs = [
   {
     group: 'classes-and-visits',
-    q: copy('Which classes and board does the school offer?', 'विद्यालय में कौन-सी कक्षाएँ हैं और बोर्ड कौन-सा है?'),
-    a: copy('The school teaches Nursery through Class 12 and follows the Rajasthan Board of Secondary Education (RBSE). Science, Commerce and Arts are available in Classes 11–12.', 'विद्यालय में नर्सरी से कक्षा 12 तक पढ़ाई होती है और यह माध्यमिक शिक्षा बोर्ड, राजस्थान (आरबीएसई) से संबद्ध है। कक्षा 11–12 में विज्ञान, वाणिज्य और कला संकाय उपलब्ध हैं।'),
+    q: copy('Which classes, board and medium does Veer Patta offer?', 'वीर पत्ता में कौन-सी कक्षाएँ हैं? बोर्ड और पढ़ाई का माध्यम क्या है?'),
+    a: copy('Our Amet campus offers English-medium education from Nursery to Class 12 (K–12) under the Rajasthan Board of Secondary Education (RBSE). Classes 11–12 offer Science, Commerce and Arts. Mathematics is available.', 'आमेट में हमारे विद्यालय में नर्सरी से कक्षा 12 तक अंग्रेज़ी माध्यम से पढ़ाई होती है। विद्यालय माध्यमिक शिक्षा बोर्ड, राजस्थान (RBSE) से संबद्ध है। कक्षा 11–12 में विज्ञान, वाणिज्य और कला संकाय हैं। गणित भी उपलब्ध है।'),
+  },
+  {
+    group: 'classes-and-visits',
+    q: copy('Can my child study here after Class 8?', 'क्या मेरा बच्चा आठवीं के बाद भी यहीं पढ़ सकता है?'),
+    a: copy('Yes. Veer Patta Public School Amet and Shri Veer Patta Senior Secondary School share one campus opposite Mela Ground. Classes 9 to 12 are taught here too. Ask the office about admission to your child’s class.', 'हाँ। वीर पत्ता पब्लिक स्कूल आमेट और श्री वीर पत्ता सीनियर सेकेंडरी स्कूल मेला ग्राउंड के सामने एक ही परिसर में हैं। यहाँ कक्षा 9 से 12 तक की पढ़ाई भी होती है। अपने बच्चे की कक्षा में प्रवेश की जानकारी कार्यालय से लें।'),
   },
   {
     group: 'admissions-and-fees',
