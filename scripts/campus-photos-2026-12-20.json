@@ -1,0 +1,207 @@
+{
+  "_comment": "20 Dec 2026 campus photoshoot. The newest campus photos (Drive 'Enhanced Photos - Nano Banana 3 (Dec 2026)' > '05 New Campus Photos (20 Dec 2026)', files VPPS_<src>_Enhanced_4K.jpg) replace the older campus views, which still showed the old 'Veerpatta Public School' sign. 'replace' keeps an id the pages already use; 'add' puts a new view in the Campus album. Basketball_Court_Wide is left out because its background still shows an unfinished block. Run: python scripts/enhanced_photos_2026_12.py <folder> scripts/campus-photos-2026-12-20.json",
+  "feature": [
+    "building-evening-light",
+    "amet-campus-terrace-clean",
+    "campus-front-clean",
+    "campus-approach",
+    "amet-campus-wide",
+    "campus-green-field",
+    "paved-courtyard",
+    "campus-new-block-field",
+    "campus-side-path",
+    "back-facade-staircase"
+  ],
+  "hero": [
+    "building-evening-light",
+    "amet-campus-wide",
+    "campus-front-clean"
+  ],
+  "replace": {
+    "building-evening-light": {
+      "src": "Entrance_Angle_Wide",
+      "alt": {
+        "en": "Main entrance of Veer Patta Senior Secondary School with its name board, palm trees, front staircase and paved forecourt in the evening light",
+        "hi": "शाम की रोशनी में नाम-पट्ट, ताड़ के पेड़, सामने की सीढ़ियों और पक्के आँगन के साथ वीर पत्ता सीनियर सेकेंडरी स्कूल का मुख्य प्रवेश द्वार"
+      }
+    },
+    "amet-campus-terrace-clean": {
+      "src": "Building_Side_Evening",
+      "alt": {
+        "en": "The long two-storey school building above a wide green lawn and garden paths in Amet",
+        "hi": "आमेट में चौड़े हरे लॉन और बगीचे के रास्तों के ऊपर विद्यालय का लंबा दो-मंज़िला भवन"
+      }
+    },
+    "campus-front-clean": {
+      "src": "Main_Building_Front_Wide",
+      "alt": {
+        "en": "The white and blue Veer Patta school building behind a curving paved driveway, trimmed hedges and a stone garden wall at dusk",
+        "hi": "शाम के समय घुमावदार पक्की सड़क, कटी हुई झाड़ियों और पत्थर की दीवार के पीछे वीर पत्ता विद्यालय का सफ़ेद-नीला भवन"
+      }
+    },
+    "campus-approach": {
+      "src": "Gate_NCC_Entrance",
+      "alt": {
+        "en": "The school gate opens onto a paved drive that leads to the white school buildings at dusk",
+        "hi": "शाम के समय विद्यालय का फाटक, जिससे पक्की सड़क सफ़ेद स्कूल भवनों तक जाती है"
+      }
+    },
+    "amet-campus-wide": {
+      "src": "Wide_Ground_Campus",
+      "alt": {
+        "en": "The wide green school ground with a marked circle, and the school buildings beyond it",
+        "hi": "सफ़ेद घेरे वाला विद्यालय का चौड़ा हरा मैदान और उसके पार स्कूल के भवन"
+      }
+    },
+    "campus-new-block-field": {
+      "src": "Back_Wing_Sunset",
+      "alt": {
+        "en": "The white classroom wing seen across the green lawn under a sunset sky",
+        "hi": "ढलते सूरज के आसमान के नीचे हरे लॉन के पार दिखता कक्षाओं का सफ़ेद भवन"
+      }
+    },
+    "campus-green-field": {
+      "src": "Side_Wing_Playground",
+      "alt": {
+        "en": "Pupils in sports uniform play cricket on the green lawn beside the school wing, with a volleyball net behind them",
+        "hi": "स्कूल भवन के पास हरे लॉन पर खेल की पोशाक में विद्यार्थी क्रिकेट खेल रहे हैं, पीछे वॉलीबॉल का जाल है"
+      }
+    },
+    "paved-courtyard": {
+      "src": "Courtyard_Blue_Dome",
+      "alt": {
+        "en": "Pupils in navy blazers gather in the paved courtyard under the blue canopy, with flower pots, bunting and a rangoli",
+        "hi": "नीली छत के नीचे पक्के आँगन में नीले ब्लेज़र पहने विद्यार्थी, गमलों, झंडियों और रंगोली के बीच"
+      }
+    },
+    "campus-side-path": {
+      "src": "Side_View_New_Wing",
+      "alt": {
+        "en": "A paved road with lawns on both sides leads to the white school blocks",
+        "hi": "दोनों ओर लॉन वाली पक्की सड़क सफ़ेद स्कूल भवनों तक जाती है"
+      }
+    }
+  },
+  "add": {
+    "back-facade-staircase": {
+      "src": "Back_Facade_Staircase",
+      "gallery": "campus",
+      "alt": {
+        "en": "The rear of the classroom block, with its central staircase and rows of windows above the lawn",
+        "hi": "लॉन के ऊपर बीच की सीढ़ियों और खिड़कियों की कतारों वाला कक्षा भवन का पिछला हिस्सा"
+      }
+    },
+    "main-entrance-front": {
+      "src": "Main_Entrance_Front",
+      "gallery": "campus",
+      "alt": {
+        "en": "Pupils walk past the front of the main building under the Veer Patta Sen. Sec. School name board",
+        "hi": "वीर पत्ता सीनियर सेकेंडरी स्कूल के नाम-पट्ट के नीचे मुख्य भवन के सामने से गुज़रते विद्यार्थी"
+      }
+    },
+    "main-entrance-steps": {
+      "src": "Main_Entrance_Sign_Steps",
+      "gallery": "campus",
+      "alt": {
+        "en": "The front steps of the main building rise to the entrance below the school name board",
+        "hi": "मुख्य भवन की सामने की सीढ़ियाँ विद्यालय के नाम-पट्ट के नीचे प्रवेश द्वार तक जाती हैं"
+      }
+    },
+    "entrance-sign-closeup": {
+      "src": "Entrance_Sign_Closeup",
+      "gallery": "campus",
+      "alt": {
+        "en": "The Veer Patta name board above the entrance, with the side staircase and a palm tree",
+        "hi": "प्रवेश द्वार के ऊपर वीर पत्ता का नाम-पट्ट, साथ में बगल की सीढ़ियाँ और ताड़ का पेड़"
+      }
+    },
+    "entrance-angle-portrait": {
+      "src": "Entrance_Angle_Portrait",
+      "gallery": "campus",
+      "alt": {
+        "en": "The school entrance and its staircase seen from the paved forecourt",
+        "hi": "पक्के आँगन से दिखता विद्यालय का प्रवेश द्वार और उसकी सीढ़ियाँ"
+      }
+    },
+    "main-building-front-portrait": {
+      "src": "Main_Building_Front_Portrait",
+      "gallery": "campus",
+      "alt": {
+        "en": "The paved driveway curves between hedges towards the main school building",
+        "hi": "पक्की सड़क झाड़ियों के बीच से मुड़ती हुई मुख्य स्कूल भवन तक जाती है"
+      }
+    },
+    "central-staircase": {
+      "src": "Central_Staircase",
+      "gallery": "campus",
+      "alt": {
+        "en": "The central staircase rises between the two wings of the classroom block",
+        "hi": "कक्षा भवन के दो हिस्सों के बीच ऊपर जाती बीच की सीढ़ियाँ"
+      }
+    },
+    "corridor-classrooms": {
+      "src": "Corridor_Classrooms",
+      "gallery": "campus",
+      "alt": {
+        "en": "A long marble corridor runs past the classroom doors",
+        "hi": "कक्षाओं के दरवाज़ों के साथ-साथ चलता संगमरमर का लंबा गलियारा"
+      }
+    },
+    "corridor-marble": {
+      "src": "Corridor_Marble",
+      "gallery": "campus",
+      "alt": {
+        "en": "Pupils walk along the bright marble corridor beside the classrooms",
+        "hi": "कक्षाओं के पास चमकदार संगमरमर के गलियारे में चलते विद्यार्थी"
+      }
+    },
+    "courtyard-admin-block": {
+      "src": "Courtyard_Admin_Block",
+      "gallery": "campus",
+      "alt": {
+        "en": "The paved courtyard under the blue canopy, with planters and benches in front of the office block",
+        "hi": "नीली छत के नीचे पक्का आँगन, कार्यालय भवन के सामने गमले और बेंच"
+      }
+    },
+    "courtyard-arch-quote": {
+      "src": "Courtyard_Arch_Quote",
+      "gallery": "campus",
+      "alt": {
+        "en": "Pupils in blazers cross the courtyard past arches, flower pots and a notice board",
+        "hi": "मेहराबों, गमलों और सूचना-पट्ट के पास से आँगन पार करते ब्लेज़र पहने विद्यार्थी"
+      }
+    },
+    "courtyard-through-arch": {
+      "src": "Courtyard_Through_Arch",
+      "gallery": "campus",
+      "alt": {
+        "en": "The paved courtyard and its blue canopy seen through a white arch",
+        "hi": "सफ़ेद मेहराब से दिखता पक्का आँगन और उसकी नीली छत"
+      }
+    },
+    "drinking-water-station": {
+      "src": "Drinking_Water_Station",
+      "gallery": "campus",
+      "alt": {
+        "en": "The drinking water station with a steel water cooler and a purifier on the wall",
+        "hi": "स्टील के वॉटर कूलर और दीवार पर लगे शुद्धिकरण यंत्र वाला पीने के पानी का स्थान"
+      }
+    },
+    "activity-hall": {
+      "src": "Activity_Hall",
+      "gallery": "campus",
+      "alt": {
+        "en": "A bright activity hall with a marble floor, seen through its arched doorway",
+        "hi": "मेहराबदार दरवाज़े से दिखता संगमरमर के फ़र्श वाला रोशन गतिविधि कक्ष"
+      }
+    },
+    "basketball-court-colour": {
+      "src": "Basketball_Court",
+      "gallery": "sports",
+      "alt": {
+        "en": "The school's blue and red basketball court with its hoop, lined by trees",
+        "hi": "पेड़ों से घिरा विद्यालय का नीला-लाल बास्केटबॉल कोर्ट और उसका बास्केट"
+      }
+    }
+  }
+}

@@ -1,7 +1,10 @@
 """Publish the December 2026 enhanced school photos (16 Dec 2026).
 
 Usage:
-    python scripts/enhanced_photos_2026_12.py <folder with VPPS_*_Enhanced_4K.jpg>
+    python scripts/enhanced_photos_2026_12.py <folder with VPPS_*_Enhanced_4K.jpg> [spec.json]
+
+The optional spec defaults to scripts/enhanced-photos-2026-12.json; the
+20 Dec 2026 campus shoot uses scripts/campus-photos-2026-12-20.json.
 
 Reads scripts/enhanced-photos-2026-12.json. For every entry it
   - opens <folder>/VPPS_<src>_Enhanced_4K.jpg (upright, sRGB, no EXIF kept),
@@ -57,8 +60,8 @@ def encode(job):
     return pid, made
 
 
-def main(folder):
-    spec = json.load(open(SPEC, encoding='utf-8'))
+def main(folder, spec_path=SPEC):
+    spec = json.load(open(spec_path, encoding='utf-8'))
     catalogue = json.load(open(CATALOGUE, encoding='utf-8'))
     entries = {**spec['replace'], **spec['add']}
     jobs = []
@@ -109,4 +112,4 @@ def dump(catalogue):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(sys.argv[1], *sys.argv[2:3])
