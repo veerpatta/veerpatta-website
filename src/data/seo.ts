@@ -1,3 +1,4 @@
+import { previewPath } from './campus';
 import { site, pick, type Lang } from './site.ts';
 
 /**
@@ -82,11 +83,11 @@ export const pageMeta: Record<string, Meta> = {
     ]
   },
   gallery: {
-    title: ['School photos & videos', 'स्कूल की तस्वीरें और वीडियो'],
+    title: ['Campus photos and films, Amet', 'आमेट परिसर की तस्वीरें और फ़िल्में'],
     description: [
-      'Photos and short films of Veer Patta school in Amet: the campus, classrooms, science and computer labs, Sports Day, NCC and house events.',
-      'आमेट के वीर पत्ता स्कूल की तस्वीरें और छोटी फ़िल्में: परिसर, कक्षाएँ, विज्ञान और कंप्यूटर लैब, खेल दिवस, एनसीसी और सदन कार्यक्रम।'
-    ]
+      'Tour Veer Patta School in Amet in 24 enhanced campus photos. See the entrance, courtyard and grounds, plus school projects, Sports Day and performances.',
+      'आमेट में वीर पत्ता स्कूल की 24 संवर्धित तस्वीरों में प्रवेश द्वार, आँगन और मैदान देखें। बच्चों के प्रोजेक्ट, खेल दिवस और मंच की झलकियाँ भी देखें।',
+    ],
   },
   news: {
     title: ['School news', 'विद्यालय समाचार'],
@@ -146,7 +147,7 @@ export function structuredData(lang: Lang, slug: string, pageTitle: string, cano
     description: pick(lang, ...pageMeta[''].description),
     url: `${site.url}/en/`,
     logo: `${site.url}/assets/images/school-logo-240.webp`,
-    image: `${site.url}/assets/media/photos/campus-front-clean-1600.webp`,
+    image: site.url + previewPath(slug),
     telephone: site.phone,
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',

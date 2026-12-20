@@ -33,22 +33,15 @@ test('public photo files exactly match the reviewed responsive catalogue', () =>
   assert.ok(!expected.some(name => /^(hero-exhibition-|early-years-track-|learning-exhibition-|staff-team-)/.test(name)));
   for (const [id, photo] of Object.entries(photos)) {
     assert.deepEqual(photo.avifWidths, photo.widths, id);
-    assert.equal(Boolean(photo.illustration), id.startsWith('ai-'), id);
-    if (photo.illustration) {
-      assert.ok(photo.illustration.en && photo.illustration.hi, id);
-      assert.equal(photo.gallery, undefined, id);
-    }
+    assert.ok(!id.startsWith('ai-'), 'No retired illustration in the public catalogue: ' + id);
   }
-  assert.deepEqual(readdirSync(join(root, '_site/assets/media')).sort(), ['photos', 'story', 'videos']);
-  // Publish only composited frames and a single lightweight thumbnail per chapter.
-  const story = JSON.parse(readFileSync(join(root, 'assets/media/story/manifest.json'), 'utf8'));
-  const frames = Object.entries(story.scenes).flatMap(([scene, info]: [string, any]) => [
-    scene + '-desk-full-192.webp',
-    ...(['desk', 'phone'] as const).flatMap(frame =>
-      (info[frame].widths as number[]).flatMap(width => ['avif', 'webp'].map(format =>
-        [scene, frame, 'full', width].join('-') + '.' + format))),
-  ]);
-  assert.deepEqual(readdirSync(join(root, '_site/assets/media/story')).sort(), frames.sort());
+  assert.deepEqual(readdirSync(join(root, '_site/assets/media')).sort(), ['photos', 'videos']);
+  const spec = JSON.parse(readFileSync(join(root,'scripts/campus-photos-2026-12-20.json'),'utf8'));
+  const latest = Object.keys({...spec.replace,...spec.add});
+  assert.equal(latest.length,24);
+  assert.deepEqual(galleryIds.filter(id=>photos[id].gallery==='campus').sort(),latest.sort());
+  assert.equal(videos['campus-spaces'].file,'amet-campus-20261220.mp4');
+  assert.ok(latest.includes(videos['campus-spaces'].poster));
 });
 
 test('public films contain their described bilingual VTT tracks and accurate mobile download sizes', () => {

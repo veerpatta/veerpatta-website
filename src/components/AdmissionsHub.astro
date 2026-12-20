@@ -1,10 +1,11 @@
 ---
-import IllustrationCollection from './IllustrationCollection.astro';
+import CampusPair from './CampusPair.astro';
+import CampusPhoto from './CampusPhoto.astro';
 import Arrow from './Arrow.astro';
 import { admissionClassGroups } from '../data/admission-classes';
 import { pathFor, pick, site, type Lang } from '../data/site';
 import AdmissionClassLink from './AdmissionClassLink.astro';
-import Photo from './Photo.astro';
+
 import WhatsAppIcon from './WhatsAppIcon.astro';
 
 interface Props { lang: Lang }
@@ -25,13 +26,7 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
         <a href={`tel:${site.phone}`} class="admissions-phone">{t('Call the office', 'कार्यालय को फ़ोन करें')}</a>
       </div>
     </div>
-    <figure class="admissions-photo">
-      <div class="admissions-photo-frame">
-        <Photo id="classroom-participation" lang={lang} eager phoneMaxWidth={800}
-          sizes="(min-width: 1460px) 650px, (min-width: 760px) 46vw, (min-width: 600px) 92vw, 27vw" />
-      </div>
-      <figcaption>{t('A pupil takes her turn to speak. From the school’s Children’s Day film, 2026.', 'अपनी बात कहती एक छात्रा। स्कूल की बाल दिवस फ़िल्म से, 2026।')}</figcaption>
-    </figure>
+    <CampusPhoto id="campus-front-clean" {lang} eager/>
   </div>
 </header>
 
@@ -58,9 +53,10 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
   </div>
 </section>
 
-<IllustrationCollection id="admission-visuals" {lang}
-  heading={t('From the activity room to senior classes', 'गतिविधि कक्ष से वरिष्ठ कक्षाओं तक')}
-  images={['ai-early-years-shapes', 'ai-senior-study']} />
+<CampusPair id="admission-visuals" {lang}
+  heading={t('What to look for on a visit','जब आप स्कूल आएँ')}
+  intro={t('Walk the route your child will take. Ask to see the activity hall, classrooms and drinking water station.', 'जिस रास्ते से आपका बच्चा कक्षा में जाएगा, उस पर चलकर देखिए। गतिविधि कक्ष, कक्षाएँ और पीने के पानी की व्यवस्था भी देखिए।')}
+  views={['activity-hall','drinking-water-station']} />
 
 <nav class="admissions-guides" aria-label={t('Class guides and fee planner', 'कक्षा की जानकारी और खर्च का अनुमान')}>
   <div class="wrap">
@@ -81,11 +77,6 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
   .choose-class { background: var(--blue); color: white; }
   .choose-class:hover { background: var(--navy-deep); }
   .admissions-phone, .guide-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .92rem; font-weight: 650; }
-  .admissions-photo { min-width: 0; padding: .35rem; background: #fffdf7; border: 1px solid #d7c99f; border-radius: .55rem; box-shadow: .3rem .3rem 0 #ebcb76; }
-  .admissions-photo-frame { aspect-ratio: 1.35; overflow: hidden; border-radius: .3rem; }
-  .admissions-photo-frame :global(picture), .admissions-photo-frame :global(img) { width: 100%; height: 100%; display: block; }
-  .admissions-photo-frame :global(img) { object-fit: cover; }
-  .admissions-photo figcaption { color: var(--ink); padding: .38rem .4rem .08rem; font-size: .83rem; line-height: 1.45; }
   .class-directory { padding-block: clamp(2.4rem, 6vw, 5.4rem); background: var(--paper, #fffcf5); }
   .directory-layout { display: grid; gap: 1.6rem 5vw; align-items: start; }
   .directory-intro h2 { font-size: clamp(2rem, 3.8vw, 3.6rem); max-width: 14ch; }
@@ -109,17 +100,11 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
   :global(html[lang=hi]) .admissions-cover h1, :global(html[lang=hi]) .directory-intro h2 { line-height: 1.32; }
   @media (max-width: 599px) {
     .admissions-cover-inner { gap: 1rem; }
-    .admissions-photo { display: flex; align-items: center; gap: .8rem; padding: .35rem; box-shadow: none; }
-    .admissions-photo-frame { flex: 0 0 30%; aspect-ratio: 1.4; }
-    .admissions-photo figcaption { padding: .25rem .5rem .25rem 0; }
     .class-directory { padding-block-start: 1.65rem; }
     .directory-intro h2 { max-width: none; font-size: clamp(1.8rem, 7.4vw, 2.4rem); }
   }
   @media (min-width: 760px) {
     .admissions-cover-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .admissions-photo-frame { aspect-ratio: 1.5; }
-    .admissions-photo { padding: .5rem; }
-    .admissions-photo figcaption { padding: .55rem .4rem .15rem; }
   }
   @media (min-width: 850px) {
     .directory-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); }

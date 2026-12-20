@@ -10,7 +10,7 @@ test('Astro bilingual build preserves routes and does not publish tooling',()=>{
   const html=fs.readFileSync(route,'utf8');
   assert.match(html,/name="generator" content="Astro/);
   assert.match(html,new RegExp(`<html[^>]*lang="${lang}"`));
-  assert.match(html,/name="site-release" content="amet-families-20261127"/);
+  assert.match(html,/name="site-release" content="amet-campus-20261220"/);
  }
  for(const path of ['worker.js','wrangler.jsonc','src','scripts','tests','package.json','docs','agents.md']) assert.equal(fs.existsSync(new URL('_site/'+path,root)),false,path+' must not publish');
 });
@@ -92,5 +92,20 @@ test('the Amet campus connects two distinct school records in both languages', (
   assert.match(read('faq/'), lang === 'hi' ? /आठवीं के बाद.*कक्षा 9 से 12/s : /after Class 8.*Classes 9 to 12/s);
   assert.match(read('admissions/class-11/'), lang === 'hi' ? /कक्षा 11–12 में गणित उपलब्ध/ : /Mathematics is available in Classes 11–12/);
   assert.ok(read('academics/').includes('https://rajeduboard.rajasthan.gov.in/statistics2026.htm'));
+ }
+});
+
+test('all 30 pages share current JPEGs, without legacy campus art, posters or the former film',()=>{
+ const collection = JSON.parse(fs.readFileSync(new URL('scripts/campus-photos-2026-12-20.json',root),'utf8'));
+ const latest = new Set(Object.keys({...collection.replace,...collection.add}));
+ const documents = fs.readdirSync(new URL('_site/',root),{recursive:true}).filter(path=>path.endsWith('.html'));
+ assert.equal(documents.length,30);
+ for (const file of documents) {
+  const html = fs.readFileSync(new URL('_site/'+file,root),'utf8');
+  const share = html.match(/<meta property="og:image" content="https:\/\/vpps\.co\.in\/campus\/(.+?)-20261220\.jpg"/)?.[1];
+  assert.ok(latest.has(share),file+' must have a new campus preview');
+  assert.ok(html.includes('name="twitter:image" content="https://vpps.co.in/campus/'+share+'-20261220.jpg"'),file);
+  assert.doesNotMatch(html,/\/media\/story\/|\/photos\/ai-|school-overview-540|campus-spaces-poster|basketball-court-wide|campus-main-steps|building-palm-clean/i,file);
+  if (file!=='index.html') assert.match(html,/data-campus-view="/,file);
  }
 });

@@ -1,5 +1,5 @@
 ---
-import Illustration from './Illustration.astro';
+import CampusPhoto from './CampusPhoto.astro';
 import Arrow from './Arrow.astro';
 import { admissionClassGroups } from '../data/admission-classes';
 import { admissionWhatsApp, pathFor, pick, site, type Lang } from '../data/site';
@@ -59,8 +59,7 @@ const questions = earlyYears ? [
         <a class="stage-phone" href={`tel:${site.phone}`}>{t('Call the office', 'कार्यालय को फ़ोन करें')}</a>
       </div>
     </div>
-    <Illustration id={earlyYears ? 'ai-early-years-shapes' : 'ai-senior-study'}
-      {lang} class="stage-photo" eager sizes="(min-width: 1460px) 650px, (min-width: 800px) 46vw, 92vw" />
+    <CampusPhoto id={earlyYears ? 'activity-hall' : 'central-staircase'} {lang} eager/>
   </div>
 </header>
 

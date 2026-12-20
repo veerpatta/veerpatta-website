@@ -1,0 +1,18 @@
+---
+import CampusPhoto from './CampusPhoto.astro';
+import Arrow from './Arrow.astro';
+import {pick, pathFor, type Lang} from '../data/site';
+import type {ViewId} from '../data/campus';
+interface Props {lang:Lang;id:string;heading:string;views:[ViewId,ViewId];intro:string}
+const {lang,id,heading,views,intro}=Astro.props;
+---
+<section class="walk-pair" {id} aria-labelledby={id+'-title'}>
+ <div class="wrap">
+  <div class="walk-intro"><div>
+   <h2 id={id+'-title'}>{heading}</h2>
+   <p>{intro}</p>
+  </div>
+  <a class="inside-link" href={pathFor(lang,'gallery')+'?category=campus#photos'}>{pick(lang,'All campus views','पूरा परिसर देखें')} <Arrow/></a></div>
+  <div class="walk-frames">{views.map(id=><CampusPhoto {lang} {id} />)}</div>
+ </div>
+</section>

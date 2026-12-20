@@ -1,6 +1,8 @@
 ---
 // Inline the 4 KB approved animation and its still alternative so that the
 // entry document can paint the emblem without a second network request.
+import {site} from '../data/site';
+import {previewPath} from '../data/campus';
 import animated from '../../assets/images/vpps-emblem-wait.gif?inline';
 import still from '../../assets/images/vpps-emblem-48.png?inline';
 ---
@@ -9,7 +11,19 @@ import still from '../../assets/images/vpps-emblem-48.png?inline';
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="theme-color" content="#f8f5ee"/>
+  <meta name="theme-color" content="#fcfaf4"/>
+  <meta name="site-release" content={site.release}/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content={site.url + '/en/'}/>
+  <meta property="og:title" content={site.name + ', Amet'}/>
+  <meta property="og:description" content="Explore the Amet campus, classes and admissions at Veer Patta Senior Secondary School."/>
+  <meta property="og:image" content={site.url + previewPath('')}/>
+  <meta property="og:image:type" content="image/jpeg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Front steps and school name board, Amet"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content={site.url + previewPath('')}/>
   <title>Veer Patta Senior Secondary School, Amet</title>
   <meta name="description" content="English-medium RBSE school in Amet, Rajsamand, from Nursery to Class 12. Choose English or Hindi."/>
   <link rel="canonical" href="https://vpps.co.in/en/"/>

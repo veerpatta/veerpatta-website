@@ -1,21 +1,6 @@
 {
-  "photoRevision": "20261220-914f4055fcc3",
-  "illustrationRevision": "20261212-772db604f2e5",
+  "photoRevision": "20261220-ea2f7bc70b28",
   "photos": {
-    "ai-angle-wheel": {"widths": [384, 640, 800, 1200, 1600], "w": 1600, "h": 1067, "avifWidths": [384, 640, 800, 1200, 1600], "alt": {"en": "AI illustration. Two pupils in school blazers point to the moving hands of a cardboard angle wheel on a yellow desk.", "hi": "एआई से बनाया गया चित्र। स्कूल के ब्लेज़र पहने दो बच्चे पीली मेज़ पर रखे गत्ते के पहिए की सुइयों से कोण समझ रहे हैं।"}, "illustration": {"en": "How wide is the angle?", "hi": "यह कोण कितने अंश का है?"}},
-    "ai-cricket-practice": {"widths": [384, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [384, 640, 800, 1200, 1600], "alt": {"en": "A pupil in a helmet and pads plays a shot while two fielders watch the red ball on the front lawn.", "hi": "सामने के लॉन पर हेलमेट और पैड पहना खिलाड़ी शॉट खेल रहा है और दो क्षेत्ररक्षक लाल गेंद पर नज़र रखे हैं।"}, "illustration": {"en": "Cricket on the front lawn.", "hi": "सामने के लॉन पर क्रिकेट।"}},
-    "ai-circuit-classroom": {"widths": [384, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [384, 640, 800, 1200, 1600], "alt": {"en": "Two pupils watch an LED light up on a blue classroom desk while their teacher looks on.", "hi": "कक्षा की नीली डेस्क पर दो बच्चे एलईडी जलते हुए देख रहे हैं। पास में उनकी शिक्षिका बैठी हैं।"}, "illustration": {"en": "Lighting an LED with a simple circuit.", "hi": "सरल परिपथ से एलईडी जलाना।"}},
-    "ai-pupils-arriving": {"widths": [480, 800, 1200, 1600], "w": 1600, "h": 1067, "avifWidths": [480, 800, 1200, 1600], "alt": {"en": "Two pupils in navy blazers walk past the palm as two others climb the school steps.", "hi": "नेवी ब्लेज़र में दो बच्चे ताड़ के पेड़ के पास से गुज़र रहे हैं और दो अन्य स्कूल की सीढ़ियाँ चढ़ रहे हैं।"}, "illustration": {"en": "On the way to class.", "hi": "कक्षा की ओर।"}},
-    "ai-cricket-nets": {"widths": [480, 800, 1200, 1600], "w": 1600, "h": 1067, "avifWidths": [480, 800, 1200, 1600], "alt": {"en": "A bat and red cricket ball on the ground at the entrance to the practice nets.", "hi": "अभ्यास नेट के पास ज़मीन पर रखा बल्ला और क्रिकेट की लाल गेंद।"}, "illustration": {"en": "Ready for practice at the nets.", "hi": "नेट पर अभ्यास की तैयारी।"}},
-    "ai-basketball-court": {"widths": [480, 800, 1200, 1600], "w": 1600, "h": 900, "avifWidths": [480, 800, 1200, 1600], "alt": {"en": "An orange basketball rests in the foreground of the blue court with the school building beyond.", "hi": "नीले कोर्ट पर रखी नारंगी बास्केटबॉल और पीछे स्कूल की इमारत।"}, "illustration": {"en": "Before basketball practice.", "hi": "बास्केटबॉल अभ्यास से पहले।"}},
-    "ai-early-years-shapes": {"widths": [384, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [384, 640, 800, 1200, 1600], "alt": {"en": "A teacher in a printed blue saree watches two children fit colourful wooden shapes into a board at the round blue table.", "hi": "नीली छपी साड़ी में शिक्षिका पास बैठी हैं और दो बच्चे गोल नीली मेज़ पर लकड़ी की रंगीन आकृतियाँ बोर्ड में लगा रहे हैं।"}, "illustration": {"en": "Matching shapes at the blue table.", "hi": "नीली मेज़ पर आकृतियों का मिलान।"}},
-    "ai-reading-partners": {"widths": [384, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [384, 640, 800, 1200, 1600], "alt": {"en": "Two primary pupils smile over a picture of a bird in an open book.", "hi": "खुली किताब में पक्षी की तस्वीर देखकर दो बच्चे मुस्कुरा रहे हैं।"}, "illustration": {"en": "Reading a picture book together.", "hi": "साथ बैठकर चित्रों वाली किताब पढ़ना।"}},
-    "ai-court-passing": {"widths": [384, 640, 800, 1200, 1600], "w": 1600, "h": 900, "avifWidths": [384, 640, 800, 1200, 1600], "alt": {"en": "Three pupils practise passing a basketball across the blue court in the shade of a tree.", "hi": "पेड़ की छाँव में नीले कोर्ट पर तीन छात्राएँ बास्केटबॉल पास करने का अभ्यास कर रही हैं।"}, "illustration": {"en": "A pass across the court.", "hi": "कोर्ट पर पास देने का अभ्यास।"}},
-    "ai-senior-study": {"widths": [384, 640, 800, 1200, 1600], "w": 1600, "h": 900, "avifWidths": [384, 640, 800, 1200, 1600], "alt": {"en": "Two senior pupils in navy blazers use a ruler and pencil to draw a graph in a notebook.", "hi": "नेवी ब्लेज़र में दो वरिष्ठ विद्यार्थी स्केल और पेंसिल से कॉपी में ग्राफ़ बना रहे हैं।"}, "illustration": {"en": "Plotting a graph together.", "hi": "मिलकर ग्राफ़ बनाना।"}},
-    "ai-computer-practice": {"widths": [384, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [384, 640, 800, 1200, 1600], "alt": {"en": "A teacher in a blue saree and two pupils look at a colourful shape puzzle on a computer screen.", "hi": "कंप्यूटर पर रंगीन आकृतियों की पहेली देख रहे दो बच्चे और नीली साड़ी में उनकी शिक्षिका।"}, "illustration": {"en": "A puzzle in the computer lab.", "hi": "कंप्यूटर लैब में एक पहेली।"}},
-    "ai-veranda-reading": {"widths": [384, 640, 800, 1200, 1600], "w": 1600, "h": 1067, "avifWidths": [384, 640, 800, 1200, 1600], "alt": {"en": "A pupil shows her open notebook to a teacher in a blue printed saree in the shaded veranda.", "hi": "छायादार बरामदे में एक छात्रा नीली छपी साड़ी पहने शिक्षिका को अपनी कॉपी दिखा रही है।"}, "illustration": {"en": "Going over a notebook in the veranda.", "hi": "बरामदे में कॉपी पर चर्चा।"}},
-    "ai-science-measurement": {"widths": [384, 640, 800, 1200, 1600], "w": 1600, "h": 1067, "avifWidths": [384, 640, 800, 1200, 1600], "alt": {"en": "A pupil and teacher in protective glasses check the water level in a measuring cylinder at a lab bench.", "hi": "प्रयोगशाला में सुरक्षात्मक चश्मा लगाए विद्यार्थी और शिक्षिका मापक सिलिंडर में पानी का स्तर देख रहे हैं।"}, "illustration": {"en": "Reading a measuring cylinder.", "hi": "मापक सिलिंडर से माप लेना।"}},
-    "ai-maths-blocks": {"widths": [384, 640, 800, 1200, 1600], "w": 1600, "h": 900, "avifWidths": [384, 640, 800, 1200, 1600], "alt": {"en": "Two children line up yellow rods and cubes on an open exercise book at a blue desk.", "hi": "दो बच्चे नीली मेज़ पर खुली कॉपी पर पीली छड़ें और छोटे घन सजा रहे हैं।"}, "illustration": {"en": "Counting tens and ones.", "hi": "दहाई और इकाई गिनना।"}},
     "classroom-pupils-together": {"widths": [320, 480, 800, 1080], "w": 1080, "h": 1920, "avifWidths": [320, 480, 800, 1080], "gallery": "academic", "alt": {"en": "Pupils sit at wooden desks in a classroom shown in the school’s 2026 Children’s Day story.", "hi": "विद्यालय की 2026 की बाल दिवस प्रस्तुति में कक्षा में लकड़ी की डेस्क पर बैठे विद्यार्थी।"}},
     "classroom-participation": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 1200, "avifWidths": [320, 480, 800, 1200], "gallery": "academic", "alt": {"en": "A pupil in a white school polo speaks beside her wooden desk while classmates listen, in the school’s 2026 Children’s Day film.", "hi": "विद्यालय की 2026 की बाल दिवस फ़िल्म में सफ़ेद स्कूल टी-शर्ट पहने छात्रा अपनी डेस्क के पास खड़ी बोल रही है और सहपाठी सुन रहे हैं।"}},
     "interhouse-dance-lawn": {"widths": [320, 480, 800, 1080], "w": 1080, "h": 1920, "avifWidths": [320, 480, 800, 1080], "gallery": "cultural", "alt": {"en": "Pupils in white and gold perform the inter-house dance on the school lawn on 14 August 2025.", "hi": "14 अगस्त 2025 को विद्यालय के लॉन पर सफ़ेद और सुनहरे परिधान में अंतर-सदनीय नृत्य प्रस्तुत करती छात्राएँ।"}},
@@ -23,7 +8,6 @@
     "greenhouse-exhibition-group": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 514, "avifWidths": [320, 480, 800, 1200], "gallery": "academic", "alt": {"en": "Pupils stand behind their greenhouse and environment models at the 2023 student-led conference.", "hi": "2023 के विद्यार्थी सम्मेलन में ग्रीनहाउस और पर्यावरण के अपने मॉडलों के साथ विद्यार्थी।"}},
     "junior-track-games-2025": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 675, "avifWidths": [320, 480, 800, 1200], "gallery": "sports", "alt": {"en": "Four early-years pupils in yellow shirts set off along chalk lanes at the 10 February 2025 Sports Day.", "hi": "10 फ़रवरी 2025 के खेल दिवस पर पीली टी-शर्ट पहने चार छोटे बच्चे चूने से बनी लेनों में दौड़ शुरू करते हुए।"}},
     "sports-podium-amet": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 800, "avifWidths": [320, 480, 800, 1200], "gallery": "sports", "alt": {"en": "Three medal winners stand on the podium with NCC cadets at Veer Patta’s 2026 Annual Sports Day.", "hi": "वीर पत्ता के 2026 के वार्षिक खेल दिवस पर विजेता मंच पर पदक पहने तीन विद्यार्थी और साथ में एनसीसी कैडेट।"}},
-    "school-lawn-cricket": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 1067, "avifWidths": [320, 480, 640, 800, 1200, 1600], "gallery": "sports", "alt": {"en": "Pupils play cricket on the lawn below the school building in Amet in March 2026.", "hi": "मार्च 2026 में आमेट के विद्यालय भवन के सामने लॉन पर क्रिकेट खेलते बच्चे।"}},
     "exhibition-pupils-amet": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 800, "avifWidths": [320, 480, 800, 1200], "gallery": "academic", "alt": {"en": "Pupils in their navy school blazers show a visitor the shapes on their geometry display at the Amet learning exhibition.", "hi": "आमेट की प्रदर्शनी में नेवी ब्लेज़र पहने बच्चे आगंतुक को अपने ज्यामिति प्रोजेक्ट की आकृतियाँ दिखाते हुए।"}},
     "house-colour-chair-race": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 514, "avifWidths": [320, 480, 800, 1200], "gallery": "sports", "alt": {"en": "Children bend over a row of colourful chairs on the marked track at the 2026 school Sports Day.", "hi": "2026 के खेल दिवस पर मैदान में बनी लेनों में रंगीन कुर्सियों पर झुके बच्चे।"}},
     "cadets-at-display": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 514, "avifWidths": [320, 480, 800, 1200], "gallery": "ncc", "alt": {"en": "Khaki-uniformed NCC cadets show their display to a visitor in 2022.", "hi": "2022 में खाकी वर्दी पहने एनसीसी कैडेट एक आगंतुक को अपनी प्रदर्शनी दिखाते हुए।"}},
@@ -35,53 +19,31 @@
     "place-value-table": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 675, "avifWidths": [320, 480, 800, 1200], "gallery": "academic", "alt": {"en": "A hand sets yellow blocks on a place-value chart at the school exhibition", "hi": "विद्यालय की प्रदर्शनी में स्थानीय मान की तालिका पर पीले ब्लॉक रखते हुए हाथ"}},
     "dance-footwork": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 675, "avifWidths": [320, 480, 800, 1200], "gallery": "cultural", "alt": {"en": "Yellow skirts and pink sashes swing above the grass during the inter-house dance", "hi": "अंतर-सदनीय नृत्य में लॉन पर घूमते पीले घाघरे और गुलाबी दुपट्टे"}},
     "angles-board": {"widths": [480, 800, 1200], "w": 1200, "h": 800, "avifWidths": [480, 800, 1200], "alt": {"en": "Hands turn a pointer on a handmade angle wheel at the school exhibition", "hi": "विद्यालय की प्रदर्शनी में हाथ से बनाए कोण-चक्र की सुई घुमाते हुए हाथ"}},
-    "basketball-court": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 686, "avifWidths": [320, 480, 640, 800, 1200, 1600], "gallery": "sports", "alt": {"en": "Pupils play basketball on the blue court, with the school buildings behind", "hi": "नीले कोर्ट पर बास्केटबॉल खेलते विद्यार्थी, पीछे विद्यालय के भवन"}},
     "first-school-room": {"widths": [384, 416, 640, 896, 1120], "w": 1120, "h": 840, "avifWidths": [384, 416, 640, 896, 1120], "gallery": "academic", "alt": {"en": "Round blue tables and small chairs in the activity room", "hi": "गतिविधि कक्ष में गोल नीली मेज़ें और छोटी कुर्सियाँ"}},
     "robotics-circuit": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 900, "avifWidths": [320, 480, 800, 1200], "gallery": "academic", "alt": {"en": "An Arduino board and breadboard connected by coloured jumper wires on a blue worktable", "hi": "नीली मेज़ पर रंगीन तारों से जुड़े आर्डुइनो बोर्ड और ब्रेडबोर्ड"}},
     "campus-front-clean": {"widths": [320, 480, 640, 800, 1200, 1600, 2400], "w": 2400, "h": 1800, "avifWidths": [320, 480, 640, 800, 1200, 1600, 2400], "gallery": "campus", "alt": {"en": "The white and blue Veer Patta school building behind a curving paved driveway, trimmed hedges and a stone garden wall at dusk", "hi": "शाम के समय घुमावदार पक्की सड़क, कटी हुई झाड़ियों और पत्थर की दीवार के पीछे वीर पत्ता विद्यालय का सफ़ेद-नीला भवन"}},
     "circulatory-model": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 675, "avifWidths": [320, 480, 800, 1200], "gallery": "academic", "alt": {"en": "A pupils’ model of the heart and lungs, with tubes for the flow of blood", "hi": "रक्त प्रवाह दिखाने वाली नलियों के साथ हृदय और फेफड़ों का विद्यार्थियों का मॉडल"}},
     "science-bench": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 800, "avifWidths": [320, 480, 800, 1200], "gallery": "academic", "alt": {"en": "Glassware, stands and equipment on the school science bench", "hi": "स्कूल की विज्ञान प्रयोगशाला की मेज़ पर काँच के उपकरण और स्टैंड"}},
     "ncc-sashes": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 675, "avifWidths": [320, 480, 800, 1200], "gallery": "ncc", "alt": {"en": "Striped belts and red ribbons at waist level in the school’s NCC group photograph", "hi": "विद्यालय के एनसीसी समूह की तस्वीर में कैडेटों की धारीदार पेटियाँ और लाल फ़ीते"}},
-    "assembly-courtyard": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [320, 480, 640, 800, 1200, 1600], "gallery": "campus", "alt": {"en": "Pupils in navy blazers stand in rows for morning assembly under the blue canopy", "hi": "नीली छत के नीचे सुबह की प्रार्थना सभा में पंक्तियों में खड़े नीले ब्लेज़र पहने विद्यार्थी"}},
     "greenhouse-model": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 675, "avifWidths": [320, 480, 800, 1200], "gallery": "academic", "alt": {"en": "A pupils’ greenhouse model with a small town, trees and a sun at the school exhibition", "hi": "स्कूल प्रदर्शनी में छोटे शहर, पेड़ों और सूरज के साथ विद्यार्थियों का ग्रीनहाउस मॉडल"}},
-    "cricket-nets": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 800, "avifWidths": [320, 480, 800, 1200], "gallery": "sports", "alt": {"en": "Pupils practise batting in the cricket nets beside the school building", "hi": "विद्यालय भवन के पास क्रिकेट नेट में बल्लेबाज़ी का अभ्यास करते विद्यार्थी"}},
     "campus-approach": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [320, 480, 640, 800, 1200, 1600], "gallery": "campus", "alt": {"en": "The school gate opens onto a paved drive that leads to the white school buildings at dusk", "hi": "शाम के समय विद्यालय का फाटक, जिससे पक्की सड़क सफ़ेद स्कूल भवनों तक जाती है"}},
     "computer-lab-wide": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [320, 480, 640, 800, 1200, 1600], "gallery": "academic", "alt": {"en": "Pupils work at the desktop computers in the computer lab while a teacher helps", "hi": "कंप्यूटर लैब में कंप्यूटर पर काम करते विद्यार्थी, साथ में मदद करती शिक्षिका"}},
     "race-lanes": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 514, "avifWidths": [320, 480, 800, 1200], "gallery": "sports", "alt": {"en": "Shoes, cones and chalk lines on the grounds during a team race", "hi": "टीम दौड़ के दौरान मैदान पर जूते, कोन और चूने की रेखाएँ"}},
-    "arched-stairs": {"widths": [320, 480, 800, 1080], "w": 1080, "h": 1440, "avifWidths": [320, 480, 800, 1080], "gallery": "campus", "alt": {"en": "Three pupils walk down the arched staircase of the main building", "hi": "मुख्य भवन की मेहराबदार सीढ़ियों से उतरते तीन विद्यार्थी"}},
     "planets-project": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 675, "avifWidths": [320, 480, 800, 1200], "gallery": "academic", "alt": {"en": "Painted planets and a solar-system chart made by pupils for the school exhibition", "hi": "स्कूल प्रदर्शनी के लिए विद्यार्थियों के बनाए ग्रह और सौरमंडल का चार्ट"}},
     "classroom": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 960, "avifWidths": [320, 480, 800, 1200], "gallery": "academic", "alt": {"en": "A teacher at the board in front of a full classroom of pupils at yellow desks", "hi": "पीली डेस्कों पर बैठे विद्यार्थियों से भरी कक्षा में बोर्ड के पास शिक्षिका"}},
-    "school-office": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 900, "avifWidths": [320, 480, 800, 1200], "gallery": "campus", "alt": {"en": "A desk, chairs and trophy shelves in the school office", "hi": "विद्यालय कार्यालय में मेज़, कुर्सियाँ और ट्रॉफ़ियों वाली अलमारियाँ"}},
-    "volleyball-court": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 1067, "avifWidths": [320, 480, 640, 800, 1200, 1600], "gallery": "sports", "alt": {"en": "Pupils play volleyball in front of the new school block", "hi": "विद्यालय के नए भवन के सामने वॉलीबॉल खेलते विद्यार्थी"}},
-    "veranda-courtyard": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 900, "avifWidths": [320, 480, 800, 1200], "gallery": "campus", "alt": {"en": "Covered walkway beside the paved courtyard", "hi": "पक्के प्रांगण के साथ ढका हुआ गलियारा"}},
     "tablet-quiz": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 800, "avifWidths": [320, 480, 800, 1200], "gallery": "academic", "alt": {"en": "A hand points to a quiz timer on a tablet at the school exhibition", "hi": "विद्यालय की प्रदर्शनी में टैबलेट पर क्विज़ का टाइमर दिखाते हुए हाथ"}},
-    "open-air-stage": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 800, "avifWidths": [320, 480, 800, 1200], "gallery": "cultural", "alt": {"en": "Steps lead to the open-air stage beside the grounds", "hi": "मैदान के पास खुले मंच की ओर जाती सीढ़ियाँ"}},
     "classroom-benches": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [320, 480, 640, 800, 1200, 1600], "gallery": "academic", "alt": {"en": "Pupils at blue benches raise their hands as the teacher asks a question", "hi": "नीली बेंचों पर बैठे विद्यार्थी शिक्षिका के प्रश्न पर हाथ उठाते हुए"}},
     "paved-courtyard": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [320, 480, 640, 800, 1200, 1600], "gallery": "campus", "alt": {"en": "Pupils in navy blazers gather in the paved courtyard under the blue canopy, with flower pots, bunting and a rangoli", "hi": "नीली छत के नीचे पक्के आँगन में नीले ब्लेज़र पहने विद्यार्थी, गमलों, झंडियों और रंगोली के बीच"}},
     "science-lab": {"widths": [320, 480, 800, 1080], "w": 1080, "h": 1440, "avifWidths": [320, 480, 800, 1080], "pos": "center 55%", "gallery": "academic", "alt": {"en": "Pupils and their teacher carry out an experiment at the science laboratory bench", "hi": "विज्ञान प्रयोगशाला की बेंच पर शिक्षिका के साथ प्रयोग करते विद्यार्थी"}},
     "robotics-kit": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 514, "avifWidths": [320, 480, 800, 1200], "gallery": "academic", "alt": {"en": "Kit trays, connecting strips and hands at a teacher robotics workshop", "hi": "शिक्षकों की रोबोटिक्स कार्यशाला में हाथ, पुर्ज़ों की ट्रे और जोड़ने वाली पट्टियाँ"}},
-    "veranda": {"widths": [320, 480, 800, 1080], "w": 1080, "h": 1440, "avifWidths": [320, 480, 800, 1080], "gallery": "campus", "alt": {"en": "Pupils and a teacher walk along the long shaded veranda outside the classrooms", "hi": "कक्षाओं के बाहर लंबे छायादार बरामदे में चलते विद्यार्थी और शिक्षिका"}},
-    "amet-campus-wide": {"widths": [320, 480, 640, 800, 1200, 1600, 2400], "w": 2400, "h": 1800, "avifWidths": [320, 480, 640, 800, 1200, 1600, 2400], "alt": {"en": "The wide green school ground with a marked circle, and the school buildings beyond it", "hi": "सफ़ेद घेरे वाला विद्यालय का चौड़ा हरा मैदान और उसके पार स्कूल के भवन"}},
-    "campus-spaces-poster": {"widths": [480, 640, 800, 1200], "w": 1200, "h": 675, "avifWidths": [480, 640, 800, 1200], "alt": {"en": "The Veer Patta crest and name over the main building, the opening of the school film", "hi": "स्कूल की फ़िल्म की शुरुआत: मुख्य भवन के ऊपर वीर पत्ता का प्रतीक चिह्न और नाम"}},
+    "amet-campus-wide": {"widths": [320, 480, 640, 800, 1200, 1600, 2400], "w": 2400, "h": 1800, "avifWidths": [320, 480, 640, 800, 1200, 1600, 2400], "alt": {"en": "The wide green school ground with a marked circle, and the school buildings beyond it", "hi": "सफ़ेद घेरे वाला विद्यालय का चौड़ा हरा मैदान और उसके पार स्कूल के भवन"}, "gallery": "campus"},
     "activity-room": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [320, 480, 640, 800, 1200, 1600], "alt": {"en": "Young children draw and build with blocks at a round table with their teacher in the activity room", "hi": "गतिविधि कक्ष में गोल मेज़ पर शिक्षिका के साथ चित्र बनाते और ब्लॉक जोड़ते छोटे बच्चे"}},
     "computer-lab": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 900, "avifWidths": [320, 480, 800, 1200], "alt": {"en": "Two pupils work at computers in the computer lab", "hi": "कंप्यूटर लैब में कंप्यूटर पर काम करते दो विद्यार्थी"}},
-    "building-palm-clean": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 900, "avifWidths": [320, 480, 800, 1200], "alt": {"en": "Front steps with railings and palm trees", "hi": "रेलिंग वाली सामने की सीढ़ियाँ और ताड़ के पेड़"}},
     "exhibition-project": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 514, "avifWidths": [320, 480, 800, 1200], "alt": {"en": "Hands moving coloured shapes on a project at the school exhibition", "hi": "स्कूल की प्रदर्शनी में एक प्रोजेक्ट पर रंगीन आकृतियाँ रखते हुए हाथ"}},
-    "ai-morning-assembly": {"widths": [480, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [480, 800, 1200, 1600], "alt": {"en": "Pupils in rows face their teacher in the assembly courtyard under the blue canopy.", "hi": "नीली छत वाले प्रांगण में विद्यार्थी कतारों में अपनी शिक्षिका की ओर मुँह करके खड़े हैं।"}, "illustration": {"en": "Morning assembly in the courtyard.", "hi": "प्रांगण में सुबह की सभा।"}},
-    "ai-classroom-lesson": {"widths": [480, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [480, 800, 1200, 1600], "alt": {"en": "A girl at a yellow desk raises her hand as her teacher in a blue printed saree looks her way.", "hi": "पीली डेस्क पर बैठी एक बच्ची हाथ उठाती है और नीली छपी साड़ी में शिक्षिका उसकी ओर देखती हैं।"}, "illustration": {"en": "A question from the class.", "hi": "कक्षा में एक सवाल।"}},
-    "ai-lab-practical": {"widths": [480, 800, 1200, 1600], "w": 1600, "h": 1067, "avifWidths": [480, 800, 1200, 1600], "alt": {"en": "Three pupils in white lab coats and goggles study light passing through a prism onto white paper.", "hi": "सफ़ेद लैब कोट और सुरक्षा चश्मे पहने तीन विद्यार्थी प्रिज़्म से सफ़ेद कागज़ पर पड़ती रोशनी देख रहे हैं।"}, "illustration": {"en": "A prism splits sunlight into colours.", "hi": "प्रिज़्म से दिखते प्रकाश के रंग।"}},
-    "ai-lawn-relay": {"widths": [480, 800, 1200, 1600], "w": 1600, "h": 1067, "avifWidths": [480, 800, 1200, 1600], "alt": {"en": "Two girls pass an orange baton in front of the stone terraces while classmates cheer them on.", "hi": "पत्थर की सीढ़ीदार दीवार के सामने दो छात्राएँ नारंगी बैटन का आदान-प्रदान कर रही हैं और सहपाठी उनका उत्साह बढ़ा रहे हैं।"}, "illustration": {"en": "The relay handover.", "hi": "रिले दौड़ में बैटन सौंपना।"}},
     "building-evening-light": {"widths": [320, 480, 640, 800, 1200, 1600, 2400], "w": 2400, "h": 1800, "avifWidths": [320, 480, 640, 800, 1200, 1600, 2400], "gallery": "campus", "alt": {"en": "Main entrance of Veer Patta Senior Secondary School with its name board, palm trees, front staircase and paved forecourt in the evening light", "hi": "शाम की रोशनी में नाम-पट्ट, ताड़ के पेड़, सामने की सीढ़ियों और पक्के आँगन के साथ वीर पत्ता सीनियर सेकेंडरी स्कूल का मुख्य प्रवेश द्वार"}},
-    "campus-main-steps": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 900, "avifWidths": [320, 480, 800, 1200], "gallery": "campus", "alt": {"en": "Two pupils walk down the front steps of the main block beside a palm tree", "hi": "ताड़ के पेड़ के पास मुख्य भवन की सामने की सीढ़ियों से उतरते दो विद्यार्थी"}},
     "campus-side-path": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [320, 480, 640, 800, 1200, 1600], "gallery": "campus", "alt": {"en": "A paved road with lawns on both sides leads to the white school blocks", "hi": "दोनों ओर लॉन वाली पक्की सड़क सफ़ेद स्कूल भवनों तक जाती है"}},
-    "campus-courtyard-colonnade": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [320, 480, 640, 800, 1200, 1600], "gallery": "campus", "alt": {"en": "Pupils walk through the arched colonnade into the marble courtyard", "hi": "मेहराबदार गलियारे से संगमरमर के आँगन में आते विद्यार्थी"}},
     "campus-green-field": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [320, 480, 640, 800, 1200, 1600], "gallery": "campus", "alt": {"en": "Pupils in sports uniform play cricket on the green lawn beside the school wing, with a volleyball net behind them", "hi": "स्कूल भवन के पास हरे लॉन पर खेल की पोशाक में विद्यार्थी क्रिकेट खेल रहे हैं, पीछे वॉलीबॉल का जाल है"}},
     "campus-new-block-field": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [320, 480, 640, 800, 1200, 1600], "gallery": "campus", "alt": {"en": "The white classroom wing seen across the green lawn under a sunset sky", "hi": "ढलते सूरज के आसमान के नीचे हरे लॉन के पार दिखता कक्षाओं का सफ़ेद भवन"}},
-    "green-lawn-wide": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 900, "avifWidths": [320, 480, 800, 1200], "gallery": "campus", "alt": {"en": "The long green lawn of the campus in the late afternoon sun", "hi": "दोपहर बाद की धूप में परिसर का लंबा हरा लॉन"}},
-    "reception-lobby": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 1200, "avifWidths": [320, 480, 640, 800, 1200, 1600], "gallery": "campus", "alt": {"en": "A parent and child at the front desk of the school reception", "hi": "विद्यालय के स्वागत कक्ष की डेस्क पर एक अभिभावक और बच्चा"}},
-    "reception-hall": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 900, "avifWidths": [320, 480, 800, 1200], "gallery": "campus", "alt": {"en": "The school reception hall with seating for visiting families", "hi": "आने वाले परिवारों के बैठने की व्यवस्था वाला विद्यालय का स्वागत कक्ष"}},
-    "campus-basketball-court": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 900, "avifWidths": [320, 480, 800, 1200], "gallery": "sports", "alt": {"en": "Pupils play on the basketball court under a clear blue sky", "hi": "साफ़ नीले आसमान के नीचे बास्केटबॉल कोर्ट पर खेलते विद्यार्थी"}},
-    "football-match": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 900, "avifWidths": [320, 480, 800, 1200], "gallery": "sports", "alt": {"en": "Pupils chase the ball towards the goal in a football game on the lawn", "hi": "लॉन पर फ़ुटबॉल खेलते हुए गोल की ओर गेंद ले जाते विद्यार्थी"}},
     "early-years-race": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 675, "avifWidths": [320, 480, 800, 1200], "gallery": "sports", "alt": {"en": "Early-years children run a race along the chalk lanes at Sports Day", "hi": "खेल दिवस पर चूने की लेनों में दौड़ लगाते छोटे बच्चे"}},
     "sports-day-house-flags": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 900, "avifWidths": [320, 480, 640, 800, 1200, 1600], "gallery": "sports", "alt": {"en": "Four pupils hold the red, blue, yellow and green house flags on the Sports Day track", "hi": "खेल दिवस के ट्रैक पर लाल, नीले, पीले और हरे सदन के झंडे थामे चार विद्यार्थी"}},
     "sports-day-oath": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 514, "avifWidths": [320, 480, 800, 1200], "gallery": "sports", "alt": {"en": "House captains stand by their house flags for the Sports Day oath", "hi": "खेल दिवस की शपथ के लिए अपने सदन के झंडों के पास खड़े सदन कप्तान"}},
@@ -109,7 +71,6 @@
     "annual-function-teachers-stage": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 900, "avifWidths": [320, 480, 800, 1200], "gallery": "cultural", "alt": {"en": "The school's teachers together on stage at the Annual Function 2024", "hi": "वार्षिक समारोह 2024 में मंच पर एक साथ विद्यालय की शिक्षिकाएँ"}},
     "independence-day-dance": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 675, "avifWidths": [320, 480, 800, 1200], "gallery": "cultural", "alt": {"en": "Girls perform a classical dance on the stage at the Independence Day celebration", "hi": "स्वतंत्रता दिवस समारोह में मंच पर शास्त्रीय नृत्य करती लड़कियाँ"}},
     "dance-lawn-group": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 675, "avifWidths": [320, 480, 800, 1200], "gallery": "cultural", "alt": {"en": "Children in bright yellow and red costumes dance on the lawn during the inter-house dance", "hi": "अंतर-सदनीय नृत्य के दौरान लॉन पर पीली और लाल वेशभूषा में नाचते बच्चे"}},
-    "dance-lawn-building": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 514, "avifWidths": [320, 480, 800, 1200], "gallery": "cultural", "alt": {"en": "Girls in yellow dance on the lawn below the school building as families watch", "hi": "विद्यालय भवन के नीचे लॉन पर पीले वस्त्रों में नाचती लड़कियाँ, देखते हुए परिवार"}},
     "dance-line-costumes": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 675, "avifWidths": [320, 480, 800, 1200], "gallery": "cultural", "alt": {"en": "A line of young dancers in Rajasthani costumes crosses the lawn", "hi": "राजस्थानी वेशभूषा में छोटे नर्तकों की पंक्ति लॉन पार करती हुई"}},
     "early-years-dance": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 675, "avifWidths": [320, 480, 800, 1200], "gallery": "cultural", "alt": {"en": "Early-years children in white dance on the lawn at the inter-house dance competition", "hi": "अंतर-सदनीय नृत्य प्रतियोगिता में लॉन पर सफ़ेद कपड़ों में नाचते छोटे बच्चे"}},
     "ihd-folk-dance": {"widths": [320, 480, 640, 800, 1200, 1600], "w": 1600, "h": 900, "avifWidths": [320, 480, 640, 800, 1200, 1600], "gallery": "cultural", "alt": {"en": "Girls in swirling lehengas perform a folk dance on the lawn", "hi": "लॉन पर घूमते लहंगों में लोकनृत्य करती लड़कियाँ"}},
@@ -141,107 +102,82 @@
     "courtyard-through-arch": {"widths": [320, 480, 800, 1080], "w": 1080, "h": 1440, "avifWidths": [320, 480, 800, 1080], "gallery": "campus", "alt": {"en": "The paved courtyard and its blue canopy seen through a white arch", "hi": "सफ़ेद मेहराब से दिखता पक्का आँगन और उसकी नीली छत"}},
     "drinking-water-station": {"widths": [320, 480, 800, 1080], "w": 1080, "h": 1440, "avifWidths": [320, 480, 800, 1080], "gallery": "campus", "alt": {"en": "The drinking water station with a steel water cooler and a purifier on the wall", "hi": "स्टील के वॉटर कूलर और दीवार पर लगे शुद्धिकरण यंत्र वाला पीने के पानी का स्थान"}},
     "activity-hall": {"widths": [320, 480, 800, 1080], "w": 1080, "h": 1440, "avifWidths": [320, 480, 800, 1080], "gallery": "campus", "alt": {"en": "A bright activity hall with a marble floor, seen through its arched doorway", "hi": "मेहराबदार दरवाज़े से दिखता संगमरमर के फ़र्श वाला रोशन गतिविधि कक्ष"}},
-    "basketball-court-colour": {"widths": [320, 480, 800, 1080], "w": 1080, "h": 1440, "avifWidths": [320, 480, 800, 1080], "gallery": "sports", "alt": {"en": "The school's blue and red basketball court with its hoop, lined by trees", "hi": "पेड़ों से घिरा विद्यालय का नीला-लाल बास्केटबॉल कोर्ट और उसका बास्केट"}}
+    "basketball-court-colour": {"widths": [320, 480, 800, 1080], "w": 1080, "h": 1440, "avifWidths": [320, 480, 800, 1080], "gallery": "campus", "alt": {"en": "The school's blue and red basketball court with its hoop, lined by trees", "hi": "पेड़ों से घिरा विद्यालय का नीला-लाल बास्केटबॉल कोर्ट और उसका बास्केट"}}
   },
   "videos": {
     "campus-spaces": {
-      "file": "school-overview-540.mp4",
-      "bytes": 3274041,
-      "poster": "campus-spaces-poster",
+      "file": "amet-campus-20261220.mp4",
+      "bytes": 3126903,
+      "poster": "campus-front-clean",
       "seconds": 36,
       "caption": {
-        "en": "A tour of Veer Patta",
-        "hi": "वीर पत्ता की एक सैर"
+        "en": "A walk through Veer Patta",
+        "hi": "वीर पत्ता की सैर"
       },
       "description": {
-        "en": "From the main building and classrooms to Sports Day, the inter-house dance, the Annual Function and our teachers.",
-        "hi": "मुख्य भवन और कक्षाओं से लेकर खेल दिवस, अंतर-सदनीय नृत्य, वार्षिक समारोह और हमारे शिक्षकों तक।"
+        "en": "A silent tour in 12 scenes. Digitally enhanced photos from 20 December 2026.",
+        "hi": "12 दृश्यों में परिसर की मूक सैर। 20 दिसंबर 2026 की डिजिटल रूप से संवारी गई तस्वीरें।"
       },
       "scenes": [
         {
           "start": 0,
-          "en": "The Veer Patta crest and name appear over the main building.",
-          "hi": "मुख्य भवन के ऊपर वीर पत्ता का प्रतीक चिह्न और नाम।"
+          "en": "The name board above the main entrance.",
+          "hi": "मुख्य प्रवेश द्वार पर विद्यालय का नाम-पट्ट।"
         },
         {
           "start": 3,
-          "en": "The cream and blue school building, its palm-lined steps and paved forecourt in warm evening light.",
-          "hi": "शाम की सुनहरी रोशनी में क्रीम और नीले रंग का विद्यालय भवन, ताड़ के पेड़ों वाली सीढ़ियाँ और पक्का आँगन."
+          "en": "The gate and the drive into the school.",
+          "hi": "स्कूल का फाटक और अंदर आने का रास्ता।"
         },
         {
-          "start": 5,
-          "en": "A parent and child at the front desk of the school reception.",
-          "hi": "विद्यालय के स्वागत कक्ष की डेस्क पर एक अभिभावक और बच्चा."
-        },
-        {
-          "start": 7,
-          "en": "Pupils walk through the arched colonnade into the marble courtyard.",
-          "hi": "मेहराबदार गलियारे से संगमरमर के आँगन में आते विद्यार्थी."
+          "start": 6,
+          "en": "The driveway curves towards the main building.",
+          "hi": "घुमावदार रास्ता मुख्य भवन की ओर जाता है।"
         },
         {
           "start": 9,
-          "en": "Pupils work at the desktop computers in the computer lab while a teacher helps.",
-          "hi": "कंप्यूटर लैब में कंप्यूटर पर काम करते विद्यार्थी, साथ में मदद करती शिक्षिका."
+          "en": "The name board and the steps to the entrance.",
+          "hi": "नाम-पट्ट और प्रवेश की सीढ़ियाँ।"
         },
         {
-          "start": 11,
-          "en": "A pupil speaks beside her desk while her classmates listen.",
-          "hi": "छात्रा अपनी डेस्क के पास खड़ी होकर बोल रही है और सहपाठी सुन रहे हैं।"
-        },
-        {
-          "start": 13,
-          "en": "Young children draw and build with blocks at a round table with their teacher in the activity room.",
-          "hi": "गतिविधि कक्ष में गोल मेज़ पर शिक्षिका के साथ चित्र बनाते और ब्लॉक जोड़ते छोटे बच्चे."
+          "start": 12,
+          "en": "Three views of the courtyard and the school office.",
+          "hi": "आँगन और विद्यालय कार्यालय के तीन दृश्य।"
         },
         {
           "start": 15,
-          "en": "Pupils in navy blazers show a visitor how to turn their handmade angle wheel.",
-          "hi": "नेवी ब्लेज़र पहने विद्यार्थी एक आगंतुक को अपने बनाए कोण-चक्र का इस्तेमाल दिखाते हुए।."
-        },
-        {
-          "start": 17,
-          "en": "Four pupils in blazers present their butterfly life-cycle project at the 2023 student-led conference.",
-          "hi": "2023 के विद्यार्थी-संचालित सम्मेलन में तितली के जीवन-चक्र का प्रोजेक्ट दिखाते ब्लेज़र पहने चार विद्यार्थी."
+          "en": "The blue canopy spans the courtyard.",
+          "hi": "आँगन के ऊपर नीली छत।"
         },
         {
           "start": 18,
-          "en": "Pupils sprint down the chalk lanes on Sports Day as the crowd watches.",
-          "hi": "खेल दिवस पर दर्शकों के सामने चूने की लेनों में दौड़ते विद्यार्थी।"
+          "en": "Corridors outside the classrooms.",
+          "hi": "कक्षाओं के बाहर गलियारे।"
         },
         {
           "start": 21,
-          "en": "Guests hand the team trophy to the cheering girls of the green house.",
-          "hi": "खुशी से झूमती हरे सदन की लड़कियों को टीम ट्रॉफ़ी देते अतिथि."
+          "en": "The activity hall, water station and central staircase.",
+          "hi": "गतिविधि कक्ष, पेयजल की व्यवस्था और बीच की सीढ़ियाँ।"
         },
         {
-          "start": 23,
-          "en": "Dancers in yellow skirts perform on the lawn at the inter-house dance.",
-          "hi": "अंतर-सदनीय नृत्य में लॉन पर पीले घाघरों में नृत्य करती छात्राएँ।"
-        },
-        {
-          "start": 25,
-          "en": "The winning dance team in white and gold sarees cheers with their trophy.",
-          "hi": "सफ़ेद-सुनहरी साड़ियों में विजेता नृत्य टीम ट्रॉफ़ी के साथ खुशी मनाती हुई."
+          "start": 24,
+          "en": "A road leads past the new wing.",
+          "hi": "नए भवन के पास से गुज़रता रास्ता।"
         },
         {
           "start": 27,
-          "en": "Pupils dance in front of a glowing Ganesh backdrop at the Annual Function 2024.",
-          "hi": "वार्षिक समारोह 2024 में गणेश जी की चमकती पृष्ठभूमि के सामने नृत्य करते विद्यार्थी."
-        },
-        {
-          "start": 29,
-          "en": "NCC cadets in khaki and green berets stand in a line on the school ground.",
-          "hi": "विद्यालय के मैदान पर खाकी वर्दी और हरी बेरेट में पंक्ति में खड़े एनसीसी कैडेट."
+          "en": "The school building seen from the lawn.",
+          "hi": "लॉन से दिखता स्कूल का भवन।"
         },
         {
           "start": 30,
-          "en": "The school's teachers stand together on the terrace at sunset, the women in navy sarees.",
-          "hi": "सूर्यास्त के समय छत पर एक साथ खड़े विद्यालय के शिक्षक, शिक्षिकाएँ नीली साड़ियों में."
+          "en": "A wide view across the playing field.",
+          "hi": "खेल के मैदान का विस्तृत दृश्य।"
         },
         {
           "start": 33,
-          "en": "The school name, Nursery to Class 12 on the RBSE board, and Admissions 2027–28.",
-          "hi": "विद्यालय का नाम, आरबीएसई बोर्ड पर नर्सरी से कक्षा 12, और प्रवेश 2027–28।"
+          "en": "The rear wing against the evening sky.",
+          "hi": "शाम के आसमान के नीचे स्कूल का पिछला भवन।"
         }
       ]
     },

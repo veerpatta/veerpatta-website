@@ -1,40 +1,28 @@
 ---
 import Arrow from './Arrow.astro';
 import { photos, photoUrl } from '../data/media';
-import { storyScenes, storyUrl, type StoryFrame } from '../data/story';
+import Photo from './Photo.astro';
 import { pick, pathFor, type Lang } from '../data/site';
 
 interface Props { lang:Lang }
 const {lang}=Astro.props;
 const t=(en:string,hi:string)=>pick(lang,en,hi);
-const prefix=t('AI illustration','एआई से बनाया गया चित्र');
+const prefix=t('Enhanced photo · 20 Dec 2026','संवर्धित तस्वीर · 20 दिसंबर 2026');
 const chapters=[
-  {scene:'morning-cover',photo:'amet-campus-terrace-clean',id:'morning',lead:t('A day at','वीर पत्ता में'),title:t('Veer Patta.','एक दिन।'),href:'#school-film',action:t('Campus film · 0:36','स्कूल की फ़िल्म · 0:36')},
-  {scene:'front-steps',photo:'campus-front-clean',id:'arrival',lead:t('Up the','स्कूल की'),title:t('front steps.','सीढ़ियाँ।'),href:pathFor(lang,'about'),action:t('Our school','हमारा स्कूल')},
-  {scene:'blue-benches',photo:'classroom-benches',id:'classroom',lead:t('At the','नीली बेंचों'),title:t('blue benches.','पर पढ़ाई।'),href:pathFor(lang,'academics'),action:t('How we learn','पढ़ाई कैसे होती है')},
-  {scene:'exhibition',photo:'angle-wheel-demonstration',id:'exhibition',lead:t('See what','बच्चों के बनाए'),title:t('we made.','मॉडल।'),href:pathFor(lang,'academics')+'#exhibitions',action:t('Explore the projects','प्रोजेक्ट देखें')},
-  {scene:'field-houses',photo:'cricket-nets',id:'field',lead:t('Four houses,','चार सदन,'),title:t('one field.','एक मैदान।'),href:pathFor(lang,'beyond'),action:t('School life','स्कूल जीवन')},
-  {scene:'gate-dusk',photo:'campus-approach',id:'evening',lead:t('See you','कल फिर'),title:t('tomorrow.','मिलेंगे।'),href:pathFor(lang,'contact')+'#visit',action:t('Plan a visit','स्कूल आइए')},
+  {name:t('Amet','आमेट'),photo:'amet-campus-terrace-clean',id:'morning',lead:t('A walk through','आइए, घूमें'),title:t('Veer Patta.','वीर पत्ता।'),href:'#school-film',action:t('Campus film · 0:36','स्कूल की फ़िल्म · 0:36')},
+  {name:t('Arrival','प्रवेश'),photo:'campus-front-clean',id:'arrival',lead:t('Along the','मुख्य भवन'),title:t('front drive.','की ओर।'),href:pathFor(lang,'contact'),action:t('Plan a visit','आने की जानकारी')},
+  {name:t('Classes','कक्षाएँ'),photo:'corridor-classrooms',id:'classroom',lead:t('Outside the','कक्षा के'),title:t('classroom.','बाहर।'),href:pathFor(lang,'academics'),action:t('See the class guide','पढ़ाई की जानकारी')},
+  {name:t('Courtyard','आँगन'),photo:'paved-courtyard',id:'exhibition',lead:t('Under the','नीली छत'),title:t('blue canopy.','के नीचे।'),href:pathFor(lang,'academics')+'#exhibitions',action:t('Explore the projects','प्रोजेक्ट देखें')},
+  {name:t('Field','मैदान'),photo:'amet-campus-wide',id:'field',lead:t('Across the','खेल के'),title:t('playing field.','मैदान में।'),href:pathFor(lang,'beyond'),action:t('Sport and school life','खेल और स्कूल जीवन')},
+  {name:t('Sunset','साँझ'),photo:'campus-new-block-field',id:'evening',lead:t('As the sun','आमेट की'),title:t('goes down.','साँझ।'),href:pathFor(lang,'gallery')+'?category=campus#photos',action:t('All campus photos','परिसर की सारी तस्वीरें')},
 ];
-const portrait='(max-width: 900px) and (orientation: portrait)';
-const set=(scene:string,frame:StoryFrame,format:'avif'|'webp',cap=Infinity)=>storyScenes[scene][frame].widths.filter(w=>w<=cap)
-  .map(w=>`${storyUrl(scene,frame,w,format)} ${w}w`).join(', ');
 ---
-<section class="day" aria-label={t('A day at Veer Patta','वीर पत्ता में एक दिन')} id="campus-day" data-campus>
+<section class="day" aria-label={t('Explore the campus','परिसर की सैर')} id="campus-day" data-campus>
   <div class="screen" aria-live="polite" aria-atomic="true">
-    {chapters.map(({scene,id,photo,lead,title,href,action},i)=>{
-      const info=storyScenes[scene];
+    {chapters.map(({id,photo,lead,title,href,action},i)=>{
       const source=photos[photo];
       return <article class="still" id={id} hidden={i>0} data-shot>
-        <picture>
-          {(['avif','webp'] as const).map(format=>
-            <source media="(orientation: portrait) and (max-width: 500px)" type={'image/'+format} srcset={set(scene,'phone',format,720)} sizes="100vw" width={info.phone.w} height={info.phone.h} />
-          )}
-          <source media={portrait} type="image/avif" srcset={set(scene,'phone','avif')} sizes="100vw" width={info.phone.w} height={info.phone.h} />
-          <source media={portrait} type="image/webp" srcset={set(scene,'phone','webp')} sizes="100vw" width={info.phone.w} height={info.phone.h} />
-          <source type="image/avif" srcset={set(scene,'desk','avif')} sizes="100vw" />
-          <img src={storyUrl(scene,'desk',960,'webp')} srcset={set(scene,'desk','webp')} sizes="100vw" alt={prefix+' · '+info.alt[lang]} width={info.desk.w} height={info.desk.h} loading="lazy" decoding="async" fetchpriority="low" />
-        </picture>
+        <div class="scene-image"><Photo id={photo} {lang} sizes="100vw" phoneMaxWidth={800}/></div>
         <div class="cinema-text">
           <p><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M3 27h34M10 32h20m-15 4h10M10 24a10 10 0 0 1 20 0M20 9V3M4 24H1m38 0h-3M8 13 4 9m28 4 4-4m-10 1 1-3m-13 3-1-3m-8 11-3-1m33 1 3-1"/></svg> {t('Amet, Rajasthan','आमेट, राजस्थान')}</p>
           <h2>{lead} <br/><em>{title}</em></h2>
@@ -44,7 +32,7 @@ const set=(scene:string,frame:StoryFrame,format:'avif'|'webp',cap=Infinity)=>sto
             {action}
           </a>
           <a class="real-photo" href={photoUrl(photo,source.w)} data-photo-open
-            data-photo-avif={photoUrl(photo,source.w,'avif')} data-photo-caption={source.alt[lang]}
+            data-photo-avif={photoUrl(photo,source.w,'avif')} data-photo-caption={source.alt[lang]+" · "+prefix}
             aria-label={t('View the school photograph','स्कूल की तस्वीर देखें')}>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
               <path d="M3 6.5h4l2-3h6l2 3h4a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 21 20.5H3A1.5 1.5 0 0 1 1.5 19V8A1.5 1.5 0 0 1 3 6.5Z"/>
@@ -60,10 +48,10 @@ const set=(scene:string,frame:StoryFrame,format:'avif'|'webp',cap=Infinity)=>sto
     })}
   </div>
   <div class="filmstrip" role="group" aria-label={t('Choose a scene','दृश्य चुनें')} hidden data-strip>
-   {chapters.map(({scene,id},i)=>
+   {chapters.map(({name,id,photo},i)=>
      <button type="button" aria-controls={id} aria-pressed={i===0?'true':'false'}>
-       <img src={storyUrl(scene,'desk',192,'webp')} alt="" width="192" height="108" loading="lazy" fetchpriority="low" decoding="async" />
-       <span><small aria-hidden="true">0{i+1}</small>{storyScenes[scene].title[lang]}</span>
+       <img src={photoUrl(photo,photos[photo].widths[0])} alt="" width="192" height="108" loading="lazy" fetchpriority="low" decoding="async" />
+       <span><small aria-hidden="true">0{i+1}</small>{name}</span>
      </button>
    )}
   </div>
@@ -110,8 +98,8 @@ const set=(scene:string,frame:StoryFrame,format:'avif'|'webp',cap=Infinity)=>sto
  .screen{position:relative;min-height:clamp(505px,51vw,780px);display:grid}
  .still{position:relative;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;padding:78px max(5.5vw,calc(50vw - 735px)) clamp(60px,5.8vw,98px)}
  .still[hidden],.filmstrip[hidden]{display:none}
- .still picture,.still picture img,.still::after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover}
- .still picture img{object-position:50% 44%}
+ .scene-image,.scene-image :global(picture),.scene-image :global(img),.still::after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover}
+ .scene-image :global(img){object-position:50% 44%}
  .still::after{content:"";z-index:-1;background:linear-gradient(90deg,#071b34d9,rgba(6,24,43,.49) 34%,transparent 73%),linear-gradient(0deg,#091d32 0%,#081c3466 26%,transparent 62%)}
  .cinema-text p,.cta,.cta span,.still-link,.filmstrip button{display:flex;align-items:center;gap:13px}
  .cinema-text p{font:700 .75rem/1.5 var(--sans);letter-spacing:.18em;color:#ffe3a1;text-transform:uppercase}
@@ -163,7 +151,7 @@ const set=(scene:string,frame:StoryFrame,format:'avif'|'webp',cap=Infinity)=>sto
    .cinema-text h2{font-size:min(18vw,117px);line-height:.97}
    :global(html[lang=hi]) .cinema-text h2{font-size:min(13.6vw,86px)}
    .still{padding-bottom:35px}
-   .still picture img{object-position:50% 81%}
+   .scene-image :global(img){object-position:50% 81%}
    #morning picture img{object-position:50% 61%}
    #arrival .tag{left:5.5vw;right:auto}
    #evening picture img{object-position:50% 73%}

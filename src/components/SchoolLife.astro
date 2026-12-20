@@ -33,7 +33,7 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
       </article>
     </div>
     <div class="inside-life-pair sports-visuals">
-      {['basketball-court', 'sports-day-girls-trophy'].map(id => (
+      {['basketball-court-colour', 'sports-day-girls-trophy'].map(id => (
         <figure class="inside-figure">
           <Photo id={id} {lang} phoneMaxWidth={800} sizes="(min-width: 770px) 43vw, 94vw" />
           <figcaption>{photos[id].alt[lang]}</figcaption>
@@ -41,7 +41,7 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
       ))}
     </div>
     <div class="inside-life-pair sports-visuals">
-      {['cricket-nets', 'football-match'].map(id => (
+      {['sports-day-sack-race', 'sports-day-three-legged'].map(id => (
         <figure class="inside-figure">
           <Photo id={id} {lang} phoneMaxWidth={800} sizes="(min-width: 770px) 43vw, 94vw" />
           <figcaption>{photos[id].alt[lang]}</figcaption>

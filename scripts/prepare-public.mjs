@@ -15,16 +15,7 @@ for (const file of ['vpps-emblem-144.webp', 'vpps-emblem-48.png', 'vpps-emblem-w
                     'school-logo-120.webp', 'school-logo-240.webp', 'school-mark-48.png']) {
   copy('images/' + file);
 }
-// The chapter strip uses tiny previews and one finished picture per visible scene.
-const story = JSON.parse(readFileSync(join(root, 'assets/media/story/manifest.json'), 'utf8'));
-for (const [scene, info] of Object.entries(story.scenes)) {
-  copy(`media/story/${scene}-desk-full-192.webp`);
-  for (const frame of ['desk', 'phone']) {
-    for (const width of info[frame].widths) for (const format of ['avif','webp']) {
-      copy(`media/story/${scene}-${frame}-full-${width}.${format}`);
-    }
-  }
-}
+// The tour reuses the responsive campus photos. Keep retired art out of production.
 for (const [id, photo] of Object.entries(catalogue.photos)) {
   for (const width of photo.widths) copy(`media/photos/${id}-${width}.webp`);
   for (const width of photo.avifWidths ?? []) copy(`media/photos/${id}-${width}.avif`);

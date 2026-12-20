@@ -12,19 +12,19 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = (en: string, hi: string) => pick(lang, en, hi);
 const stages = [
-  { label:t('Nursery & KG', 'नर्सरी और केजी'), photo:'activity-room', body:t('Low round tables, bright blocks and crayons in the activity room. Plan a first visit for Nursery, Junior KG or Senior KG.', 'गतिविधि कक्ष में नीची गोल मेज़ें, रंग-बिरंगे ब्लॉक और क्रेयॉन। नर्सरी, जूनियर केजी या सीनियर केजी के लिए पहली मुलाक़ात तय करें।'), href:'admissions/pre-primary/' },
-  { label:t('Classes 1–5', 'कक्षा 1–5'), photo:'classroom-participation', body:t('Place-value blocks, projects and English groups that follow each child’s learning level.', 'स्थानीय मान के लिए ब्लॉक, प्रोजेक्ट और सीखने के स्तर के अनुसार अंग्रेज़ी के समूह।'), href:'academics/#elga' },
-  { label:t('Classes 6–10', 'कक्षा 6–10'), photo:'classroom-benches', body:t('Hands up in class, projects at the exhibition and every step of learning up to the Class 10 board exams.', 'कक्षा में उठते हाथ, प्रदर्शनी के प्रोजेक्ट और दसवीं की बोर्ड परीक्षा तक पढ़ाई का हर पड़ाव।'), href:'academics/#middle' },
-  { label:t('Classes 11–12', 'कक्षा 11–12'), photo:'science-lab', body:t('Choose Science, Commerce or Arts. Mathematics is available too. Ask which subjects you can take together.', 'विज्ञान, वाणिज्य या कला चुनें। गणित भी उपलब्ध है। साथ में कौन-से विषय ले सकते हैं, यह पूछें।'), href:'admissions/class-11/' }
+  { label:t('Nursery & KG', 'नर्सरी और केजी'), photo:'activity-hall', body:t('Visit the activity room with your child and ask about the first weeks in Nursery, Junior KG or Senior KG.', 'अपने बच्चे के साथ गतिविधि कक्ष देखें और नर्सरी या केजी के शुरुआती हफ़्तों के बारे में पूछें।'), href:'admissions/pre-primary/' },
+  { label:t('Classes 1–5', 'कक्षा 1–5'), photo:'courtyard-arch-quote', body:t('Place-value blocks, projects and English groups that follow each child’s learning level.', 'स्थानीय मान के लिए ब्लॉक, प्रोजेक्ट और सीखने के स्तर के अनुसार अंग्रेज़ी के समूह।'), href:'academics/#elga' },
+  { label:t('Classes 6–10', 'कक्षा 6–10'), photo:'corridor-classrooms', body:t('Hands up in class, projects at the exhibition and every step of learning up to the Class 10 board exams.', 'कक्षा में उठते हाथ, प्रदर्शनी के प्रोजेक्ट और दसवीं की बोर्ड परीक्षा तक पढ़ाई का हर पड़ाव।'), href:'academics/#middle' },
+  { label:t('Classes 11–12', 'कक्षा 11–12'), photo:'campus-side-path', body:t('Choose Science, Commerce or Arts. Mathematics is available too. Ask which subjects you can take together.', 'विज्ञान, वाणिज्य या कला चुनें। गणित भी उपलब्ध है। साथ में कौन-से विषय ले सकते हैं, यह पूछें।'), href:'admissions/class-11/' }
 ];
 const campus = [
-  { id:'reception-lobby', label:t('Reception','स्वागत कक्ष') },
-  { id:'computer-lab-wide', label:t('Computer lab','कंप्यूटर लैब') },
-  { id:'campus-courtyard-colonnade', label:t('Courtyard','आँगन') },
-  { id:'classroom', label:t('Classrooms','कक्षाएँ') },
-  { id:'basketball-court', label:t('Basketball court','बास्केटबॉल कोर्ट') },
-  { id:'assembly-courtyard', label:t('Morning assembly','सुबह की प्रार्थना सभा') },
-  { id:'campus-green-field', label:t('Playing field','खेल का मैदान') },
+  { id:'paved-courtyard', label:t('Under the blue canopy','नीली छत के नीचे') },
+  { id:'corridor-marble', label:t('Classroom corridor','कक्षाओं का गलियारा') },
+  { id:'activity-hall', label:t('Activity hall','गतिविधि कक्ष') },
+  { id:'courtyard-through-arch', label:t('Through the arch','मेहराब से आँगन') },
+  { id:'basketball-court-colour', label:t('Basketball court','बास्केटबॉल कोर्ट') },
+  { id:'central-staircase', label:t('Central staircase','बीच की सीढ़ियाँ') },
+  { id:'campus-new-block-field', label:t('The rear wing','पिछला भवन') },
 ];
 const moments = [
   { id:'sports-day-girls-trophy', label:t('Team trophy at the Annual Sports Day','वार्षिक खेल दिवस पर टीम ट्रॉफ़ी') },
@@ -54,7 +54,7 @@ const open = (id: string) => ({ href: photoUrl(id, photos[id].w), 'data-photo-op
 <section class="glance" id="campus" aria-labelledby="glance-title">
   <div class="wrap">
     <div class="spread-heading spread-heading--light">
-      <div><a class="location-line" href={pathFor(lang,'about')+'#school-records'}>{t('Opposite Mela Ground, Amet','मेला ग्राउंड के सामने, आमेट')} <Arrow/></a><h2 id="glance-title">{t('Step inside the campus','परिसर के भीतर चलिए')}</h2></div>
+      <div><a class="location-line" href={pathFor(lang,'about')+'#school-records'}>{t('Opposite Mela Ground, Amet','मेला ग्राउंड के सामने, आमेट')} <Arrow/></a><h2 id="glance-title">{t('From courtyard to court','आँगन से खेल के मैदान तक')}</h2></div>
       <a class="index-link" href={pathFor(lang,'gallery')+'?category=campus#photos'}>{t('More campus photos','परिसर की और तस्वीरें')} <span aria-hidden="true"><Arrow/></span></a>
     </div>
     <ul class="glance-grid">{campus.map((item, index) =>
@@ -131,7 +131,7 @@ const open = (id: string) => ({ href: photoUrl(id, photos[id].w), 'data-photo-op
 
 <section class="school-album" id="school-film"><div class="wrap album-grid">
   <div><p class="location-line">{t('Around the campus', 'परिसर की झलक')}</p><h2>{t('Veer Patta in 36 seconds', '36 सेकंड में वीर पत्ता')}</h2>
-  <p>{t('Classrooms, labs, Sports Day, the inter-house dance and our teachers in one short film. Tap to play; it has no sound.', 'कक्षाएँ, लैब, खेल दिवस, अंतर-सदनीय नृत्य और हमारे शिक्षक, एक छोटी फ़िल्म में। चलाने के लिए टैप करें, इसमें आवाज़ नहीं है।')}</p>
+  <p>{t('Follow the drive to the front steps, look up at the blue canopy, then head out to the playing field. Tap to play the silent tour.', 'मुख्य सीढ़ियों से नीली छत वाले आँगन तक चलिए और फिर खेल के मैदान में आइए। बिना आवाज़ वाली सैर शुरू करने के लिए टैप करें।')}</p>
   <a class="index-link" href={pathFor(lang,'gallery')}>{t('Open the school album', 'विद्यालय का एल्बम खोलें')} <span aria-hidden="true"><Arrow/></span></a></div>
   <VideoCard id="campus-spaces" lang={lang} large/>
 </div></section>

@@ -33,7 +33,7 @@ export const site = {
   // The school's own Google Business Profile listing, so directions land on the right pin.
   maps: 'https://maps.google.com/maps?cid=7136954552208713093',
   url: 'https://vpps.co.in',
-  release: 'amet-families-20261127'
+  release: 'amet-campus-20261220'
 };
 /** A wa.me link to the school's WhatsApp. `message` is typed into the chat for the parent; nothing is sent until they send it. */
 export const whatsappUrl = (message = ''): string =>

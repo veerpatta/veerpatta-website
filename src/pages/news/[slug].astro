@@ -1,4 +1,5 @@
 ---
+import CampusPhoto from '../../components/CampusPhoto.astro';
 import Arrow from '../../components/Arrow.astro';
 import PageHead from '../../components/PageHead.astro';
 import { pathFor, pick, type Lang } from '../../data/site';
@@ -40,5 +41,9 @@ const description = t(
         </div>
       </div>
     </section>
+    <div class="wrap archive-today">
+      <h2>{t('The field today','आज का मैदान')}</h2>
+      <CampusPhoto id="amet-campus-wide" {lang}/>
+    </div>
   </article>
 </SiteLayout>

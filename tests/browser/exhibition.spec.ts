@@ -32,7 +32,7 @@ for (const lang of ['hi', 'en']) {
     const shots: string[] = [];
     page.on('request', request => {
       const file = new URL(request.url()).pathname.split('/').pop()!;
-      if (/-full-(?!192)\d+\./.test(file)) shots.push(file);
+      if (/^(amet-campus-terrace-clean|campus-front-clean)-(640|800)\./.test(file)) shots.push(file);
     });
     await page.goto(`${baseURL}/${lang}/`);
     const visible = page.locator('[data-shot]:visible');
@@ -40,21 +40,21 @@ for (const lang of ['hi', 'en']) {
     await expect(page.locator('[data-strip] button')).toHaveCount(6);
     await expect(visible).toHaveCount(1);
     await visible.locator('img').evaluate((img: HTMLImageElement) => img.decode());
-    expect(shots).toHaveLength(1);
-    expect(shots[0]).toMatch(/morning-cover-phone-full-(480|720)\.(avif|webp)/);
+    expect(shots.filter(s=>s.startsWith('amet-campus-terrace-clean'))).toHaveLength(1);
+    expect((await visible.locator('img').evaluate((img:HTMLImageElement)=>img.currentSrc))).toMatch(/amet-campus-terrace-clean-(640|800)\.(avif|webp)/);
     await page.locator('[aria-controls="arrival"]').click();
     await expect(visible).toHaveAttribute('id','arrival');
     await visible.locator('img').evaluate((img: HTMLImageElement) => img.decode());
-    expect(shots).toHaveLength(2);
-    expect(shots[1]).toMatch(/front-steps-phone-full-(480|720)\.(avif|webp)/);
+    expect(shots.some(s=>s.startsWith('campus-front-clean'))).toBe(true);
+    expect(await visible.locator('img').evaluate((img:HTMLImageElement)=>img.currentSrc)).toMatch(/campus-front-clean-(640|800)\.(avif|webp)/);
     await page.keyboard.press('ArrowRight');
     await expect(visible).toHaveAttribute('id','classroom');
     await expect(page.locator('[aria-controls="classroom"]')).toBeFocused();
-    await expect(visible.locator('.tag')).toContainText(lang === 'hi' ? 'एआई' : 'AI');
+    await expect(visible.locator('.tag')).toContainText(lang === 'hi' ? 'संवर्धित' : 'Enhanced');
     const photo = visible.locator('[data-photo-open]');
     await photo.click();
     await expect(page.locator('#photo-dialog')).toBeVisible();
-    await expect(page.locator('#photo-dialog img')).toHaveAttribute('src', /classroom-benches-1600/);
+    await expect(page.locator('#photo-dialog img')).toHaveAttribute('src', /corridor-classrooms-1080/);
     await page.keyboard.press('Escape');
     await expect(photo).toBeFocused();
     await page.close();

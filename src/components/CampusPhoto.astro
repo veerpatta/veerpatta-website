@@ -1,0 +1,19 @@
+---
+import Photo from './Photo.astro';
+import { photos, photoUrl } from '../data/media';
+import { viewTitle, type ViewId } from '../data/campus';
+import { pick, type Lang } from '../data/site';
+interface Props { lang:Lang; id:ViewId; eager?:boolean; class?:string }
+const {lang,id,eager=false,class:cls} = Astro.props;
+const photo=photos[id];
+const label = viewTitle(id,lang);
+const credit=pick(lang,'Enhanced photo · 20 Dec 2026','संवर्धित तस्वीर · 20 दिसंबर 2026');
+---
+<figure class:list={['campus-plate',cls,{'is-tall':photo.h>photo.w}]} data-campus-view={id}>
+  <a class="plate-frame" href={photoUrl(id,photo.w)} data-photo-open data-photo-avif={photoUrl(id,photo.w,'avif')}
+    data-photo-caption={photo.alt[lang]+' · '+credit} aria-label={pick(lang,'Enlarge','बड़ा करें')+' · '+label}>
+    <Photo {id} {lang} {eager} phoneMaxWidth={800} sizes="(min-width: 1480px) 680px, (min-width: 820px) 48vw, 96vw"/>
+    <span class="plate-open" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+  </a>
+  <figcaption><strong>{label}</strong><span>{credit}</span></figcaption>
+</figure>

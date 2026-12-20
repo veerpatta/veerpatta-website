@@ -1,9 +1,10 @@
 ---
-import IllustrationCollection from './IllustrationCollection.astro';
+import CampusPhoto from './CampusPhoto.astro';
+import { campusIds, isCampus, viewTitle } from '../data/campus';
 import Arrow from './Arrow.astro';
 import Photo from './Photo.astro';
 import VideoCard from './VideoCard.astro';
-import { photos, galleryIds, videos, photoUrl, illustrationIds } from '../data/media';
+import { photos, galleryIds, videos, photoUrl } from '../data/media';
 import { galleryCategories, type GalleryCategory } from '../scripts/gallery';
 import { pick, pathFor, type Lang } from '../data/site';
 
@@ -18,16 +19,8 @@ const labels: Record<GalleryCategory, string> = {
   cultural: t('Arts & stage', 'कला और मंच'),
   ncc: t('NCC', 'एनसीसी'),
 };
-const openingPhotos = [
-  'sports-day-girls-trophy', 'ihd-student-hosts', 'annual-function-ganesh-dance',
-  'exhibition-pupils-amet', 'ncc-cadets-line', 'ihd-white-gold-cheer',
-  'building-evening-light', 'slc-butterfly-project', 'sports-day-boys-podium',
-  'ihd-folk-dance', 'reception-lobby', 'sports-day-sprint',
-];
-const albumIds = [
-  ...openingPhotos.filter(id => galleryIds.includes(id)),
-  ...galleryIds.filter(id => !openingPhotos.includes(id)),
-];
+const albumIds = [...campusIds,...galleryIds.filter(id=>!isCampus(id))];
+const credit = t('Digitally enhanced · 20 Dec 2026','डिजिटल रूप से संवर्धित · 20 दिसंबर 2026');
 ---
 <header class="album-opening">
   <div class="wrap album-cover">
@@ -35,30 +28,15 @@ const albumIds = [
       <nav class="album-crumb" aria-label={t('Breadcrumb', 'पृष्ठ का क्रम')}>
         <a href={pathFor(lang)}>{t('Home', 'मुखपृष्ठ')}</a><span aria-hidden="true">/</span><span aria-current="page">{t('School album', 'विद्यालय का एल्बम')}</span>
       </nav>
-      <h1>{t('School life in pictures', 'तस्वीरों में स्कूल का जीवन')}</h1>
-      <p>{t('See pupils at the exhibition tables, on the playing field and on the dance lawn. The album also takes you through the classrooms and grounds in Amet.', 'प्रदर्शनी की मेज़ों पर, खेल के मैदान में और नृत्य के दौरान विद्यार्थियों की झलक देखें। एल्बम में आमेट के विद्यालय की कक्षाएँ और परिसर भी हैं।')}</p>
+      <h1>{t('Amet, through our lens','हमारी नज़र से आमेट')}</h1>
+      <p>{t('Walk from the main gate to the courtyard and playing field in 24 views. Then open the school archive for classroom projects, Sports Day, NCC and performances.', '24 तस्वीरों में मुख्य फाटक से आँगन और खेल के मैदान तक चलिए। फिर स्कूल के संग्रह में कक्षा के प्रोजेक्ट, खेल दिवस, एनसीसी और मंच की झलकियाँ देखिए।')}</p>
       <div class="album-shortcuts">
         <a class="button button-primary" href="#photos">{t('Browse photographs', 'तस्वीरें देखें')} <span aria-hidden="true"><Arrow direction="down" /></span></a>
-        <a href="#illustrations" class="album-film-link">{t('AI illustrations', 'एआई से बनाए गए चित्र')} <span aria-hidden="true"><Arrow direction="down" /></span></a>
+        <a href={pathFor(lang,"gallery")+"?category=campus#photos"} class="album-film-link">{t('Campus only', 'सिर्फ़ परिसर')} <span aria-hidden="true"><Arrow direction="down" /></span></a>
         <a href="#videos" class="album-film-link">{t('Watch the short films', 'छोटी फ़िल्में देखें')} <span aria-hidden="true"><Arrow direction="down" /></span></a>
       </div>
     </div>
-    <div class="album-cover-photos">
-      <figure class="album-cover-print album-dance">
-        <div class="album-cover-frame">
-          <Photo id="interhouse-dance-lawn" lang={lang} eager phoneMaxWidth={480}
-            sizes="(min-width: 1460px) 280px, (min-width: 800px) 21vw, (min-width: 600px) 295px, 49vw" />
-        </div>
-        <figcaption>{t('Inter-house dance on the lawn, 14 August 2025.', 'लॉन पर अंतर-सदनीय नृत्य, 14 अगस्त 2025।')}</figcaption>
-      </figure>
-      <figure class="album-cover-print album-planets">
-        <div class="album-cover-frame">
-          <Photo id="sports-day-girls-trophy" lang={lang} phoneMaxWidth={480}
-            sizes="(min-width: 1460px) 355px, (min-width: 800px) 26vw, (min-width: 600px) 255px, 42vw" />
-        </div>
-        <figcaption>{t('The green house girls lift the team trophy on Sports Day.', 'खेल दिवस पर टीम ट्रॉफ़ी उठाती हरे सदन की लड़कियाँ।')}</figcaption>
-      </figure>
-    </div>
+    <CampusPhoto {lang} id="paved-courtyard" eager/>
   </div>
 </header>
 
@@ -67,7 +45,7 @@ const albumIds = [
     <header class="album-section-head">
       <div>
         <h2 id="album-photos">{t('Browse the album', 'एल्बम देखें')}</h2>
-        <p>{t('Choose a subject or open a photograph to see the full frame.', 'विषय चुनें या पूरी तस्वीर देखने के लिए उसे खोलें।')}</p>
+        <p>{t('The 20 December campus photos are digitally enhanced. Some show added landscaping, finishes and play areas. Open a picture to see the full frame.', '20 दिसंबर की तस्वीरों को डिजिटल रूप से संवारा गया है। कुछ में हरियाली, सजावट और खेल के मैदान जोड़े गए हैं। पूरी तस्वीर देखने के लिए उसे खोलें।')}</p>
       </div>
       <p class="album-count" data-gallery-count aria-live="polite" aria-atomic="true">{galleryIds.length} {t('photographs', 'तस्वीरें')}</p>
     </header>
@@ -77,14 +55,16 @@ const albumIds = [
     <div class="album-masonry">
       {albumIds.map(id => {
         const photo = photos[id];
+        const campus = isCampus(id);
+        const caption = campus ? photo.alt[lang]+' · '+credit : photo.alt[lang];
         return <figure class="album-print" data-gallery-category={photo.gallery}>
-          <a href={photoUrl(id, photo.w)} data-photo-open data-photo-avif={photoUrl(id, photo.w, 'avif')} data-photo-caption={photo.alt[lang]}>
+          <a href={photoUrl(id, photo.w)} data-photo-open data-photo-avif={photoUrl(id, photo.w, 'avif')} data-photo-caption={caption}>
             <Photo id={id} lang={lang} phoneMaxWidth={640} sizes="(min-width: 1400px) 330px, (min-width: 980px) 30vw, (min-width: 580px) 45vw, 92vw"/>
             <span class="album-enlarge" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2h5v5M14 2 8.5 7.5M7 14H2V9m0 5 5.5-5.5"/></svg>
             </span>
           </a>
-          <figcaption>{photo.alt[lang]}</figcaption>
+          <figcaption>{campus ? <><strong>{viewTitle(id,lang)}</strong><small>{credit}</small></> : photo.alt[lang]}</figcaption>
         </figure>;
       })}
     </div>
@@ -102,10 +82,6 @@ const albumIds = [
     <div class="album-film-grid">{Object.keys(videos).map(id => <VideoCard id={id} lang={lang} />)}</div>
   </div>
 </section>
-
-<IllustrationCollection id="illustrations" {lang}
-  heading={t('AI illustrations of school activities', 'विद्यालय की गतिविधियों के एआई चित्र')}
-  images={illustrationIds} />
 
 <section class="album-visit" aria-labelledby="album-visit">
   <div class="wrap album-visit-inner">
@@ -125,20 +101,8 @@ const albumIds = [
   .album-cover-copy > p { margin-top: .9rem; max-width: 46ch; font-size: 1.03rem; }
   .album-shortcuts { gap: .25rem 1.15rem; margin-top: 1.1rem; }
   .album-film-link { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font-size: .92rem; font-weight: 650; }
-  .album-cover-photos { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .95fr); gap: .65rem; align-items: center; width: min(100%, 570px); margin-inline: auto; }
-  .album-cover-print { min-width: 0; margin: 0; padding: .27rem; border: 1px solid #cad4c3; border-radius: .32rem; background: #fffdf7; box-shadow: .2rem .2rem 0 #b1cbaa; }
-  .album-cover-frame { overflow: hidden; border-radius: .15rem; }
-  .album-cover-frame :global(picture), .album-cover-frame :global(img) { display: block; width: 100%; height: 100%; }
-  .album-cover-frame :global(img) { object-fit: cover; }
-  .album-dance .album-cover-frame { aspect-ratio: 4 / 5; }
-  .album-planets .album-cover-frame { aspect-ratio: 2.1; }
-  .album-planets :global(img) { object-position: center 40%; }
-  .album-cover-print figcaption { color: #2a4434; padding: .43rem .2rem .15rem; font-size: .8rem; line-height: 1.45; }
   @media (min-width: 800px) {
     .album-cover { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
-    .album-cover-photos { grid-template-columns: minmax(0, .85fr) minmax(0, 1.1fr); gap: 1.05rem; width: 100%; }
-    .album-cover-print { padding: .4rem; }
-    .album-cover-print figcaption { font-size: .85rem; }
   }
   .album-section { padding-block:clamp(2.5rem,5.8vw,5.2rem); }
   .album-section-head, .album-visit-inner { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:1rem 2rem; }
@@ -149,13 +113,16 @@ const albumIds = [
   .album-filters button { border:1px solid #bdb2a3; font:inherit; font-weight:600; font-size:.86rem; color:var(--ink); background:transparent; min-height:44px; padding:.35rem .85rem; border-radius:2rem; }
   .album-filters button[aria-pressed=true] { border-color:var(--blue); color:white; background:var(--blue); }
   .album-filters button:hover:not([aria-pressed=true]) { background:var(--cream); }
-  /* Masonry: every photograph keeps its own shape, nothing is cropped or letterboxed. */
-  .album-masonry { columns:1; column-gap:clamp(.8rem,2vw,1.4rem); margin-top:1.4rem; padding-top:1.45rem; border-top:1px solid var(--line); }
+  .album-masonry {display:grid;gap:1.1rem clamp(.75rem,2vw,1.5rem);margin-top:1.4rem;padding-top:1.45rem;border-top:1px solid var(--line);align-items:start}
+  @media(min-width:480px){.album-masonry{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:900px){.album-masonry{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(min-width:1380px){.album-masonry{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .album-print small{display:block;color:var(--muted);margin-top:.2rem}
   .album-print { margin:0 0 clamp(1.1rem,2.2vw,1.6rem); min-width:0; break-inside:avoid; }
   .album-print[hidden] { display:none; }
   .album-print a { position:relative; display:block; overflow:hidden; border-radius:12px; background:var(--cream); box-shadow:0 10px 26px -18px #0c1a3d99; }
   .album-print :global(picture) { display:block; height:auto; }
-  .album-print :global(img) { width:100%; height:auto; max-height:78svh; object-fit:cover; display:block; object-position:center!important; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+  .album-print :global(img) { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; display:block; object-position:center!important; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
   .album-print a:hover :global(img) { transform:scale(1.035); }
   .album-print a:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
   .album-enlarge { position:absolute; right:.5rem; bottom:.5rem; padding:.4rem; display:grid; place-items:center; color:white; background:#172e40d9; border-radius:50%; }

@@ -1,5 +1,6 @@
 ---
-import IllustrationCollection from './IllustrationCollection.astro';
+import CampusPair from './CampusPair.astro';
+import { leadView } from '../data/campus';
 import Arrow from './Arrow.astro';
 import { pageContent, schoolFaqs } from '../data/content';
 import { admissionWhatsApp, pathFor, pick, site, type Lang, type PageSlug } from '../data/site';
@@ -91,7 +92,7 @@ const services = [
 {slug !== 'admissions' && (
   <div class="inside-article-head">
   <PageHead lang={lang} kicker={page.kicker[lang]} title={page.title[lang]}
-    description={page.description[lang]} image={page.image} caption={page.caption?.[lang]}
+    description={page.description[lang]} image={leadView[slug]}
     links={pageLinks[slug]} />
   </div>
 )}
@@ -99,14 +100,12 @@ const services = [
 {slug === 'admissions' && <Admissions lang={lang} />}
 {slug === 'about' && <>
   <OurSchool {lang} />
-  <IllustrationCollection id="campus-learning" {lang}
-    heading={t('Learning spaces in use', 'सीखने की जगहों की झलक')}
-    images={['ai-morning-assembly', 'ai-veranda-reading']} />
+  <CampusPair id="campus-learning" {lang}
+    heading={t('From the arch to the office','मेहराब से कार्यालय तक')}
+    intro={t('Look for the blue roof when you come in. The office faces the courtyard.', 'अंदर आते ही नीली छत वाला आँगन दिखेगा। उसके सामने ही कार्यालय है।')}
+    views={['courtyard-through-arch','courtyard-admin-block']} />
 </>}
 {slug === 'academics' && <>
-  <IllustrationCollection id="classroom-activities" {lang}
-    heading={t('Examples of classroom activities', 'कक्षा की गतिविधियों के उदाहरण')}
-    images={['ai-classroom-lesson', 'ai-circuit-classroom', 'ai-lab-practical', 'ai-reading-partners', 'ai-maths-blocks', 'ai-science-measurement']} />
   <Learning {lang} />
 </>}
 {slug === 'beyond' && <SchoolLife lang={lang} />}
@@ -124,9 +123,6 @@ const services = [
         </dl>
       </div>
     </section>
-    <IllustrationCollection id="computer-practice" {lang}
-      heading={t('A computer practice example', 'कंप्यूटर अभ्यास का एक उदाहरण')}
-      images={['ai-computer-practice']} />
     <section id="computer-learning" class="inside-section inside-soft" aria-labelledby="computer-title">
       <div class="wrap">
         <div class="inside-section-head">
@@ -176,6 +172,11 @@ const services = [
       </div>
     </section>
     <VisitGuide lang={lang} />
+    <CampusPair id="arrival-guide" {lang}
+      heading={t('When you reach the school','जब आप स्कूल पहुँचें')}
+      intro={t('Look for the navy name board above the steps. Ask at the office before visiting a classroom.', 'सीढ़ियों के ऊपर नीला नाम-पट्ट देखें। कक्षा में जाने से पहले कार्यालय में संपर्क करें।')}
+      views={['main-entrance-front','courtyard-admin-block']}/>
+
   </>
 )}
 
@@ -238,6 +239,20 @@ const services = [
     <div class="wrap">
       <h2 id="archive-title" class="sr-only">{t('Dated school updates', 'तारीख के अनुसार विद्यालय समाचार')}</h2>
       <div class="inside-archive">
+        <article>
+          <time datetime="2026-12-20">{t('20 December 2026', '20 दिसंबर 2026')}</time>
+          <div class="inside-archive-feature">
+            <div>
+              <h3>{t('A new walk through the Amet campus', 'आमेट परिसर की नई सैर')}</h3>
+              <p>{t('Start at the gate, pass through the arch and look across the field at sunset. The album has 24 enhanced views and a 36-second film.', 'फाटक से चलकर मेहराब से गुज़रिए और शाम के समय मैदान की झलक देखिए। एल्बम में 24 संवर्धित तस्वीरें और 36 सेकंड की फ़िल्म है।')}</p>
+              <a class="inside-link" href={pathFor(lang,'gallery')+'?category=campus#photos'}>{t('Open the campus album','परिसर का एल्बम देखें')} <Arrow/></a>
+            </div>
+            <figure class="inside-figure">
+              <Photo id="main-entrance-front" {lang} phoneMaxWidth={480} sizes="(min-width: 960px) 290px, 90vw"/>
+              <figcaption>{t('Main entrance · Enhanced photo', 'मुख्य प्रवेश द्वार · संवर्धित तस्वीर')}</figcaption>
+            </figure>
+          </div>
+        </article>
         <article>
           <time datetime="2026-11-14">{t('14 November 2026', '14 नवंबर 2026')}</time>
           <div class="inside-archive-feature">

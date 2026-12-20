@@ -54,21 +54,51 @@ function followsNormally(event: MouseEvent) {
   return event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey;
 }
 
-for (const trigger of document.querySelectorAll<HTMLAnchorElement>('[data-photo-open]')) {
-  trigger.addEventListener('click', event => {
-    if (followsNormally(event) || !photoDialog || typeof photoDialog.showModal !== 'function') return;
-    const img = photoDialog.querySelector('img');
-    const caption = photoDialog.querySelector('figcaption');
-    if (img) {
-      const modern = photoDialog.querySelector('source');
-      if (modern && trigger.dataset.photoAvif) modern.srcset = trigger.dataset.photoAvif;
-      else modern?.removeAttribute('srcset');
-      img.src = trigger.href;
-      img.alt = trigger.dataset.photoCaption || '';
-    }
-    if (caption) caption.textContent = trigger.dataset.photoCaption || '';
-    if (openDialog(photoDialog, trigger)) event.preventDefault();
+if (photoDialog) {
+  const img = photoDialog.querySelector('img')!;
+  const modern = photoDialog.querySelector('source')!;
+  const caption = photoDialog.querySelector('figcaption')!;
+  const steps = photoDialog.querySelector<HTMLElement>('[data-photo-steps]')!;
+  const counter = steps.querySelector<HTMLElement>('[data-photo-index]')!;
+  let collection: HTMLAnchorElement[] = [];
+  let current = 0;
+  const show = (index:number) => {
+    current = (index + collection.length) % collection.length;
+    const trigger = collection[current];
+    if (trigger.dataset.photoAvif) modern.srcset = trigger.dataset.photoAvif;
+    else modern.removeAttribute('srcset');
+    img.src = trigger.href;
+    img.alt = trigger.dataset.photoCaption || '';
+    caption.textContent = img.alt;
+    steps.hidden = collection.length < 2;
+    counter.textContent = (current + 1) + ' / ' + collection.length;
+  };
+  for (const trigger of document.querySelectorAll<HTMLAnchorElement>('[data-photo-open]')) {
+    trigger.addEventListener('click', event => {
+      if (followsNormally(event) || typeof photoDialog.showModal !== 'function') return;
+      const group = trigger.closest('.album-masonry,.glance-grid,.walk-frames,.moments');
+      collection = group ? Array.from(group.querySelectorAll<HTMLAnchorElement>('[data-photo-open]')).filter(el => !el.closest('[hidden]')) : [trigger];
+      show(collection.indexOf(trigger));
+      if (openDialog(photoDialog, trigger)) event.preventDefault();
+    });
+  }
+  for (const button of steps.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+    button.addEventListener('click', () => show(current + Number(button.dataset.step)));
+  }
+  photoDialog.addEventListener('keydown', e => {
+    if (steps.hidden || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    show(current + (e.key==='ArrowLeft' ? -1 : 1));
   });
+  let start: Touch|undefined;
+  img.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : undefined; },{passive:true});
+  img.addEventListener('touchend', e => {
+    if (!start || steps.hidden || e.touches.length || (window.visualViewport?.scale ?? 1)>1) return;
+    const dx=e.changedTouches[0].clientX-start.clientX;
+    const dy=e.changedTouches[0].clientY-start.clientY;
+    if (Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.6) show(current+(dx<0 ? 1 : -1));
+    start=undefined;
+  },{passive:true});
 }
 
 const filters = document.querySelector<HTMLElement>('[data-enhanced-gallery]');

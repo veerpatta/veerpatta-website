@@ -18,11 +18,6 @@
 /assets/media/photos/*
   Cache-Control: public, max-age=2592000
 
-# Home story layers (StoryScene.astro). URLs carry ?v=<storyRevision>, so a
-# replaced layer is fetched again.
-/assets/media/story/*
-  Cache-Control: public, max-age=2592000
-
 # Astro's built CSS and JS. Each file name carries a hash of its contents, so
 # a changed file always gets a new name: browsers may keep these for a year
 # and never need to ask again.
