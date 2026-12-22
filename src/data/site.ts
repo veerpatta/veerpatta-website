@@ -33,7 +33,9 @@ export const site = {
   // The school's own Google Business Profile listing, so directions land on the right pin.
   maps: 'https://maps.google.com/maps?cid=7136954552208713093',
   url: 'https://vpps.co.in',
-  release: 'amet-campus-20261220'
+  release: 'amet-explorers-20261222',
+  // The session admissions are open for. Change it here when the next session opens.
+  admissionYear: '2027–28'
 };
 /** A wa.me link to the school's WhatsApp. `message` is typed into the chat for the parent; nothing is sent until they send it. */
 export const whatsappUrl = (message = ''): string =>
@@ -45,6 +47,23 @@ export function admissionWhatsAppText(lang: Lang, grade?: AdmissionClass): strin
 }
 export const admissionWhatsApp = (lang: Lang, grade?: AdmissionClass): string =>
   whatsappUrl(admissionWhatsAppText(lang, grade));
+/**
+ * The WhatsApp button that stays on screen writes in Hindi on both language versions, because most families here write
+ * in Hindi. The school's WhatsApp service reads both sentences as a new enquiry: run them past it before changing a word.
+ */
+export const quickEnquiryText = (slug: string): string => slug === 'admissions/class-11'
+  ? `नमस्ते, कक्षा 11 (${site.admissionYear}) के लिए प्रवेश पूछताछ`
+  : `नमस्ते, मुझे ${site.admissionYear} के प्रवेश की पूछताछ करनी है।`;
+/** What a parent in Amet can send to a father, uncle or grandparent who lives elsewhere. */
+export const schoolShareText = (lang: Lang): string => [
+  pick(lang, 'Veer Patta Senior Secondary School, Amet', 'वीर पत्ता सीनियर सेकेंडरी स्कूल, आमेट'),
+  pick(lang, 'Nursery to Class 12, English medium, Rajasthan Board (RBSE)', 'नर्सरी से कक्षा 12, अंग्रेज़ी माध्यम, राजस्थान बोर्ड (RBSE)'),
+  pick(lang, '2026 board results: 29 of 29 passed in Class 10, 33 of 33 in Class 12', 'बोर्ड परिणाम 2026: कक्षा 10 में 29 में से 29 और कक्षा 12 में 33 में से 33 उत्तीर्ण'),
+  pick(lang, `Opposite Mela Ground, Amet. Phone ${site.phoneDisplay}`, `मेला ग्राउंड के सामने, आमेट। फ़ोन ${site.phoneDisplay}`),
+  site.url + pathFor(lang),
+].join('\n');
+/** WhatsApp's own "choose a chat" link, for passing something on to the family. */
+export const shareUrl = (text: string): string => `https://wa.me/?text=${encodeURIComponent(text)}`;
 export const navigation = (lang:Lang) => [
   {slug:'',label:pick(lang,'Home','होम')},
   {slug:'about',label:pick(lang,'Our school','हमारा स्कूल')},

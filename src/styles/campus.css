@@ -55,6 +55,11 @@ html[lang=hi] .amet {--serif:var(--heading-hi)}
 .amet .front-grid .plate-frame{border-top-right-radius:clamp(3.2rem,8vw,7rem)}
 .amet .front-grid .hero-media {order:initial;position:relative;inset:auto;overflow:visible;z-index:auto}
 .amet .front-grid .hero-media::after{display:none}
+/* The cover photograph as a window: scripts/depth-window.ts draws it, the <img> stays underneath. */
+.depth-canvas{position:absolute;inset:0;width:100%;height:100%;animation:window-open .7s ease-out both}
+@keyframes window-open{from{opacity:0}}
+.hero-prints{display:none}
+.wide-words,.quick-draft{display:none}
 .amet .inside-head,.amet .stage-cover,.amet .album-opening,.amet .admissions-cover {
  background:linear-gradient(115deg,#f9f6ed 20%,#edf2ed);color:var(--ink);border-bottom:1px solid var(--line)
 }
@@ -79,11 +84,11 @@ html[lang=hi] .amet {--serif:var(--heading-hi)}
 .walk-frames,.error-grid {display:grid;gap:clamp(1.05rem,3vw,2.35rem)}
 .walk-frames .plate-frame{aspect-ratio:1.17}
 .amet .archive-today{display:grid;gap:1.5rem;align-items:center;padding-bottom:4rem}
-.amet .album-masonry .album-print a,.amet .stage-image,.amet .glance-tile,.amet .inside-figure picture{border-radius:5px}
+.amet .album-masonry .album-print a,.amet .stage-image,.amet .inside-figure picture{border-radius:5px}
 .amet .album-masonry .album-print a {box-shadow:none}
 .amet .album-filters button{border-radius:5px}
 .amet .album-section .album-filters button[aria-pressed=true]{background:var(--navy);border-color:var(--navy)}
-.amet .glance,.amet .site-footer,.amet .day{background-color:var(--navy)}
+.amet .site-footer,.amet .day{background-color:var(--navy)}
 .amet .site-footer{background:var(--navy-deep)}
 .amet .campus-foot{display:flex;gap:1rem 3rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:1.45rem 0;border-top:1px solid #ffffff38}
 .amet .campus-foot p {color:#d3e3e6;font-size:.83rem;line-height:1.65;max-width:75ch;margin:0}
@@ -119,6 +124,31 @@ html[lang=hi] .amet .campus-plate figcaption{font-size:.83rem}
  .amet .front-grid .plate-frame{border-top-right-radius:7.5rem}
  .amet .report-row{min-height:98px}
 }
+@media(min-width:1100px){
+ .hero-prints{display:block;position:relative;grid-column:2;grid-row:1/-1;align-self:stretch;pointer-events:none;z-index:1}
+ .hero-prints a{position:absolute;width:clamp(118px,11.4vw,168px);padding:7px 7px 0;background:#fffefa;color:var(--navy);border-radius:4px;box-shadow:0 16px 38px #0b2b3a40;font:640 .78rem/1.35 var(--sans);pointer-events:auto;translate:calc(var(--look-x,0)*var(--drift)) calc(var(--look-y,0)*var(--drift)*.6)}
+ .hero-prints picture{display:block;aspect-ratio:1.24;overflow:hidden;border-radius:2px}
+ .hero-prints img{display:block;width:100%;height:100%;object-fit:cover}
+ .hero-prints span{display:block;padding:.5rem .1rem .55rem}
+ .hero-prints a:hover{color:var(--blue)}
+ .hero-prints a:hover span{text-decoration:underline;text-underline-offset:.24em}
+ .hero-prints a:focus-visible{outline:3px solid #00717c;outline-offset:4px}
+ .hero-prints a:nth-child(1){--drift:-16px;left:-6.2%;bottom:15%;rotate:-3.2deg}
+ .hero-prints a:nth-child(2){--drift:-26px;right:-2.4%;top:33%;rotate:2.6deg}
+}
+/* From tablets up, the phone bar becomes one WhatsApp button that stays in the corner. */
+@media(min-width:600px){
+ .amet .mobile-contact{display:block;position:fixed;inset:auto clamp(16px,2vw,32px) clamp(16px,2vw,28px) auto;padding:0;border:0;background:none;box-shadow:none}
+ .amet .mobile-contact>a{display:none}
+ .amet .mobile-contact>a.mobile-whatsapp{position:relative;display:flex;gap:.6rem;min-height:52px;padding:0 1.3rem 0 1.1rem;border-radius:26px;font-size:.93rem;box-shadow:0 0 0 2px #ffffffd9,0 10px 28px #0626304d}
+ .amet .mobile-contact>a.mobile-whatsapp:hover{background:#054a42}
+ .amet .mobile-contact>a.mobile-whatsapp:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+ .mobile-whatsapp>svg{width:24px;height:24px;flex:none}
+ .wide-words{display:inline}
+ .quick-draft{display:block;position:absolute;right:0;bottom:calc(100% + 12px);width:max-content;max-width:290px;padding:.7rem .95rem;border-radius:14px 14px 3px 14px;background:#e2f6d8;color:#12313d;font:500 .92rem/1.5 var(--sans);box-shadow:0 8px 26px #06263038;opacity:0;visibility:hidden;translate:0 6px;transition:opacity .2s,translate .2s,visibility .2s}
+ a:is(:hover,:focus-visible)>.quick-draft{opacity:1;visibility:visible;translate:0}
+ .amet .site-footer{padding-bottom:98px}
+}
 @media(max-width:869px) {
  .front-grid .plate-frame {aspect-ratio:1.48}
  .amet .front-title h1{font-size:clamp(2rem,8.8vw,4.45rem)}
@@ -136,9 +166,31 @@ html[lang=hi] .amet .campus-plate figcaption{font-size:.83rem}
  .amet .front-title h1{font-size:8.7vw}
 }
 @media(prefers-reduced-motion:no-preference){
+ /* The corner button waits as an icon at the top of a page and opens into words on the way down. */
+ @media(min-width:600px){
+  @supports (animation-timeline:scroll()){
+   .amet .mobile-contact>a.mobile-whatsapp{animation:button-opens linear both;animation-timeline:scroll(root);animation-range:40px 240px}
+   .mobile-whatsapp>span:first-of-type{overflow:hidden;white-space:nowrap;animation:words-open linear both;animation-timeline:scroll(root);animation-range:40px 240px}
+   @keyframes button-opens{from{padding-inline:14px}}
+   @keyframes words-open{from{max-width:0;margin-left:-.6rem;opacity:0}to{max-width:260px}}
+  }
+ }
+ /* How far down the page you are, drawn along the lower edge of the header. */
+ @supports (animation-timeline:scroll()){
+  .site-header::after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:#d99a23;transform-origin:0 50%;transform:scaleX(0);animation:read linear both;animation-timeline:scroll(root)}
+  @keyframes read{to{transform:scaleX(1)}}
+ }
  .plate-frame img{transition:transform .7s cubic-bezier(.2,.75,.3,1)}
  .plate-frame:hover img{transform:scale(1.035)}
  .front-title,.front-details,.campus-plate{animation:arrive .48s cubic-bezier(.2,.7,.2,1) both}
+ /* Where the window cannot be drawn, scrolling still steps a little closer. */
+ @supports (animation-timeline:scroll()){
+  .front-cover .plate-frame:not(.is-deep) picture{animation:step-closer linear both;animation-timeline:scroll(root);animation-range:0 85vh}
+  .hero-prints a{animation:print-drift linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+  .hero-prints a:nth-child(2){--rise:-74px}
+  @keyframes step-closer{to{transform:scale(1.13)}}
+  @keyframes print-drift{to{transform:translateY(var(--rise,-34px))}}
+ }
  @keyframes arrive{from{transform:translateY(9px)}to{transform:translateY(0)}}
 }
 @media(max-width:769px){.amet .inside-head .campus-plate{grid-row:2}}

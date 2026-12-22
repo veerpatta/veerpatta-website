@@ -7,7 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Explorers and depth (2026-12-22)**:
+  - Class 11 page: a stream explorer. Science, Commerce and Arts each open a sheet with the subjects, the two subjects a pupil chooses between, where they can lead, the 2026 result as a row of dots, a question worth asking, and WhatsApp buttons that already name the class, stream and subject. Each stream has its own address (`#science`, `#commerce`, `#arts`), and the language link keeps it. Subjects come from the school's published Class 11 timetable for 2026–27
+  - Home page: a campus map on the photograph taken from above. Five numbered places and four more open their own photo, and four of them lead on to the page about them. Without JavaScript each place is a link to its photo
+  - Home page hero: the evening photo of 20 December has real depth and moves a little with the page and the pointer. The depth picture was made with Depth Anything V2 (small, Apache-2.0); the photo itself is unchanged. It stops off screen, and is left out with reduced motion, Data Saver or no WebGL, where the plain photo stays
+  - A WhatsApp button that stays on screen, with a Hindi message for Hindi pages and an English one for English pages. The class pages name the class. It keeps clear of the results link and the footer
+  - The results count up once: 29 of 29 in Class 10 and 33 of 33 in Class 12
+  - Links to send a stream, or the school's details, to family on WhatsApp. Phones with a share sheet open that; others open WhatsApp with the words ready. Nothing is sent by the page
+  - The Class 9–10 stage and the Class 12 results table lead to the streams
+
+### Fixed
+- Scroll reveals were not running on the published site: the CSS minifier folded `animation-timeline` into the `animation` shorthand, which browsers reject. `cssTarget` in `astro.config.mjs` now keeps them apart (2026-12-22)
+- The WhatsApp number in the footer no longer breaks in the middle on small phones (2026-12-22)
+
 ### Changed
+- The photo story on the home page has the next photo ready before the old one leaves, and a play button that walks through the scenes (2026-12-22)
+- The answer about Maths in Classes 11–12 now says it runs with Physics and Chemistry in Science this year (2026-12-22)
 - **Society name (2026-12-11)**: the footer on every page, the About page and the Contact page now say the school is run by Rani Heer Kanwar Shikshan Sansthan, Rajmahal, Amet, Rajsamand, Rajasthan 313332, with the office phone. Hindi pages show the Hindi name and keep the registered English name beside it. The name is written exactly as registered (the old Jekyll copies said "Trust"), because Meta's business verification matches it against the site
 - **Speed pass (2026-11-25)**:
   - Built CSS and JS under `/_astro/` (hashed names) are cached for a year; the logo and icons, and the school film clips, for a month like the photos. Before, every repeat visit re-checked them

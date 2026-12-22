@@ -1,6 +1,7 @@
 ---
 import Arrow from './Arrow.astro';
 import { schoolStages } from '../data/content';
+import { streams } from '../data/streams';
 import { pathFor, pick, site, type Lang } from '../data/site';
 import Photo from './Photo.astro';
 
@@ -39,11 +40,9 @@ const exhibits = [
   },
 ];
 
-const streamResults = [
-  { stream: t('Arts', 'कला'), sat: 13, passed: 13, high: '91.4%' },
-  { stream: t('Commerce', 'वाणिज्य'), sat: 11, passed: 11, high: '86%' },
-  { stream: t('Science', 'विज्ञान'), sat: 9, passed: 9, high: '93%' },
-];
+// Arts, Commerce, Science: the order of the school's own result sheet.
+const streamResults = ['arts', 'commerce', 'science'].map(key => streams.find(stream => stream.key === key)!)
+  .map(({ key, name, result }) => ({ key, stream: name[lang], ...result }));
 ---
 <section id="exhibitions" class="inside-section" aria-labelledby="exhibits-title">
   <div class="wrap">
@@ -120,7 +119,8 @@ const streamResults = [
             {stage.id === 'early-years' && <a class="inside-link" href={pathFor(lang, 'admissions/pre-primary')}>{t('Nursery & KG admissions', 'नर्सरी और केजी में प्रवेश')}<span aria-hidden="true"><Arrow/></span></a>}
             {stage.id === 'primary' && <a class="inside-link" href="#elga">{t('How ELGA groups work', 'ELGA के समूह कैसे बनते हैं')}<span aria-hidden="true">↑</span></a>}
             {['primary', 'middle', 'secondary'].includes(stage.id) && <a class="inside-link stage-enquiry" href={pathFor(lang, 'admissions') + '#' + stage.id + '-classes'}>{t('Enquire for', 'प्रवेश की जानकारी लें')}{' · '}{stage.label[lang]}<Arrow/></a>}
-            {stage.id === 'senior-secondary' && <a class="inside-link" href={pathFor(lang, 'admissions/class-11')}>{t('Class 11 admissions', 'कक्षा 11 में प्रवेश')}<span aria-hidden="true"><Arrow/></span></a>}
+            {stage.id === 'secondary' && <a class="inside-link" href={pathFor(lang, 'admissions/class-11') + '#streams'}>{t('What you can take after Class 10', 'दसवीं के बाद कौन-से विषय')}<span aria-hidden="true"><Arrow/></span></a>}
+            {stage.id === 'senior-secondary' && <a class="inside-link" href={pathFor(lang, 'admissions/class-11') + '#streams'}>{t('See the subjects in each stream', 'हर संकाय के विषय देखें')}<span aria-hidden="true"><Arrow/></span></a>}
           </div>
         </article>
       ))}
@@ -146,7 +146,7 @@ const streamResults = [
         <table class="inside-results__table">
           <caption class="sr-only">{t('Class 12 results by stream, 2026', '2026 में कक्षा 12 का संकायवार परिणाम')}</caption>
           <thead><tr><th scope="col">{t('Stream', 'संकाय')}</th><th scope="col">{t('Appeared', 'परीक्षार्थी')}</th><th scope="col">{t('Passed', 'उत्तीर्ण')}</th><th scope="col">{t('Highest score', 'सर्वाधिक अंक')}</th></tr></thead>
-          <tbody>{streamResults.map(row => <tr><th scope="row">{row.stream}</th><td>{row.sat}</td><td>{row.passed}</td><td>{row.high}</td></tr>)}</tbody>
+          <tbody>{streamResults.map(row => <tr><th scope="row"><a href={pathFor(lang, 'admissions/class-11') + '#' + row.key}>{row.stream}</a></th><td>{row.sat}</td><td>{row.passed}</td><td>{row.high}</td></tr>)}</tbody>
         </table>
       </div>
     </div>

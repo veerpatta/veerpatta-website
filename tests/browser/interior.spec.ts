@@ -21,7 +21,7 @@ for (const lang of ['en','hi']) {
   await expect(page.locator('main')).toContainText(lang === 'hi' ? 'गणित' : 'Mathematics');
   await page.locator('.stage-links a[href$="/academics/#results"]').click();
   await expect(page.locator('#results')).toContainText('1300187');
-  await expect(page.locator('#results a')).toHaveAttribute('href','https://rajeduboard.rajasthan.gov.in/statistics2026.htm');
+  await expect(page.locator('#results .inside-link')).toHaveAttribute('href','https://rajeduboard.rajasthan.gov.in/statistics2026.htm');
  });
 
  test(`${lang}: interior pages are readable at 320px and all hero jump targets exist`,async({page})=>{
@@ -44,7 +44,7 @@ for (const lang of ['en','hi']) {
  test(`${lang}: parent paths connect class choices, gallery filters and the visit guide`,async({page})=>{
   await page.goto(`/${lang}/academics/`);
   await expect(page.locator('#early-years a')).toHaveAttribute('href',`/${lang}/admissions/pre-primary/`);
-  await expect(page.locator('#senior-secondary a')).toHaveAttribute('href',`/${lang}/admissions/class-11/`);
+  await expect(page.locator('#senior-secondary a')).toHaveAttribute('href',`/${lang}/admissions/class-11/#streams`);
   await page.goto(`/${lang}/beyond/`);
   await page.locator('a[href$="?category=sports#photos"]').click();
   await expect(page.locator('[data-gallery-filter=sports]')).toHaveAttribute('aria-pressed','true');

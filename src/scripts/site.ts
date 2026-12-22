@@ -76,7 +76,7 @@ if (photoDialog) {
   for (const trigger of document.querySelectorAll<HTMLAnchorElement>('[data-photo-open]')) {
     trigger.addEventListener('click', event => {
       if (followsNormally(event) || typeof photoDialog.showModal !== 'function') return;
-      const group = trigger.closest('.album-masonry,.glance-grid,.walk-frames,.moments');
+      const group = trigger.closest('.album-masonry,.walk-frames,.moments');
       collection = group ? Array.from(group.querySelectorAll<HTMLAnchorElement>('[data-photo-open]')).filter(el => !el.closest('[hidden]')) : [trigger];
       show(collection.indexOf(trigger));
       if (openDialog(photoDialog, trigger)) event.preventDefault();

@@ -1,0 +1,233 @@
+---
+import Arrow from './Arrow.astro';
+import Photo from './Photo.astro';
+import { photos, photoUrl } from '../data/media';
+import { viewTitle, type ViewId } from '../data/campus';
+import { pathFor, pick, type Lang } from '../data/site';
+
+/**
+ * The playing-field photograph as a map: a marker sits only where the place really is in that view. Choosing one moves
+ * the view towards it and opens its photograph. Places the photograph does not show are listed without a marker.
+ */
+interface Place { id: ViewId; name?: string; line: string; at?: [x: number, y: number]; pos?: string; go?: { to: string; label: string } }
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = (en: string, hi: string) => pick(lang, en, hi);
+const places: Place[] = [
+  { id: 'back-facade-staircase', at: [38.4, 52], line: t('Steps from the field side up through the building.', 'मैदान की ओर से भवन के बीच होकर जाती सीढ़ियाँ।') },
+  { id: 'paved-courtyard', at: [44.2, 42], line: t('Behind this wing: shaded paving with corridors around it.', 'इस भवन के पीछे: छाँव वाला आँगन और चारों ओर गलियारे।') },
+  { id: 'campus-new-block-field', name: t('The rear wing', 'पिछला भवन'), at: [54.6, 48.4], line: t('Two floors that face the playing field.', 'खेल के मैदान के सामने दो मंज़िलें।') },
+  { id: 'building-evening-light', at: [63.4, 49.4], line: t('On the far side, up the steps under the school’s name.', 'भवन के दूसरी ओर, स्कूल के नाम के नीचे सीढ़ियाँ।'),
+    go: { to: pathFor(lang, 'admissions'), label: t('Admissions for every class', 'सभी कक्षाओं में प्रवेश') } },
+  { id: 'campus-green-field', name: t('The playing field', 'खेल का मैदान'), at: [55, 68], line: t('Open ground for cricket, volleyball and running.', 'क्रिकेट, वॉलीबॉल और दौड़ के लिए खुली जगह।'),
+    go: { to: pathFor(lang, 'beyond'), label: t('Sport and school life', 'खेल और स्कूल जीवन') } },
+  { id: 'activity-hall', pos: '50% 74%', line: t('The room to see first with a Nursery or KG child.', 'नर्सरी या केजी के बच्चे के साथ सबसे पहले यह कमरा देखें।'),
+    go: { to: pathFor(lang, 'admissions/pre-primary'), label: t('Nursery and KG admissions', 'नर्सरी और केजी में प्रवेश') } },
+  { id: 'corridor-marble', pos: '50% 62%', name: t('Classroom corridor', 'कक्षाओं का गलियारा'), line: t('Marble floors, with classroom doors along one side.', 'संगमरमर का फ़र्श और एक ओर कक्षाओं के दरवाज़े।') },
+  { id: 'basketball-court-colour', pos: '50% 80%', line: t('Marked out in blue and red.', 'नीले और लाल रंग में बना कोर्ट।') },
+  { id: 'campus-approach', line: t('The drive from here leads up to the school.', 'यहाँ से रास्ता सीधे स्कूल तक जाता है।'),
+    go: { to: pathFor(lang, 'contact') + '#visit', label: t('How to reach the school', 'स्कूल कैसे पहुँचें') } },
+];
+const title = (place: Place) => place.name ?? viewTitle(place.id, lang);
+const seen = places.filter(place => place.at);
+const beyond = places.filter(place => !place.at);
+const full = (id: string) => photoUrl(id, photos[id].w);
+---
+<section class="campus-map" id="campus" aria-labelledby="map-title">
+  <div class="wrap">
+    <div class="spread-heading">
+      <div><a class="location-line" href={pathFor(lang, 'about') + '#school-records'}>{t('Opposite Mela Ground, Amet', 'मेला ग्राउंड के सामने, आमेट')} <Arrow/></a>
+        <h2 id="map-title">{t('Look around the campus', 'परिसर में घूमकर देखें')}</h2></div>
+      <a class="index-link" href={pathFor(lang, 'gallery') + '?category=campus#photos'}>{t('More campus photos', 'परिसर की और तस्वीरें')} <span aria-hidden="true"><Arrow/></span></a>
+    </div>
+    <div class="map-desk" data-map>
+      <div class="map-stage">
+        <div class="map-world" data-map-world>
+          <Photo id="amet-campus-wide" {lang} phoneMaxWidth={800} sizes="(min-width: 1460px) 1260px, (min-width: 900px) 94vw, 190vw"/>
+          {seen.map((place, n) =>
+            <a class="map-pin" href={full(place.id)} style={`left:${place.at![0]}%;top:${place.at![1]}%`} data-place={place.id} tabindex="-1" aria-hidden="true"><b>{n + 1}</b><span>{title(place)}</span></a>)}
+        </div>
+        <p class="map-note">{t('Seen from the playing field', 'खेल के मैदान से')}</p>
+        {places.map(place =>
+          <figure class="map-room" style={place.pos && `--pos:${place.pos}`} id={`map-${place.id}`} data-room={place.id} data-x={place.at?.[0]} data-y={place.at?.[1]} hidden>
+            <Photo id={place.id} {lang} phoneMaxWidth={800} sizes="(min-width: 1460px) 870px, (min-width: 900px) 65vw, 94vw"/>
+            <figcaption><strong>{title(place)}</strong><span>{place.line}</span>{place.go && <a href={place.go.to}>{place.go.label} <Arrow/></a>}</figcaption>
+            <a class="map-full" href={full(place.id)} data-photo-open data-photo-avif={photoUrl(place.id, photos[place.id].w, 'avif')} data-photo-caption={photos[place.id].alt[lang]} aria-label={t(`Open the full photo: ${title(place)}`, `पूरी तस्वीर खोलें: ${title(place)}`)}>
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></a>
+          </figure>)}
+        <button class="map-back" type="button" data-map-back hidden><Arrow/>{t('Back to the view', 'पूरा दृश्य')}</button>
+      </div>
+      <nav class="map-index" aria-labelledby="map-title">
+        <ol>{seen.map((place, n) => <li><a href={full(place.id)} data-place={place.id} aria-controls={`map-${place.id}`}><b aria-hidden="true">{n + 1}</b>{title(place)}</a></li>)}</ol>
+        <p>{t('Elsewhere on campus', 'परिसर में और जगहें')}</p>
+        <ul>{beyond.map(place => <li><a href={full(place.id)} data-place={place.id} aria-controls={`map-${place.id}`}>{title(place)}</a></li>)}</ul>
+      </nav>
+      <p class="sr-only" aria-live="polite" data-map-status></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const desk = document.querySelector<HTMLElement>('[data-map]')!;
+  const world = desk.querySelector<HTMLElement>('[data-map-world]')!;
+  const back = desk.querySelector<HTMLButtonElement>('[data-map-back]')!;
+  const status = desk.querySelector<HTMLElement>('[data-map-status]')!;
+  const strip = desk.querySelector<HTMLElement>('.map-index')!;
+  const links = Array.from(desk.querySelectorAll<HTMLAnchorElement>('.map-index a'));
+  const pins = desk.querySelectorAll<HTMLAnchorElement>('.map-pin');
+  const rooms = new Map(Array.from(desk.querySelectorAll<HTMLElement>('[data-room]'), room => [room.dataset.room!, room]));
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, still.matches ? 0 : ms));
+  let open: HTMLElement | undefined;
+  let turn = 0;
+
+  const aim = (room?: HTMLElement) => {
+    const { x, y } = room?.dataset ?? {};
+    if (x && y) { world.style.setProperty('--x', String(+x / 100)); world.style.setProperty('--y', String(+y / 100)); world.style.setProperty('--z', '2.3'); }
+    else for (const name of ['--x', '--y', '--z']) world.style.removeProperty(name);
+  };
+  const mark = (id?: string) => {
+    for (const link of links) {
+      const chosen = link.dataset.place === id;
+      link.setAttribute('aria-pressed', String(chosen));
+      // On a phone the list is a strip: bring the chosen entry to its middle.
+      if (chosen && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: link.offsetLeft - (strip.clientWidth - link.offsetWidth) / 2, behavior: still.matches ? 'instant' : 'smooth' });
+    }
+  };
+
+  async function visit(id: string) {
+    const room = rooms.get(id);
+    if (!room || room === open) return;
+    const mine = ++turn;
+    const before = open;
+    open = room;
+    for (const other of rooms.values()) if (other !== room && other !== before) { other.hidden = true; other.classList.remove('is-open'); }
+    mark(id);
+    desk.classList.add('is-visiting');
+    aim(room);
+    back.hidden = false;
+    room.classList.remove('is-open');
+    room.hidden = false;
+    room.style.zIndex = '2';
+    if (before) before.style.zIndex = '1';
+    const photo = room.querySelector('img')!;
+    // The photograph starts loading now; the view moves while it does.
+    photo.loading = 'eager';
+    await Promise.all([Promise.race([photo.decode().catch(() => {}), new Promise(resolve => setTimeout(resolve, 4000))]), pause(before ? 60 : 620)]);
+    if (mine !== turn) return;
+    room.classList.add('is-open');
+    status.textContent = Array.from(room.querySelectorAll('figcaption > :not(a)'), part => part.textContent).join('. ');
+    await pause(700);
+    if (mine === turn && before) { before.hidden = true; before.classList.remove('is-open'); }
+  }
+  async function leave() {
+    if (!open) return;
+    const mine = ++turn;
+    const link = links.find(item => item.dataset.place === open!.dataset.room);
+    if (back.contains(document.activeElement) || open.contains(document.activeElement)) link?.focus({ preventScroll: true });
+    open = undefined;
+    back.hidden = true;
+    status.textContent = '';
+    mark();
+    for (const room of rooms.values()) room.classList.remove('is-open');
+    await pause(260);
+    if (mine !== turn) return;
+    desk.classList.remove('is-visiting');
+    aim();
+    await pause(420);
+    if (mine === turn) for (const room of rooms.values()) room.hidden = true;
+  }
+
+  // Without this script each entry is a link to the photograph itself.
+  for (const link of links) link.setAttribute('role', 'button');
+  mark();
+  for (const link of [...links, ...pins]) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (open?.dataset.room === link.dataset.place) leave(); else visit(link.dataset.place!);
+    });
+    link.addEventListener('keydown', event => { if (event.key === ' ') { event.preventDefault(); link.click(); } });
+  }
+  back.addEventListener('click', leave);
+  new IntersectionObserver(([entry], watch) => { if (entry.isIntersecting) { desk.classList.add('is-seen'); watch.disconnect(); } }, { threshold: .4 }).observe(world.parentElement!);
+  desk.addEventListener('keydown', event => { if (event.key === 'Escape' && open) { event.preventDefault(); leave(); } });
+</script>
+
+<style>
+  .campus-map { padding-block: clamp(40px, 6vw, 96px); background: var(--navy); color: #fff; }
+  .campus-map h2 { color: #fff; }
+  .campus-map .location-line, .campus-map .index-link { color: #f6cf72; }
+  .map-desk { display: grid; gap: 14px; }
+  .map-desk > * { min-width: 0; }
+  .map-stage { position: relative; overflow: hidden; height: clamp(320px, 88vw, 520px); border-radius: 5px; background: #56707a; isolation: isolate; }
+  /* --x and --y are the point of the photograph that stands in the middle of the stage. */
+  .map-world { --fit: 190%; position: absolute; left: 50%; top: 50%; width: var(--fit); aspect-ratio: 4 / 3; transform-origin: 0 0;
+    transform: translate(calc(var(--x, .487) * var(--z, 1) * -100%), calc(var(--y, .54) * var(--z, 1) * -100%)) scale(var(--z, 1)); }
+  .map-world :global(picture), .map-world :global(img) { display: block; width: 100%; height: 100%; }
+  .map-note { position: absolute; left: 12px; bottom: 12px; margin: 0; padding: .35rem .85rem; border-radius: 16px; background: #0b2c39c7; font-size: .84rem; line-height: 1.45; color: #fff; transition: opacity .3s; }
+
+  .map-pin { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; margin: -24px 0 0 -24px; color: var(--navy); transition: opacity .25s; }
+  .map-pin b, .map-index b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: #12313d; font: 700 .92rem/1 var(--sans); }
+  .map-pin b { position: relative; box-shadow: 0 0 0 3px #fff, 0 4px 14px #0008; transition: transform .2s; }
+  .map-pin b::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #fff; opacity: 0; }
+  .map-pin:hover b { transform: scale(1.18); }
+  .map-pin span { display: none; }
+  .is-visiting .map-pin, .is-visiting .map-note { opacity: 0; pointer-events: none; }
+
+  .map-room { position: absolute; inset: 0; margin: 0; clip-path: circle(0% at 50% 50%); }
+  .map-room[hidden] { display: none; }
+  .map-room.is-open { clip-path: circle(75% at 50% 50%); }
+  .map-room :global(picture), .map-room :global(img) { display: block; width: 100%; height: 100%; }
+  .map-room :global(img) { object-fit: cover; object-position: var(--pos, 50%) !important; }
+  .map-room figcaption { position: absolute; inset: auto 0 0; padding: 60px 16px 14px; background: linear-gradient(transparent, #062430d9 62%); line-height: 1.45; }
+  .map-room strong { display: block; font: 400 clamp(1.4rem, 2.4vw, 2rem)/1.2 var(--serif); }
+  :global(html[lang='hi']) .map-room strong { line-height: 1.4; }
+  .map-room figcaption span { font-size: .95rem; }
+  .map-room figcaption a { display: flex; align-items: center; gap: .45rem; width: fit-content; min-height: 44px; color: #ffdc91; font-weight: 650; text-decoration: underline; text-underline-offset: .25em; }
+  .map-room figcaption a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .map-back, .map-full { position: absolute; z-index: 3; top: 12px; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; border: 0; border-radius: 24px; background: #fffefae8; color: var(--navy); font: 650 .9rem/1.2 var(--sans); cursor: pointer; }
+  .map-back { left: 12px; padding: 0 1.1rem 0 .9rem; }
+  .map-back[hidden] { display: none; }
+  .map-back :global(svg) { transform: scaleX(-1); }
+  .map-full { right: 12px; width: 46px; }
+  .map-back:hover, .map-full:hover { background: #fff; }
+
+  .map-index { position: relative; display: flex; align-items: center; gap: 8px; overflow-x: auto; margin-inline: -20px; padding: 4px 20px 10px; scrollbar-width: thin; scrollbar-color: #ffffff55 transparent; }
+  .map-index p { flex: none; margin: 0; font-size: .84rem; color: #c3d8dc; }
+  .map-index ol, .map-index ul { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .map-index a { display: flex; align-items: center; gap: .6rem; min-height: 48px; padding: .4rem 1rem; border: 1px solid #ffffff4d; border-radius: 26px; color: #fff; font-weight: 600; font-size: .95rem; white-space: nowrap; transition: background .2s, color .2s; }
+  .map-index ol a { padding-left: .5rem; }
+  .map-index a:hover { background: #ffffff1c; }
+  .map-index a[aria-pressed='true'] { background: #fff; color: var(--navy); border-color: #fff; }
+  .map-index a:focus-visible, .map-back:focus-visible, .map-full:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  @media (min-width: 900px) {
+    .map-desk { grid-template-columns: minmax(0, 1fr) clamp(250px, 23vw, 310px); gap: clamp(22px, 2.6vw, 40px); }
+    .map-stage { height: clamp(500px, 44vw, 610px); }
+    .map-world { --fit: 142%; }
+    .map-pin { display: flex; align-items: center; width: auto; height: 44px; margin: -22px 0 0 -18px; padding: 0 4px 0 3px; }
+    .map-pin span { display: block; margin-left: -12px; padding: .28rem .75rem .28rem 1.2rem; border-radius: 0 16px 16px 0; background: #fffefaf0; font: 650 .84rem/1.3 var(--sans); white-space: nowrap; opacity: 0; translate: -8px 0; transition: opacity .2s, translate .2s; z-index: -1; }
+    .map-pin:hover { z-index: 1; }
+    .map-pin:hover span { opacity: 1; translate: 0; }
+    .map-room figcaption { padding: 90px 26px 22px; }
+    .map-index { display: block; overflow: visible; margin: 0; padding: 0; }
+    .map-index ol, .map-index ul { display: block; }
+    .map-index p { margin: 1.3rem 0 .2rem; }
+    .map-index a { min-height: 50px; padding: .4rem 0; border: 0; border-bottom: 1px solid #ffffff33; border-radius: 0; white-space: normal; line-height: 1.35; }
+    .map-index ol a { padding-left: 0; }
+    .map-index a:hover { background: none; color: #ffdc91; }
+    .map-index a[aria-pressed='true'] { background: none; color: #ffdc91; border-color: var(--gold); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .map-world { transition: transform .85s cubic-bezier(.45, .05, .2, 1); }
+    .map-room { transition: clip-path .6s cubic-bezier(.4, 0, .3, 1); }
+    .map-room figcaption { transition: translate .45s .2s cubic-bezier(.2, .7, .2, 1), opacity .4s .2s; opacity: 0; translate: 0 16px; }
+    .map-room.is-open figcaption { opacity: 1; translate: 0; }
+    /* Three short pulses when the map comes into view, over within five seconds. */
+    .map-desk.is-seen .map-pin b::before { animation: ping 1.5s ease-out 3; }
+    .map-desk.is-seen .map-pin:nth-of-type(2n) b::before { animation-delay: .4s; }
+    @keyframes ping { 0%, 20% { transform: none; opacity: 0; } 30% { opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+  }
+  @media print { .map-index, .map-pin { display: none; } }
+</style>
