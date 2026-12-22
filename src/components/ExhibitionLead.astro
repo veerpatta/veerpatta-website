@@ -1,14 +1,18 @@
 ---
-
 import CampusPhoto from './CampusPhoto.astro';
 import Arrow from './Arrow.astro';
+import Photo from './Photo.astro';
+import PupilDots from './PupilDots.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
-import { pick, pathFor, admissionWhatsApp, type Lang } from '../data/site';
+import { viewTitle, type ViewId } from '../data/campus';
+import { pick, pathFor, admissionWhatsApp, site, type Lang } from '../data/site';
 interface Props { lang: Lang }
 const {lang} = Astro.props;
 const t = (en:string, hi:string) => pick(lang,en,hi);
 const heroId='building-evening-light';
 
+// Two small prints beside the main photograph on wide screens. Each opens its scene in the walk below.
+const prints:{id:ViewId;scene:string}[] = [{id:'paved-courtyard',scene:'exhibition'},{id:'amet-campus-wide',scene:'field'}];
 const results = [{grade:10, count:29},{grade:12, count:33}];
 const projectUrl = pathFor(lang,'academics')+'#exhibitions';
 ---
@@ -21,10 +25,15 @@ const projectUrl = pathFor(lang,'academics')+'#exhibitions';
   <div class="hero-media">
    <CampusPhoto id={heroId} {lang} eager/>
   </div>
+  <div class="hero-prints">
+   {prints.map(({id,scene})=>
+    <a href={'#'+scene}><Photo {id} {lang} sizes="(min-width: 1100px) 170px, 1px" phoneMaxWidth={320}/><span>{viewTitle(id,lang)}</span></a>
+   )}
+  </div>
   <div class="front-details">
    <p class="hero-lead">{t('English-medium RBSE school in Amet, from Nursery to Class 12. Choose Science, Commerce or Arts in Classes 11–12.','आमेट में नर्सरी से कक्षा 12 तक अंग्रेज़ी माध्यम से पढ़ाई। राजस्थान बोर्ड (RBSE) की कक्षा 11–12 में विज्ञान, वाणिज्य या कला चुनें।')}</p>
    <div class="front-actions">
-    <a class="button button-primary" href={pathFor(lang,'admissions')}>{t('Admissions 2027–28','प्रवेश 2027–28')} <Arrow/></a>
+    <a class="button button-primary" href={pathFor(lang,'admissions')}>{t('Admissions','प्रवेश')} {site.admissionYear} <Arrow/></a>
     <a class="front-watch" href="#campus-day"><svg width="15" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1l12 7-12 7z"/></svg>{t('Explore campus','परिसर की सैर')}</a>
    </div>
    <div class="front-links">
@@ -34,14 +43,18 @@ const projectUrl = pathFor(lang,'academics')+'#exhibitions';
   </div>
  </div>
 </section>
-<section class="report" aria-label={t('RBSE 2026 results','बोर्ड परीक्षा परिणाम 2026')}>
+<section class="report" data-report aria-label={t('RBSE 2026 results','बोर्ड परीक्षा परिणाम 2026')}>
  <div class="report-row">
+  <div class="report-title">
    <h2>
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M7 3h10v5q0 7-5 7T7 8V3Zm-.5 2H3v1q0 5 5 5.5M17.5 5H21v1q0 5-5 5.5M12 15v5M8 21h8"/></svg>
     {t('RBSE 2026 results','बोर्ड परिणाम 2026')}
    </h2>
+   <small>{t('Each dot is one pupil','हर बिंदु एक विद्यार्थी')}</small>
+  </div>
    {results.map(({grade,count})=>
-     <p><span class="score">{count}<i>/</i>{count}</span><span>{t('Class','कक्षा')} {grade}<br/>{t('passed','उत्तीर्ण')}</span></p>
+     <p><span class="score"><b data-count={count}>{count}</b><i>/</i>{count}</span><span>{t('Class','कक्षा')} {grade}<br/>{t('passed','उत्तीर्ण')}</span>
+      <PupilDots {count}/></p>
    )}
    <a href={pathFor(lang,'academics')+'#results'}>{t('See full results','पूरे परिणाम')} <Arrow direction="up-right"/></a>
  </div>
@@ -73,6 +86,45 @@ const projectUrl = pathFor(lang,'academics')+'#exhibitions';
   <a class="primary" href={projectUrl}>{t('See the projects','प्रोजेक्ट देखें')} <Arrow/></a>
 </dialog>
 <script>
+ const moves = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ // The photograph gains depth once the page has settled. Data Saver keeps the plain picture.
+ const cover = document.querySelector<HTMLElement>('#cover');
+ const frame = cover?.querySelector<HTMLElement>('.plate-frame');
+ const photo = frame?.querySelector('img');
+ const saver = (navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData;
+ if (cover && frame && photo && moves && !saver) {
+   const open = () => import('../scripts/depth-window').then(({openDepthWindow}) => openDepthWindow(cover,frame,photo)).catch(() => undefined);
+   const later = () => 'requestIdleCallback' in window ? requestIdleCallback(open,{timeout:1500}) : setTimeout(open,300);
+   if (document.readyState === 'complete') later();
+   else addEventListener('load',later,{once:true});
+ }
+
+ // The results count up once, as the strip comes into view. The page itself always carries the final figures.
+ const report = document.querySelector<HTMLElement>('[data-report]');
+ if (report && moves) {
+   const figures = Array.from(report.querySelectorAll<HTMLElement>('[data-count]'));
+   const watch = new IntersectionObserver(([entry]) => {
+     if (!entry.isIntersecting) return;
+     watch.disconnect();
+     report.classList.add('is-counting');
+     let start = 0;
+     const tick = (now:number) => {
+       start ||= now;
+       let done = true;
+       for (const figure of figures) {
+         const total = Number(figure.dataset.count);
+         const count = Math.min(total,Math.floor((now-start)/38)+1);
+         figure.textContent = String(count);
+         done &&= count === total;
+       }
+       if (!done) requestAnimationFrame(tick);
+     };
+     requestAnimationFrame(tick);
+   },{rootMargin:'0px 0px -48px'});
+   watch.observe(report);
+ }
+
  const opener = document.querySelector<HTMLAnchorElement>('[data-angle-open]');
  const activity = document.querySelector<HTMLDialogElement>('#angle-activity');
  if (opener && activity && typeof activity.showModal === 'function') {
@@ -105,17 +157,23 @@ const projectUrl = pathFor(lang,'academics')+'#exhibitions';
  .report{background:#0c1a3d;color:#fff;border-top:1px solid #ffffff1a}
  .report-row{width:min(calc(100% - 40px),1320px);margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;gap:.75rem 1rem;padding-block:15px 26px}
  .report h2,.report p{display:flex;margin:0;gap:9px;align-items:center;font-family:var(--sans)}
- .report h2{grid-row:1;white-space:nowrap;font-size:clamp(.62rem,2.6vw,.8rem);letter-spacing:.08em;font-weight:700;text-transform:uppercase;color:#f8d078}
+ .report-title{grid-row:1}
+ .report-title small{display:block;margin:.1rem 0 0 34px;color:#c9dbe2;font-size:.74rem;line-height:1.4}
+ .report h2{white-space:nowrap;font-size:clamp(.62rem,2.6vw,.8rem);letter-spacing:.08em;font-weight:700;text-transform:uppercase;color:#f8d078}
  .report h2 svg{width:25px;height:25px}
  .report p{color:#e0ecff;font-size:.8rem;line-height:1.36;border-top:1px solid #fff4;padding-top:1rem}
  .report .score{font:400 clamp(26px,7vw,40px)/1 'Exhibition',serif;color:white;white-space:nowrap}
+ .score b{display:inline-block;min-width:2ch;font-weight:400;text-align:right}
  .score i{font-size:.68em;opacity:.72;margin:0 .1em}
+ .report p{flex-wrap:wrap;align-content:center}
  .report a{grid-row:1;grid-column:2;justify-self:end;display:flex;align-items:center;gap:.4rem;font-weight:680;min-height:44px;font-size:.84rem}
  .report a:hover{text-decoration:underline;text-underline-offset:5px}
  .report a:focus-visible{outline-color:#f8d078}
  :global(html[lang=hi]) .report h2{font:650 .82rem/1.5 var(--sans);letter-spacing:0}
+ /* Leaves room for the corner WhatsApp button, which rests over this strip on tablets and laptops. */
+ @media(min-width:600px){.report a{margin-right:clamp(0px,1520px - 100vw,56px)}}
  @media(min-width:760px){
-   .report-row{width:min(calc(100% - 64px),1320px);min-height:104px;display:flex;justify-content:space-between;gap:14px;padding-block:20px}
+   .report-row{width:min(calc(100% - 64px),1320px);min-height:104px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:20px}
    .report p{border-top:0;padding-top:0;font-size:.89rem}
    .report p::before,.report a::before{content:'';display:block;height:40px;width:1px;background:#fff4;margin-right:clamp(.8rem,3vw,4rem)}
  }

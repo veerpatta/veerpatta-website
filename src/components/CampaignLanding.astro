@@ -5,6 +5,7 @@ import { admissionClassGroups } from '../data/admission-classes';
 import { admissionWhatsApp, pathFor, pick, site, type Lang } from '../data/site';
 import AdmissionClassLink from './AdmissionClassLink.astro';
 import Photo from './Photo.astro';
+import StreamExplorer from './StreamExplorer.astro';
 import WhatsAppEnquiry from './WhatsAppEnquiry.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
 
@@ -29,7 +30,7 @@ const questions = earlyYears ? [
 ] : [
   {
     question: t('Can I take Mathematics in Class 11?', 'क्या कक्षा 11 में गणित ले सकते हैं?'),
-    answer: t('Yes. Mathematics is available in Classes 11–12. Ask the office which subjects you can take with it in your preferred stream.', 'हाँ। कक्षा 11–12 में गणित उपलब्ध है। अपने पसंदीदा संकाय में गणित के साथ कौन-से विषय ले सकते हैं, यह कार्यालय से पूछें।'),
+    answer: t('Yes. Mathematics is available in Classes 11–12. This year it runs with Physics and Chemistry in Science. Ask the office about taking it with another stream.', 'हाँ। कक्षा 11–12 में गणित उपलब्ध है। इस साल यह विज्ञान में भौतिक और रसायन विज्ञान के साथ चल रहा है। किसी और संकाय के साथ लेने के बारे में कार्यालय से पूछें।'),
   },
   {
     question: t('Which documents will we need?', 'किन दस्तावेज़ों की ज़रूरत होगी?'),
@@ -62,6 +63,8 @@ const questions = earlyYears ? [
     <CampusPhoto id={earlyYears ? 'activity-hall' : 'central-staircase'} {lang} eager/>
   </div>
 </header>
+
+{!earlyYears && <StreamExplorer {lang} place="class-11"/>}
 
 <section class="stage-block" aria-labelledby="stage-questions">
   <div class="wrap stage-details-layout">

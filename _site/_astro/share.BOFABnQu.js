@@ -1,0 +1,1 @@
+function e(e){if(typeof navigator.share==`function`)for(let t of e.querySelectorAll(`a[data-share]`))t.addEventListener(`click`,e=>{e.ctrlKey||e.metaKey||e.shiftKey||(e.preventDefault(),navigator.share({text:new URL(t.href).searchParams.get(`text`)??``}).catch(e=>{e.name!==`AbortError`&&window.open(t.href,`_blank`,`noopener`)}))})}export{e as t};

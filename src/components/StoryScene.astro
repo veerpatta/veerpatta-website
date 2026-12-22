@@ -47,6 +47,14 @@ const chapters=[
       </article>
     })}
   </div>
+  <div class="walk-bar" hidden data-walk-bar>
+    <button type="button" data-tour data-play={t('Play the walk','सैर चलाएँ')} data-pause={t('Pause','रोकें')}>
+      <svg class="play" viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg>
+      <svg class="pause" viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>
+      <span data-tour-label>{t('Play the walk','सैर चलाएँ')}</span>
+    </button>
+    <p aria-hidden="true"><b data-place>1</b> / {chapters.length}</p>
+  </div>
   <div class="filmstrip" role="group" aria-label={t('Choose a scene','दृश्य चुनें')} hidden data-strip>
    {chapters.map(({name,id,photo},i)=>
      <button type="button" aria-controls={id} aria-pressed={i===0?'true':'false'}>
@@ -60,44 +68,155 @@ const chapters=[
 <script>
  const section=document.querySelector<HTMLElement>('[data-campus]');
  if(section){
+   const screen=section.querySelector<HTMLElement>('.screen')!;
    const strip=section.querySelector<HTMLElement>('[data-strip]')!;
+   const bar=section.querySelector<HTMLElement>('[data-walk-bar]')!;
+   const tour=bar.querySelector<HTMLButtonElement>('[data-tour]')!;
+   const place=bar.querySelector<HTMLElement>('[data-place]')!;
    const shots=Array.from(section.querySelectorAll<HTMLElement>('[data-shot]'));
    const buttons=Array.from(strip.querySelectorAll('button'));
-   const activate=(index:number)=>{
-     for (const [n,shot] of shots.entries()){
-       shot.hidden=n!==index;
-       buttons[n].setAttribute('aria-pressed',String(index===n));
+   const calm=matchMedia('(prefers-reduced-motion: reduce)');
+   const saver=(navigator as Navigator&{connection?:{saveData?:boolean}}).connection?.saveData;
+   const stay=5600;
+   let current=0;
+   let turn=0;
+   let timer=0;
+   let playing=false;
+
+   const settle=()=>{
+     turn++;
+     for(const [n,shot] of shots.entries()){
+       shot.hidden=n!==current;
+       shot.inert=false;
+       shot.classList.remove('is-coming','is-leaving');
      }
    };
+   // The next picture is ready before the old one leaves, so the walk never shows an empty scene.
+   const show=(index:number,instant=calm.matches)=>{
+     if(index===current)return;
+     settle();
+     const from=shots[current];
+     const to=shots[index];
+     current=index;
+     buttons.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===index)));
+     place.textContent=String(index+1);
+     if(instant)return settle();
+     const mine=turn;
+     from.inert=true;
+     to.hidden=false;
+     to.classList.add('is-coming');
+     void to.offsetWidth;
+     const picture=to.querySelector('img')!;
+     picture.loading='eager';
+     const ready=picture.decode().catch(()=>undefined);
+     const patience=new Promise(resolve=>setTimeout(resolve,900));
+     Promise.race([ready,patience]).then(()=>{
+       if(mine!==turn)return;
+       to.classList.remove('is-coming');
+       from.classList.add('is-leaving');
+       setTimeout(()=>{if(mine===turn)settle();},820);
+     });
+     if(!saver)shots[(index+1)%shots.length].querySelector('img')!.loading='eager';
+   };
+
+   // Pressing a control under the scene brings the scene back into view, with the controls still in reach.
+   const bringIntoView=()=>{
+     const tall=(selector:string)=>document.querySelector<HTMLElement>(selector)?.offsetHeight??0;
+     const top=tall('.site-header');
+     const scene=screen.getBoundingClientRect();
+     if(scene.top>top-scene.height*.2)return;
+     const extra=Math.max(0,section.offsetHeight-(innerHeight-top-tall('.mobile-contact')));
+     scrollBy({top:section.getBoundingClientRect().top-top+extra,behavior:calm.matches?'instant':'smooth'});
+   };
+
+   const label=bar.querySelector<HTMLElement>('[data-tour-label]')!;
+   const queue=()=>{
+     clearTimeout(timer);
+     timer=window.setTimeout(()=>{
+       if(current===shots.length-1)return stop();
+       show(current+1);
+       queue();
+     },stay);
+   };
+   const stop=()=>{
+     clearTimeout(timer);
+     playing=false;
+     section.classList.remove('is-playing');
+     label.textContent=tour.dataset.play!;
+     screen.setAttribute('aria-live','polite');
+   };
+   const start=()=>{
+     playing=true;
+     section.classList.add('is-playing');
+     label.textContent=tour.dataset.pause!;
+     screen.setAttribute('aria-live','off');
+     show(current===shots.length-1?0:current+1);
+     queue();
+     bringIntoView();
+   };
+   const choose=(index:number)=>{stop();show((index+shots.length)%shots.length);};
+
    strip.hidden=false;
+   bar.hidden=false;
+   tour.addEventListener('click',()=>playing?stop():start());
    buttons.forEach((button,index)=>{
-     button.addEventListener('click',()=>activate(index));
+     button.addEventListener('click',()=>{choose(index);bringIntoView();});
      button.addEventListener('keydown',event=>{
        if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft')return;
        event.preventDefault();
        const n=(index+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
-       activate(n);
+       choose(n);
        buttons[n].focus({preventScroll:true});
        buttons[n].scrollIntoView({block:'nearest',inline:'nearest'});
      });
    });
+
+   // A sideways swipe walks on. Up and down still scroll the page.
+   let touch:{x:number;y:number}|null=null;
+   screen.addEventListener('pointerdown',event=>{touch=event.pointerType==='touch'&&event.isPrimary?{x:event.clientX,y:event.clientY}:null;});
+   screen.addEventListener('pointercancel',()=>{touch=null;});
+   screen.addEventListener('pointerup',event=>{
+     if(!touch)return;
+     const across=event.clientX-touch.x;
+     const down=event.clientY-touch.y;
+     touch=null;
+     if(Math.abs(across)>46&&Math.abs(across)>Math.abs(down)*1.4)choose(current+(across<0?1:-1));
+   });
+
+   // The tour waits for nobody: it ends when the reader opens a link, leaves the scene or the tab.
+   screen.addEventListener('focusin',()=>{if(playing)stop();});
+   screen.addEventListener('click',()=>{if(playing)stop();});
+   document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop();});
+   let away=0;
+   new IntersectionObserver(([entry])=>{
+     clearTimeout(away);
+     if(!entry.isIntersecting)away=window.setTimeout(()=>{if(playing)stop();},900);
+   },{threshold:.15}).observe(screen);
+
    const followChapter=()=>{
      const n=shots.findIndex(shot=>'#'+shot.id===location.hash);
      if(n<0)return;
-     activate(n);
+     stop();
+     show(n,true);
      section.scrollIntoView({block:'start',behavior:'instant'});
    };
    followChapter();
    window.addEventListener('hashchange',followChapter);
+   // The same link pressed a second time does not change the address, so follow it here.
+   for(const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')){
+     if(shots.some(shot=>'#'+shot.id===link.hash))link.addEventListener('click',()=>{if(link.hash===location.hash)followChapter();});
+   }
  }
 </script>
 <style>
  @font-face{font-family:'Campus';src:url('../fonts/instrument-serif-latin-400-normal.woff2') format('woff2');font-display:swap}
  @font-face{font-family:'Campus';src:url('../fonts/instrument-serif-latin-400-italic.woff2') format('woff2');font-style:italic;font-display:swap}
  .day{position:relative;background:#091d32;isolation:isolate;color:white}
- .screen{position:relative;min-height:clamp(505px,51vw,780px);display:grid}
- .still{position:relative;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;padding:78px max(5.5vw,calc(50vw - 735px)) clamp(60px,5.8vw,98px)}
- .still[hidden],.filmstrip[hidden]{display:none}
+ .screen{position:relative;min-height:clamp(505px,51vw,780px);display:grid;touch-action:pan-y}
+ .still{grid-area:1/1;z-index:1;position:relative;display:flex;align-items:flex-end;isolation:isolate;overflow:hidden;padding:78px max(5.5vw,calc(50vw - 735px)) clamp(60px,5.8vw,98px)}
+ .still[hidden],.filmstrip[hidden],.walk-bar[hidden]{display:none}
+ .still.is-coming{opacity:0}
+ .still.is-leaving{z-index:0}
  .scene-image,.scene-image :global(picture),.scene-image :global(img),.still::after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover}
  .scene-image :global(img){object-position:50% 44%}
  .still::after{content:"";z-index:-1;background:linear-gradient(90deg,#071b34d9,rgba(6,24,43,.49) 34%,transparent 73%),linear-gradient(0deg,#091d32 0%,#081c3466 26%,transparent 62%)}
@@ -128,16 +247,34 @@ const chapters=[
  .filmstrip button:focus-visible,.cta:focus-visible{outline-color:#ffdb90}
  .filmstrip small{font-size:.65rem;opacity:.85;display:block;letter-spacing:.14em;margin-bottom:.33rem}
  .filmstrip img{width:clamp(43px,5.4vw,90px);height:auto;aspect-ratio:1.6;object-fit:cover;border-radius:3px}
+ .walk-bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;width:min(89%,1470px);margin:-22px auto 16px}
+ .walk-bar button{display:flex;align-items:center;gap:.6rem;min-height:46px;padding:.55rem 1.15rem .55rem 1rem;border-radius:999px;border:1px solid #ffffff80;background:#0b2a44;color:#fff;font:650 .92rem/1.3 var(--sans);cursor:pointer}
+ .walk-bar button:hover{background:#fff;color:#0b2a44}
+ .walk-bar button:focus-visible{outline:3px solid #ffdb90;outline-offset:3px}
+ .walk-bar svg{color:#ffdb90}
+ .walk-bar button:hover svg{color:inherit}
+ .walk-bar .pause,.is-playing .walk-bar .play{display:none}
+ .is-playing .walk-bar .pause{display:block}
+ .walk-bar p{margin:0;color:#d5e0ec;font-size:.86rem;font-variant-numeric:tabular-nums}
+ .walk-bar b{color:#ffdb90}
+ .filmstrip button{position:relative}
+ .is-playing .filmstrip button[aria-pressed=true]{border-top-color:#fff6}
+ .is-playing .filmstrip button[aria-pressed=true]::before{content:'';position:absolute;left:0;top:-2px;width:100%;height:2px;background:#ffdb90;transform-origin:0 0;animation:walk-time 5.6s linear both}
+ @keyframes walk-time{from{transform:scaleX(0)}}
  .still-link{width:fit-content;margin-left:5.5%;padding-bottom:1.8rem}
  :global(html[lang=hi]) .cinema-text h2{font:400 min(7.5vw,118px)/1.12 var(--heading-hi);letter-spacing:0}
  :global(html[lang=hi]) .cinema-text h2 em{font-style:normal}
  :global(html[lang=hi]) .cinema-text p{letter-spacing:0;font-size:.95rem}
  :global(html[lang=hi]) .filmstrip button{font-size:1rem}
  @media(prefers-reduced-motion:no-preference){
-   .still picture{animation:develop .52s ease-out both}
-   .cinema-text{animation:rise .38s ease-out}
-   @keyframes develop{from{opacity:.45;transform:scale(1.016)}to{opacity:1;transform:none}}
-   @keyframes rise{from{opacity:.4;transform:translateY(7px)}to{opacity:1;transform:none}}
+   .still{transition:opacity .78s ease}
+   .is-leaving .cinema-text,.is-leaving .tag{opacity:0;transition:opacity .2s}
+   .scene-image{animation:look-around 5s cubic-bezier(.2,.6,.3,1) both}
+   .still:nth-child(3n+2){--from:translate(1.6%,.6%)}
+   .still:nth-child(3n){--from:translate(0,-1.8%)}
+   .cinema-text{animation:rise .7s .12s cubic-bezier(.2,.7,.2,1) backwards}
+   @keyframes look-around{from{transform:scale(1.075) var(--from,translate(-1.6%,0))}}
+   @keyframes rise{from{opacity:0;transform:translateY(16px)}}
  }
  @media(max-width:1050px){
    .filmstrip button{flex-direction:column;align-items:start;gap:9px}

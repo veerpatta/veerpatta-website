@@ -20,8 +20,8 @@ for(const lang of ['en','hi']){
   await page.setViewportSize({width:375,height:800});await page.goto(`/${lang}/`);
   const menu=page.locator('[data-mobile-menu]');const summary=menu.locator('summary');await summary.click();await expect(menu).toHaveAttribute('open','');await page.keyboard.press('Escape');await expect(menu).not.toHaveAttribute('open','');await expect(summary).toBeFocused();
   const bar=page.locator('.mobile-contact');await expect(bar).toBeVisible();await expect(bar.locator('a[href^="tel:"]')).toHaveAttribute('href','tel:+919413748575');
-  const wa=bar.locator('[data-whatsapp-enquiry]');await expect(wa).toBeVisible();const url=new URL((await wa.getAttribute('href'))!);
-  expect(url.origin+url.pathname).toBe('https://wa.me/918302207823');expect(url.searchParams.get('text')).toBe(lang==='hi'?'प्रवेश पूछताछ':'Admission enquiry');
+  const wa=bar.locator('[data-quick-enquiry]');await expect(wa).toBeVisible();const url=new URL((await wa.getAttribute('href'))!);
+  expect(url.origin+url.pathname).toBe('https://wa.me/918302207823');expect(url.searchParams.get('text')).toBe('नमस्ते, मुझे 2027–28 के प्रवेश की पूछताछ करनी है।');
   await expect(wa).toHaveAttribute('target','_blank');await expect(wa).toHaveAttribute('rel',/noopener/);await expect(page.locator('#enquiry-dialog')).toHaveCount(0);
  });
  test(`${lang} gallery filters, full photo and direct URL state`,async({page})=>{

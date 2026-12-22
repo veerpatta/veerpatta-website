@@ -78,5 +78,5 @@ for (const lang of ['hi', 'en']) for (const stage of ['pre-primary', 'class-11']
 }
 test('Parent guide works as native HTML; the quick enquiry is the school WhatsApp, not a form',async({page})=>{
  await page.setViewportSize({width:375,height:812});const posts:string[]=[];page.on('request',r=>{if(r.method()!=='GET')posts.push(r.url());});await page.goto('/hi/');await page.locator('.pg-panel>summary').click();await page.locator('.pg-answers summary').nth(2).click();await expect(page.locator('.pg-answers details').nth(2).locator('a')).toHaveAttribute('href','/hi/contact/#visit');
- const wa=page.locator('.mobile-contact [data-whatsapp-enquiry]');await expect(wa).toBeVisible();await expect(wa).toContainText('WhatsApp');await expect(wa).toHaveAttribute('href','https://wa.me/918302207823?text=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B5%E0%A5%87%E0%A4%B6%20%E0%A4%AA%E0%A5%82%E0%A4%9B%E0%A4%A4%E0%A4%BE%E0%A4%9B');await expect(page.locator('#enquiry-dialog')).toHaveCount(0);expect(posts).toEqual([]);
+ const wa=page.locator('.mobile-contact [data-quick-enquiry]');await expect(wa).toBeVisible();await expect(wa).toContainText('WhatsApp');await expect(wa).toHaveAttribute('href','https://wa.me/918302207823?text='+encodeURIComponent('नमस्ते, मुझे 2027–28 के प्रवेश की पूछताछ करनी है।'));await expect(page.locator('#enquiry-dialog')).toHaveCount(0);expect(posts).toEqual([]);
 });

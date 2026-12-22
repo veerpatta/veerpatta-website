@@ -210,6 +210,7 @@
 .inside-results__table :is(th,td):last-child { padding-inline-end: 0; }
 .inside-results__table thead { color: #ffdfab; font-size: .86rem; }
 .inside-results__table tbody th { font-weight: 600; }
+.inside-results__table tbody a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: underline; text-underline-offset: .25em; }
 
 .inside-houses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 .inside-houses li { display: grid; align-content: start; gap: .25rem; }

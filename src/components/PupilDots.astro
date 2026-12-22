@@ -1,0 +1,12 @@
+---
+// One dot for every pupil who passed. The number beside it carries the meaning, so the dots stay decorative.
+interface Props { count: number }
+const { count } = Astro.props;
+---
+<span class="pupils" style={`--cols:${Math.min(count, 11)}`} aria-hidden="true">{Array.from({ length: count }, (_, n) => <i style={`--n:${n}`}/>)}</span>
+<style is:global>
+  .pupils { display: grid; grid-template-columns: repeat(var(--cols), 6px); gap: 4px; flex: none; }
+  .pupils i { width: 6px; height: 6px; border-radius: 50%; background: var(--dot, #f7c660); }
+  .is-counting .pupils i { animation: pupil .34s calc(var(--n) * 38ms) backwards; }
+  @keyframes pupil { from { background: #ffffff2e; transform: scale(.5); } 60% { transform: scale(1.5); } }
+</style>

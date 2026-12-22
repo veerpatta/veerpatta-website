@@ -26,6 +26,9 @@ For development, use `npm run dev -- --host 127.0.0.1`; for the built site, use 
 | Home, admissions, gallery and subpages | `src/components/` |
 | School details and route helpers | `src/data/site.ts` |
 | Bilingual page content | `src/data/content.ts` |
+| Class 11 subjects, results by stream | `src/data/streams.ts` |
+| Admission year, WhatsApp and share messages | `admissionYear`, `quickEnquiryText`, `schoolShareText` in `src/data/site.ts` |
+| Places on the campus map | the `places` list in `src/components/CampusMap.astro` |
 | Photos, videos and captions | `src/data/media.ts`, `assets/images/`, `assets/media/` |
 | Browser interactions | `src/scripts/` |
 | Styles | `src/styles/site.css` |
@@ -55,6 +58,13 @@ The old `en/`, `hi/`, `_includes/`, `_layouts/`, `_data/`, `_news/`, `_config.ym
 - Keep videos tap-to-load, with posters, direct links and available captions. Do not restore eager video downloads or unrequested autoplay with sound.
 - Change deployment headers and service-worker source in `public/`, not the historical root copies.
 - If adding a route, update both languages, navigation as needed, the sitemap, and route/output test expectations.
+
+## Admissions content that changes each year
+
+- `admissionYear` in `src/data/site.ts` is the only place the admission year is written. Change it once and every message follows.
+- Subjects in `src/data/streams.ts` follow the school's published timetable. Confirm them with the school before a new session, and change `subjectsYear` with them.
+- The admissions chat reads the class and stream from the WhatsApp message. Keep the words the tests in `tests/streams.test.ts` check, and do not use "संकाय" in a message.
+- Keep `cssTarget` in `astro.config.mjs`. Without it the minifier merges `animation-timeline` into `animation` and the scroll effects stop on the published site only.
 
 ## Tests and evidence
 
