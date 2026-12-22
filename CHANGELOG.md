@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - The Class 9–10 stage and the Class 12 results table lead to the streams
 
 ### Fixed
+- The home page photo no longer looks doubled for the first half second: the depth picture used to fade in over the photo with a slightly tighter framing. It now starts as exactly the same picture and opens from there. Seen on a real iPhone 16 (2026-12-22)
 - Scroll reveals were not running on the published site: the CSS minifier folded `animation-timeline` into the `animation` shorthand, which browsers reject. `cssTarget` in `astro.config.mjs` now keeps them apart (2026-12-22)
 - The WhatsApp number in the footer no longer breaks in the middle on small phones (2026-12-22)
 
