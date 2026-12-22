@@ -56,8 +56,7 @@ html[lang=hi] .amet {--serif:var(--heading-hi)}
 .amet .front-grid .hero-media {order:initial;position:relative;inset:auto;overflow:visible;z-index:auto}
 .amet .front-grid .hero-media::after{display:none}
 /* The cover photograph as a window: scripts/depth-window.ts draws it, the <img> stays underneath. */
-.depth-canvas{position:absolute;inset:0;width:100%;height:100%;animation:window-open .7s ease-out both}
-@keyframes window-open{from{opacity:0}}
+.depth-canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero-prints{display:none}
 .wide-words,.quick-draft{display:none}
 .amet .inside-head,.amet .stage-cover,.amet .album-opening,.amet .admissions-cover {

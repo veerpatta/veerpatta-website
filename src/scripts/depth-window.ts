@@ -21,11 +21,12 @@ uniform sampler2D photo;
 uniform sampler2D nearness;
 uniform vec2 slide;
 uniform float walk;
+uniform float opened;
 varying vec2 at;
 const vec2 door = vec2(0.44, 0.46);
 void main() {
   // A little closer than the plain photograph, so its own edges never come into view.
-  vec2 base = door + (at - door) * 0.955;
+  vec2 base = door + (at - door) * mix(1.0, 0.955, opened);
   vec2 p = base;
   for (int i = 0; i < 5; i++) {
     float near = texture2D(nearness, p).r;
@@ -77,7 +78,7 @@ export async function openDepthWindow(scene: HTMLElement, frame: HTMLElement, im
   };
   texture(0, img, 'photo');
   texture(1, near, 'nearness');
-  const [slide, walk, crop, origin] = ['slide', 'walk', 'crop', 'origin'].map(uniform);
+  const [slide, walk, opened, crop, origin] = ['slide', 'walk', 'opened', 'crop', 'origin'].map(uniform);
 
   const fit = () => {
     const { clientWidth: w, clientHeight: h } = frame;
@@ -94,25 +95,27 @@ export async function openDepthWindow(scene: HTMLElement, frame: HTMLElement, im
     gl.uniform2f(origin, (1 - across) * (px || 0.5), (1 - down) * (py || 0.5));
   };
 
-  // Starts a step to the side and settles, so the depth shows once without anybody touching it.
-  const seen = { x: -1, y: -0.35, z: 0.5 };
-  const wanted = { x: 0, y: 0, z: 0 };
+  // Starts as the plain photograph, so nobody sees two framings at once. It then opens from a step
+  // to the side and settles, which shows the depth once without anybody touching it.
+  const seen = { x: -1, y: -0.35, z: 0.5, open: 0 };
+  const wanted = { x: 0, y: 0, z: 0, open: 1 };
   let visible = true;
   let closed = false;
   let request = 0;
   let before = 0;
   const paint = () => {
-    gl.uniform2f(slide, seen.x * 0.03, seen.y * 0.02);
-    gl.uniform1f(walk, seen.z * 0.2);
+    gl.uniform2f(slide, seen.x * 0.03 * seen.open, seen.y * 0.02 * seen.open);
+    gl.uniform1f(walk, seen.z * 0.2 * seen.open);
+    gl.uniform1f(opened, seen.open);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    scene.style.setProperty('--look-x', seen.x.toFixed(4));
-    scene.style.setProperty('--look-y', seen.y.toFixed(4));
+    scene.style.setProperty('--look-x', (seen.x * seen.open).toFixed(4));
+    scene.style.setProperty('--look-y', (seen.y * seen.open).toFixed(4));
   };
   const step = (now: number) => {
     const ease = 1 - Math.exp(-Math.min(64, now - (before || now - 16)) / 260);
     before = now;
     let moving = 0;
-    for (const axis of ['x', 'y', 'z'] as const) {
+    for (const axis of ['x', 'y', 'z', 'open'] as const) {
       const gap = wanted[axis] - seen[axis];
       seen[axis] += gap * ease;
       moving = Math.max(moving, Math.abs(gap));
