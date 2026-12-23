@@ -1,5 +1,11 @@
 # CLAUDE.md - AI Assistant Guide
 
+> **Read [agents.md](agents.md) first (note of 23 December 2026).** It is the current guide, including the owner's
+> default development workflow. The site is now built with Astro, and much of the text below still describes the old
+> Jekyll site. Where the two differ, agents.md wins.
+
+@agents.md
+
 > **For AI Assistants**: This document provides comprehensive guidance for working on the Shri Veer Patta Senior Secondary School website codebase. Read this before making any changes.
 
 ## Table of Contents
