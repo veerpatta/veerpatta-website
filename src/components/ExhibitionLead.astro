@@ -9,10 +9,10 @@ import { pick, pathFor, admissionWhatsApp, site, type Lang } from '../data/site'
 interface Props { lang: Lang }
 const {lang} = Astro.props;
 const t = (en:string, hi:string) => pick(lang,en,hi);
-const heroId='building-evening-light';
+const heroId='entrance-drive';
 
 // Two small prints beside the main photograph on wide screens. Each opens its scene in the walk below.
-const prints:{id:ViewId;scene:string}[] = [{id:'courtyard-arch-quote',scene:'exhibition'},{id:'amet-campus-wide',scene:'field'}];
+const prints:{id:ViewId;scene:string}[] = [{id:'courtyard-admin-block',scene:'exhibition'},{id:'amet-campus-wide',scene:'field'}];
 const results = [{grade:10, count:29},{grade:12, count:33}];
 const projectUrl = pathFor(lang,'academics')+'#exhibitions';
 ---
@@ -27,14 +27,14 @@ const projectUrl = pathFor(lang,'academics')+'#exhibitions';
   </div>
   <div class="hero-prints">
    {prints.map(({id,scene})=>
-    <a href={'#'+scene}><Photo {id} {lang} sizes="(min-width: 1100px) 170px, 1px" phoneMaxWidth={320}/><span>{id === 'courtyard-arch-quote' ? t('Courtyard · AI scene','आँगन · एआई दृश्य') : viewTitle(id,lang)}</span></a>
+    <a href={'#'+scene}><Photo {id} {lang} sizes="(min-width: 1100px) 170px, 1px" phoneMaxWidth={320}/><span>{viewTitle(id,lang)}</span></a>
    )}
   </div>
   <div class="front-details">
    <p class="hero-lead">{t('English-medium RBSE school in Amet, from Nursery to Class 12. Choose Science, Commerce or Arts in Classes 11–12.','आमेट में नर्सरी से कक्षा 12 तक अंग्रेज़ी माध्यम से पढ़ाई। राजस्थान बोर्ड (RBSE) की कक्षा 11–12 में विज्ञान, वाणिज्य या कला चुनें।')}</p>
    <div class="front-actions">
     <a class="button button-primary" href={pathFor(lang,'admissions')}>{t('Admissions','प्रवेश')} {site.admissionYear} <Arrow/></a>
-    <a class="front-watch" href="#campus-day"><svg width="15" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1l12 7-12 7z"/></svg>{t('Explore campus','परिसर की सैर')}</a>
+    <a class="front-watch" href="#campus-day"><Arrow direction="down"/>{t('Explore campus','परिसर की सैर')}</a>
    </div>
    <div class="front-links">
     <a href="#stages">{t('Find your class','कक्षा चुनें')} <Arrow direction="down"/></a>
@@ -86,14 +86,14 @@ const projectUrl = pathFor(lang,'academics')+'#exhibitions';
   <a class="primary" href={projectUrl}>{t('See the projects','प्रोजेक्ट देखें')} <Arrow/></a>
 </dialog>
 <script>
+ import { conserveData } from '../scripts/connection';
  const moves = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
- // The staged scene gains depth once the page has settled. Data Saver keeps the plain picture.
+ // Only a fine pointer benefits from parallax. Phones and constrained connections keep the still image.
  const cover = document.querySelector<HTMLElement>('#cover');
  const frame = cover?.querySelector<HTMLElement>('.plate-frame');
  const photo = frame?.querySelector('img');
- const saver = (navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData;
- if (cover && frame && photo && moves && !saver) {
+ if (cover && frame && photo && moves && matchMedia('(hover: hover) and (pointer: fine)').matches && !conserveData()) {
    const open = () => import('../scripts/depth-window').then(({openDepthWindow}) => openDepthWindow(cover,frame,photo)).catch(() => undefined);
    const later = () => 'requestIdleCallback' in window ? requestIdleCallback(open,{timeout:1500}) : setTimeout(open,300);
    if (document.readyState === 'complete') later();

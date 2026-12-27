@@ -12,7 +12,7 @@ const chapters=[
   {name:t('Amet','आमेट'),photo:'amet-campus-terrace-clean',id:'morning',lead:t('A walk through','आइए, घूमें'),title:t('Veer Patta.','वीर पत्ता।'),href:'#school-film',action:t('Campus film · 0:36','स्कूल की फ़िल्म · 0:36')},
   {name:t('Arrival','प्रवेश'),photo:'campus-front-clean',id:'arrival',lead:t('Along the','मुख्य भवन'),title:t('front drive.','की ओर।'),href:pathFor(lang,'contact'),action:t('Plan a visit','आने की जानकारी')},
   {name:t('Classes','कक्षाएँ'),photo:'corridor-classrooms',id:'classroom',lead:t('Outside the','कक्षा के'),title:t('classroom.','बाहर।'),href:pathFor(lang,'academics'),action:t('See the class guide','पढ़ाई की जानकारी')},
-  {name:t('Courtyard','आँगन'),photo:'courtyard-arch-quote',id:'exhibition',lead:t('Under the','नीली छत'),title:t('blue canopy.','के नीचे।'),href:pathFor(lang,'academics')+'#exhibitions',action:t('Explore the projects','प्रोजेक्ट देखें')},
+  {name:t('Courtyard','आँगन'),photo:'courtyard-admin-block',id:'exhibition',lead:t('Under the','नीली छत'),title:t('blue canopy.','के नीचे।'),href:pathFor(lang,'academics')+'#exhibitions',action:t('Explore the projects','प्रोजेक्ट देखें')},
   {name:t('Field','मैदान'),photo:'amet-campus-wide',id:'field',lead:t('Across the','खेल के'),title:t('playing field.','मैदान में।'),href:pathFor(lang,'beyond'),action:t('Sport and school life','खेल और स्कूल जीवन')},
   {name:t('Sunset','साँझ'),photo:'campus-new-block-field',id:'evening',lead:t('As the sun','आमेट की'),title:t('goes down.','साँझ।'),href:pathFor(lang,'gallery')+'?category=campus#photos',action:t('All campus photos','परिसर की सारी तस्वीरें')},
 ] as const;
@@ -67,6 +67,7 @@ const chapters=[
   <noscript><a class="still-link" href={pathFor(lang,'gallery')}>{t('Open the school album','विद्यालय का एल्बम खोलें')} <Arrow/></a></noscript>
 </section>
 <script>
+ import { conserveData } from '../scripts/connection';
  const section=document.querySelector<HTMLElement>('[data-campus]');
  if(section){
    const screen=section.querySelector<HTMLElement>('.screen')!;
@@ -77,7 +78,6 @@ const chapters=[
    const shots=Array.from(section.querySelectorAll<HTMLElement>('[data-shot]'));
    const buttons=Array.from(strip.querySelectorAll('button'));
    const calm=matchMedia('(prefers-reduced-motion: reduce)');
-   const saver=(navigator as Navigator&{connection?:{saveData?:boolean}}).connection?.saveData;
    const stay=5600;
    let current=0;
    let turn=0;
@@ -117,7 +117,7 @@ const chapters=[
        from.classList.add('is-leaving');
        setTimeout(()=>{if(mine===turn)settle();},820);
      });
-     if(!saver)shots[(index+1)%shots.length].querySelector('img')!.loading='eager';
+     if(!conserveData() && !matchMedia('(pointer: coarse)').matches) shots[(index+1)%shots.length].querySelector('img')!.loading='eager';
    };
 
    // Pressing a control under the scene brings the scene back into view, with the controls still in reach.
@@ -285,19 +285,25 @@ const chapters=[
    .filmstrip small{display:none}
  }
  @media(max-width:900px) and (orientation:portrait){
-   .screen{min-height:clamp(510px,143vw,820px)}
-   .still picture{height:81%}
-   .still::after{background:linear-gradient(0deg,#091d32 19%,#071b32ed 26%,#081c3466 46%,transparent 60%)}
+
    .cinema-text h2{font-size:min(18vw,117px);line-height:.97}
    :global(html[lang=hi]) .cinema-text h2{font-size:min(13.6vw,86px)}
-   .still{padding-bottom:35px}
-   .scene-image :global(img){object-position:50% 81%}
-   #morning picture img{object-position:50% 61%}
-   #arrival .tag{left:5.5vw;right:auto}
-   #evening picture img{object-position:50% 73%}
+
+ }
+ /* Keep the photo clear of the headings and mobile controls. */
+ @media(max-width:660px), (max-width:900px) and (orientation:portrait){
+   .screen{min-height:0}
+   .still{flex-direction:column;align-items:stretch;padding:0 0 24px}
+   .still::after{display:none}
+   .scene-image{position:relative;inset:auto;z-index:0;height:auto;aspect-ratio:4/3;animation:none}
+   .scene-image :global(picture),.scene-image :global(img){z-index:0}
+   #exhibition .scene-image :global(img){object-position:50% 46%}
+   .cinema-text{padding:1.1rem 5.5vw 0}
+   .cinema-text p{margin:0}
+   .tag{z-index:1;max-width:89%}
+   .walk-bar{margin-top:0}
  }
  @media(max-width:660px){
-   .screen{min-height:clamp(480px,135vw,710px)}
    .cinema-text h2 br{display:none}
    .cinema-text h2 em{margin-inline-start:.05em}
    .cinema-text h2{font-size:clamp(2.32rem,10.6vw,4.4rem);line-height:1.1}

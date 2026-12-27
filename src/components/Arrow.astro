@@ -1,7 +1,9 @@
 ---
-interface Props { direction?: 'right' | 'up-right' | 'down' }
+interface Props { direction?: 'right' | 'up-right' | 'down' | 'left' | 'up' }
 const { direction = 'right' } = Astro.props;
 const paths = {
+  up: 'M10 17V4m-5 5 5-5 5 5',
+  left: 'M17 10H4m5-5-5 5 5 5',
   right: 'M3 10h13m-5-5 5 5-5 5',
   'up-right': 'M4 16 15 5M6 5h9v9',
   down: 'M10 3v13m-5-5 5 5 5-5',

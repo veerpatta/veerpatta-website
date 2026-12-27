@@ -1,5 +1,4 @@
 ---
-import CampusPhoto from './CampusPhoto.astro';
 import Arrow from './Arrow.astro';
 import PupilDots from './PupilDots.astro';
 import SubjectIcon from './SubjectIcon.astro';
@@ -14,6 +13,27 @@ import { pathFor, pick, shareUrl, site, type Lang } from '../data/site';
 interface Props { lang: Lang; place: 'home' | 'class-11' }
 const { lang, place } = Astro.props;
 const t = (en: string, hi: string) => pick(lang, en, hi);
+// Illustrative questions use the timetable's core subjects. These are not school fees or results.
+const examples = {
+  science: {
+    alt:t('White light spreads into a spectrum through a glass prism.','काँच के प्रिज़्म से सफ़ेद प्रकाश कई रंगों में बँटता है।'),
+    caption:t('Physics · Light and colour','भौतिक विज्ञान · प्रकाश और रंग'),
+    question:t('Why does a prism split white light into colours?', 'प्रिज़्म से गुज़रने पर सफ़ेद रोशनी कई रंगों में क्यों बँटती है?'),
+    answer:t('Glass bends different colours by different amounts. Violet bends more than red.','काँच में अलग-अलग रंगों की किरणें अलग-अलग कोण पर मुड़ती हैं। बैंगनी किरण लाल से ज़्यादा मुड़ती है।'),
+  },
+  commerce: {
+    alt:t('A rupee symbol above the ruled pages of a ledger.','बहीखाते के ऊपर रुपये का चिह्न।'),
+    caption:t('Accountancy · Double entry','लेखाशास्त्र · दोहरी प्रविष्टि'),
+    question:t('A shop sells goods for ₹100 in cash. Which accounts change?', 'एक दुकान ने ₹100 का सामान नकद बेचा। किन खातों में क्या लिखेंगे?'),
+    answer:t('Debit the cash account ₹100 and credit the sales account ₹100.','नकद खाते में ₹100 डेबिट और बिक्री खाते में ₹100 क्रेडिट लिखेंगे।'),
+  },
+  arts: {
+    alt:t('A globe marked with lines of latitude and longitude.','ग्लोब पर अक्षांश और देशांतर की रेखाएँ।'),
+    caption:t('Geography · Longitude','भूगोल · देशांतर'),
+    question:t('How much does local solar time change if you travel 15° east?', '15° देशांतर पूर्व की ओर जाने पर स्थानीय सौर समय कितना बदलता है?'),
+    answer:t('Local solar time is an hour ahead. Earth turns 360° in about 24 hours.','स्थानीय सौर समय एक घंटा आगे है। पृथ्वी लगभग 24 घंटे में 360° घूमती है।'),
+  },
+};
 const further = place === 'home'
   ? { href: pathFor(lang, 'admissions/class-11'), label: t('Class 11 admissions', 'कक्षा 11 में प्रवेश') }
   : { href: pathFor(lang, 'academics') + '#results', label: t('RBSE results by stream', 'संकायवार बोर्ड परिणाम') };
@@ -30,7 +50,10 @@ const further = place === 'home'
         <div class="tab-row">{streams.map((stream, n) =>
           <label class={`stream-tab tone-${stream.key}`}>
             <input type="radio" name="stream" value={stream.key} checked={n === 0}/><span>{stream.name[lang]}</span>
-          </label>)}</div>
+          </label>)}
+          {streams.map(stream =>
+            <a class={`stream-jump tone-${stream.key}`} href={'#'+stream.key}><span>{stream.name[lang]}</span></a>)}
+        </div>
       </fieldset>
       {streams.map(stream =>
         <article class={`stream-sheet tone-${stream.key}`} id={stream.key} data-stream={stream.key} aria-labelledby={`${stream.key}-title`}>
@@ -58,7 +81,16 @@ const further = place === 'home'
               </fieldset>
             </div>
             <div class="sheet-paths">
-              {place === 'class-11' && stream.key === 'science' && <CampusPhoto id="science-lab" {lang}/>}
+              <figure class="stream-example">
+                <img src={'/subjects/'+stream.key+'.svg'} width="240" height="200" loading="lazy" alt={examples[stream.key].alt} />
+                <figcaption>
+                  <strong>{examples[stream.key].caption}</strong>
+                  <details>
+                    <summary>{examples[stream.key].question}</summary>
+                    <p>{examples[stream.key].answer}</p>
+                  </details>
+                </figcaption>
+              </figure>
               <h4>{t('Where it can lead', 'आगे के रास्ते')}</h4>
               <ul>
                 {stream.choice.map((choice, n) => <li class={`lead for-${n}`}>{choice.paths[lang]}</li>)}
@@ -89,15 +121,47 @@ const further = place === 'home'
   const radios = Array.from(section.querySelectorAll<HTMLInputElement>('input[name=stream]'));
 
   // A link such as /admissions/class-11/#arts opens that stream.
-  const openFromAddress = () => {
+  const arrive = () => {
     const radio = radios.find(item => item.value === location.hash.slice(1));
-    if (!radio || radio.checked) return Boolean(radio);
+    if (!radio) return;
     radio.checked = true;
-    return true;
+    // The heading and legend alone can fill a phone at large text sizes.
+    // Land on the choice itself, inside the document's sticky-bar padding.
+    radio.focus({ preventScroll: true });
+    radio.scrollIntoView({ block: 'start' });
   };
-  const arrive = () => { if (openFromAddress()) section.scrollIntoView(); };
+  section.querySelector('.stream-desk')!.setAttribute('data-connected', '');
   arrive();
+  // Native fragment scrolling on a new page runs after the module, sometimes
+  // before fonts and ResizeObserver have set the height of the sticky header.
+  const initial = radios.find(radio => '#' + radio.value === location.hash);
+  if (initial) {
+    const pending = new AbortController();
+    const cancel = () => pending.abort();
+    for (const type of ['pointerdown', 'keydown', 'wheel']) {
+      addEventListener(type, cancel, { once: true, passive: true, signal: pending.signal });
+    }
+    addEventListener('pageshow', () => {
+      document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (!pending.signal.aborted && location.hash === '#' + initial.value &&
+            (document.activeElement === document.body || document.activeElement === initial)) {
+          initial.focus({ preventScroll: true });
+          initial.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+        cancel();
+      })));
+    }, { once: true });
+  }
   addEventListener('hashchange', event => { if (event.isTrusted) arrive(); });
+  // Choosing the same illustration again does not fire a hashchange event.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.subject-cards a[href^="#"]')) {
+    link.addEventListener('click', event => {
+      if (link.hash !== location.hash || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      arrive();
+    });
+  }
   for (const radio of radios) radio.addEventListener('change', () => {
     history.replaceState(history.state, '', '#' + radio.value);
     // The language link follows the address, so the other language opens on the same stream.
@@ -108,9 +172,12 @@ const further = place === 'home'
 </script>
 
 <style>
-  .sheet-paths :global(.campus-plate) { max-width:21rem; margin-bottom:1.35rem; }
-  .sheet-paths :global(.campus-plate .plate-frame){aspect-ratio:4/3;}
-  .sheet-paths :global(.campus-plate img){object-position:50% 59% !important;}
+  .stream-example { display:grid; grid-template-columns:min(30%,7rem) minmax(0,1fr); gap:.9rem; align-items:start; margin:0 0 1.5rem; }
+  .stream-example img { width:100%; height:auto; border-radius:.45rem; }
+  .stream-example figcaption { color:var(--navy); line-height:1.5; overflow-wrap:anywhere; }
+  .stream-example summary { min-height:44px; cursor:pointer; padding:.35rem 0; text-decoration:underline; text-underline-offset:.18em; }
+  .stream-example p { margin:.45rem 0 0; }
+  @container phone (max-width: 14rem) { .stream-example { grid-template-columns:1fr; } .stream-example img { width:42%; } }
   .streams { padding-block: clamp(2.6rem, 6vw, 5.6rem); background: var(--cream); }
   .streams h2 { color: var(--navy); }
   .tone-science { --tone: #0b5f66; --tint: #e3efee; }
@@ -123,9 +190,13 @@ const further = place === 'home'
   .stream-tabs legend { margin-bottom: 1.1rem; max-width: 60ch; color: var(--muted); }
   .tab-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; align-items: end; max-width: 620px; }
   .stream-tab { position: relative; }
-  .stream-tab span { display: grid; place-items: center; min-height: 50px; padding: .5rem .35rem; border-radius: 9px 9px 0 0; background: #fffdf8; color: var(--tone); box-shadow: inset 0 4px 0 var(--tone);
+  .stream-jump { display: none; }
+  .stream-tab span, .stream-jump span { display: grid; place-items: center; min-height: 50px; padding: .5rem .35rem; border-radius: 9px 9px 0 0; background: #fffdf8; color: var(--tone); box-shadow: inset 0 4px 0 var(--tone);
     font-weight: 700; line-height: 1.25; text-align: center; transition: background .2s, color .2s; }
   .stream-tab:hover span { background: var(--tint); }
+  .stream-desk:has(#science:target) a[href="#science"] span,
+  .stream-desk:has(#commerce:target) a[href="#commerce"] span,
+  .stream-desk:has(#arts:target) a[href="#arts"] span,
   .stream-tab input:checked + span { min-height: 58px; background: var(--tone); color: #fff; }
   .stream-tab input:focus-visible + span, .pair-card input:focus-visible + span { outline: 3px solid #0c3446; outline-offset: 2px; }
 
@@ -174,6 +245,12 @@ const further = place === 'home'
     .stream-desk:has(input[value='arts']:checked) .stream-sheet:not([data-stream='arts']),
     .stream-sheet:has(.pair-0 input:checked) .for-1,
     .stream-sheet:has(.pair-1 input:checked) .for-0 { display: none; }
+
+    /* A fragment cannot check a radio without script. Keep links usable even if the module fails. */
+    .stream-desk:not([data-connected]):has(> .stream-sheet:target) .stream-tab,
+    .stream-desk:not([data-connected]):has(> .stream-sheet:target) > .stream-sheet:not(:target) { display: none; }
+    .stream-desk:not([data-connected]):has(> .stream-sheet:target) .stream-jump,
+    .stream-desk:not([data-connected]):has(> .stream-sheet:target) > .stream-sheet:target { display: block; }
   }
   @supports not selector(:has(*)) {
     .tab-row { display: none; }
@@ -182,10 +259,19 @@ const further = place === 'home'
   @media (min-width: 900px) {
     .sheet-body { grid-template-columns: 1.1fr 1fr; }
     .streams-notes { grid-template-columns: 1fr 1fr; }
-    .stream-tab span { font-size: 1.06rem; }
+    .stream-tab span, .stream-jump span { font-size: 1.06rem; }
   }
   @media (max-width: 380px) {
     .pair-card span { gap: .5rem; padding-inline: .6rem; font-size: .93rem; }
+  }
+  @container phone (width < 19rem) {
+    .pair > div { grid-template-columns: minmax(0, 1fr); }
+    .pair-card span { padding: .4rem; gap: .35rem; }
+    .sheet-body, .sheet-head { padding-inline: .5rem; }
+    .sheet-result { flex-wrap: wrap; }
+  }
+  @container phone (width < 11rem) {
+    .pair-card span { flex-direction: column; text-align: center; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .stream-sheet { animation: sheet-in .42s cubic-bezier(.2, .7, .2, 1); }

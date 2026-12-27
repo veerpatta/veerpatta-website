@@ -16,7 +16,7 @@ const labels: Record<GalleryCategory, string> = {
   campus: t('Campus', 'परिसर'),
   academic: t('Learning', 'पढ़ाई'),
   sports: t('Sport', 'खेल'),
-  cultural: t('Arts & stage', 'कला और मंच'),
+  cultural: t('Dance', 'नृत्य'),
   ncc: t('NCC', 'एनसीसी'),
 };
 const albumIds = [...campusIds,...galleryIds.filter(id=>!isCampus(id))];
@@ -29,14 +29,14 @@ const albumIds = [...campusIds,...galleryIds.filter(id=>!isCampus(id))];
         <a href={pathFor(lang)}>{t('Home', 'मुखपृष्ठ')}</a><span aria-hidden="true">/</span><span aria-current="page">{t('School album', 'विद्यालय का एल्बम')}</span>
       </nav>
       <h1>{t('Amet, through our lens','हमारी नज़र से आमेट')}</h1>
-      <p>{t('Walk from the main gate to the courtyard and playing field in 24 views. Then open the school archive for classroom projects, Sports Day, NCC and performances.', '24 तस्वीरों में मुख्य फाटक से आँगन और खेल के मैदान तक चलिए। फिर स्कूल के संग्रह में कक्षा के प्रोजेक्ट, खेल दिवस, एनसीसी और मंच की झलकियाँ देखिए।')}</p>
+      <p>{t('Walk from the main gate to the courtyard and playing field in 22 views. Then open the school archive for classroom projects, Sports Day, NCC and dance.', '22 तस्वीरों में मुख्य फाटक से आँगन और खेल के मैदान तक चलिए। फिर स्कूल के संग्रह में कक्षा के प्रोजेक्ट, खेल दिवस, एनसीसी और नृत्य की झलकियाँ देखिए।')}</p>
       <div class="album-shortcuts">
         <a class="button button-primary" href="#photos">{t('Browse photographs', 'तस्वीरें देखें')} <span aria-hidden="true"><Arrow direction="down" /></span></a>
         <a href={pathFor(lang,"gallery")+"?category=campus#photos"} class="album-film-link">{t('Campus only', 'सिर्फ़ परिसर')} <span aria-hidden="true"><Arrow direction="down" /></span></a>
         <a href="#videos" class="album-film-link">{t('Watch the short films', 'छोटी फ़िल्में देखें')} <span aria-hidden="true"><Arrow direction="down" /></span></a>
       </div>
     </div>
-    <CampusPhoto {lang} id="paved-courtyard" eager/>
+    <CampusPhoto {lang} id="courtyard-through-arch" eager/>
   </div>
 </header>
 
@@ -45,7 +45,7 @@ const albumIds = [...campusIds,...galleryIds.filter(id=>!isCampus(id))];
     <header class="album-section-head">
       <div>
         <h2 id="album-photos">{t('Browse the album', 'एल्बम देखें')}</h2>
-        <p>{t('The photos have been adjusted for light and colour. Captions mark AI-staged activities, pupils and the basketball net. Open a photo for the full view.', 'तस्वीरों में रोशनी और रंग सुधारे गए हैं। एआई से बनाए गए दृश्य, विद्यार्थी और बास्केटबॉल का जाल कैप्शन में बताए गए हैं। पूरी तस्वीर देखने के लिए उसे खोलें।')}</p>
+        <p>{t('Some photographs have been retouched. Open a photo for the full view.', 'कुछ तस्वीरों का संपादन किया गया है। पूरी तस्वीर देखने के लिए उसे खोलें।')}</p>
       </div>
       <p class="album-count" data-gallery-count aria-live="polite" aria-atomic="true">{galleryIds.length} {t('photographs', 'तस्वीरें')}</p>
     </header>

@@ -48,3 +48,23 @@ test('no-script visitors still arrive on the English homepage', async ({ browser
     await context.close();
   }
 });
+
+for (const reducedMotion of ['reduce', 'no-preference'] as const) {
+  test(`home language switches and departure leave no rejected transitions (${reducedMotion})`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/', { waitUntil: 'commit' });
+    await expect(page).toHaveURL(/\/en\/$/);
+    for (const lang of ['hi', 'en']) {
+      await page.locator('.site-header .language-link').tap();
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator('.hero-media .plate-frame img')).toBeVisible();
+    }
+    await page.locator('.front-links a[href="#stages"]').tap();
+    await page.locator('#stages .stage-link').last().tap();
+    await expect(page.locator('.subject-cards img').first()).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    expect(errors).toEqual([]);
+  });
+}

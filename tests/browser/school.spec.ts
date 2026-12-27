@@ -65,13 +65,14 @@ test('high-density phones load the smaller homepage photographs', async ({ brows
   const stageSources = await page.locator('.stage-image img').evaluateAll(images => images.map(image => image.getAttribute('src')));
   expect(stageSources).toHaveLength(4);
   expect(new Set(stageSources).size).toBe(4);
-  for (const thumbnail of await page.locator('.stage-image img').all()) {
+  await expect(page.locator('.stage-image .senior-mark')).toHaveAttribute('src','/subjects/senior.svg');
+  for (const thumbnail of await page.locator('.stage-image picture img').all()) {
     await thumbnail.scrollIntoViewIfNeeded();
     await expect.poll(() => thumbnail.evaluate((img: HTMLImageElement) => img.currentSrc ? new URL(img.currentSrc).pathname : '')).toMatch(/-(?:288|320)\.(?:avif|webp)$/);
   }
   await expect(page.locator('#cover .hero-media img')).toHaveAttribute('fetchpriority', 'high');
   const photos = [
-    { selector: '#cover .hero-media img', file: /building-evening-light-(640|800)\.(?:avif|webp)$/ },
+    { selector: '#cover .hero-media img', file: /entrance-drive-(640|800)\.(?:avif|webp)$/ },
     { selector: '#morning img', file: /amet-campus-terrace-clean-(640|800)\.(?:avif|webp)$/ },
     { selector: '#school-film [data-video-src] img', file: /campus-front-clean-(480|640)\.(?:avif|webp)$/ },
   ];
@@ -82,3 +83,35 @@ test('high-density phones load the smaller homepage photographs', async ({ brows
   }
   await context.close();
 });
+
+for (const lang of ['en', 'hi']) {
+ test(lang + ' enlarged text keeps menu, admissions and holiday visit guidance reachable', async ({page}) => {
+  await page.setViewportSize({width:320,height:640});
+  await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+   document.documentElement.style.fontSize = '200%';
+  }));
+  await page.goto('/' + lang + '/');
+  const fits = async () => {
+   await page.evaluate(() => document.fonts.ready);
+   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+   for (const link of await page.locator('.mobile-contact > a').all()) {
+    await expect(link).toBeInViewport({ratio:0.99});
+    expect(await link.evaluate(a => a.scrollWidth <= a.clientWidth + 1)).toBe(true);
+   }
+  };
+  await fits();
+  const menu = page.locator('.mobile-menu summary');
+  await expect(menu).toBeInViewport({ratio:0.99});
+  await menu.click();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
+  await page.locator('.front-actions a').first().click();
+  await expect(page.locator('.wa-copy')).toContainText(lang === 'hi' ? 'छुट्टियों' : 'holidays');
+  await fits();
+  await page.locator('.admissions-visit a').click();
+  await expect(page.locator('#visit')).toContainText(lang === 'hi' ? 'छुट्टी' : 'holiday');
+  await fits();
+  await page.setViewportSize({width:640,height:640});
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(640);
+ });
+}

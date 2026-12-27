@@ -8,7 +8,7 @@ interface Props {
   modern?: boolean; art?: Art; phoneMaxWidth?: number;
 }
 
-const { id, lang, eager = false, sizes = '(min-width: 1000px) 50vw, 100vw', class: className, art, phoneMaxWidth = 800 } = Astro.props;
+const { id, lang, eager = false, sizes = '(min-width: 1000px) 50vw, 100vw', class: className, art, phoneMaxWidth = 640 } = Astro.props;
 const photo = photos[id];
 if (!photo) throw new Error(`Unknown public photograph: ${id}`);
 const wide = art && photos[art.id];

@@ -114,10 +114,16 @@ const streamResults = ['arts', 'commerce', 'science'].map(key => streams.find(st
           <p class="inside-label">{stage.label[lang]}</p>
           <div>
             <h3>{stage.title[lang]}</h3>
+            {stage.id === 'senior-secondary' && <nav class="senior-choices" aria-label={t('Explore Class 11 subjects','कक्षा 11 के विषय देखें')}>
+              {streams.map(stream => <a href={pathFor(lang,'admissions/class-11') + '#' + stream.key}>
+                <img src={'/subjects/'+stream.key+'.svg'} width="240" height="200" loading="lazy" alt=""/>
+                <span>{stream.name[lang]}</span>
+              </a>)}
+            </nav>}
             <p>{stage.text[lang]}</p>
             {stage.id === 'middle' && <p>{t('Try this on a visit to the basketball court. Find a corner where two painted lines meet at a right angle. Where is the matching corner across the court?', 'विद्यालय आएँ तो बास्केटबॉल कोर्ट पर देखें। वह कोना खोजें जहाँ दो रेखाएँ मिलकर समकोण बनाती हैं। कोर्ट की दूसरी ओर ऐसा ही कोना कहाँ है?')}</p>}
             {stage.id === 'early-years' && <a class="inside-link" href={pathFor(lang, 'admissions/pre-primary')}>{t('Nursery & KG admissions', 'नर्सरी और केजी में प्रवेश')}<span aria-hidden="true"><Arrow/></span></a>}
-            {stage.id === 'primary' && <a class="inside-link" href="#elga">{t('How ELGA groups work', 'ELGA के समूह कैसे बनते हैं')}<span aria-hidden="true">↑</span></a>}
+            {stage.id === 'primary' && <a class="inside-link" href="#elga">{t('How ELGA groups work', 'ELGA के समूह कैसे बनते हैं')}<span aria-hidden="true"><Arrow direction="up"/></span></a>}
             {['primary', 'middle', 'secondary'].includes(stage.id) && <a class="inside-link stage-enquiry" href={pathFor(lang, 'admissions') + '#' + stage.id + '-classes'}>{t('Enquire for', 'प्रवेश की जानकारी लें')}{' · '}{stage.label[lang]}<Arrow/></a>}
             {stage.id === 'secondary' && <a class="inside-link" href={pathFor(lang, 'admissions/class-11') + '#streams'}>{t('What you can take after Class 10', 'दसवीं के बाद कौन-से विषय')}<span aria-hidden="true"><Arrow/></span></a>}
             {stage.id === 'senior-secondary' && <a class="inside-link" href={pathFor(lang, 'admissions/class-11') + '#streams'}>{t('See the subjects in each stream', 'हर संकाय के विषय देखें')}<span aria-hidden="true"><Arrow/></span></a>}

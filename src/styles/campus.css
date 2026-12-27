@@ -97,6 +97,7 @@ html[lang=hi] .amet {--serif:var(--heading-hi)}
 .amet .photo-dialog img{max-height:65dvh}
 .photo-steps:not([hidden]){display:flex;justify-content:center;align-items:center;gap:20px;padding-bottom:1rem}
 .photo-steps button {width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffffad;background:#fff1;color:white;font-size:1.35rem;cursor:pointer}
+.photo-steps .link-arrow{width:22px;height:22px}
 .photo-steps button:hover{background:#fff;color:#123748}
 .photo-steps button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .photo-steps span{font-variant-numeric:tabular-nums;font-size:.86rem}
@@ -139,9 +140,11 @@ html[lang=hi] .amet .campus-plate figcaption{font-size:.83rem}
 @media(min-width:600px){
  .amet .mobile-contact{display:block;position:fixed;inset:auto clamp(16px,2vw,32px) clamp(16px,2vw,28px) auto;padding:0;border:0;background:none;box-shadow:none}
  .amet .mobile-contact>a{display:none}
- .amet .mobile-contact>a.mobile-whatsapp{position:relative;display:flex;gap:.6rem;min-height:52px;padding:0 1.3rem 0 1.1rem;border-radius:26px;font-size:.93rem;box-shadow:0 0 0 2px #ffffffd9,0 10px 28px #0626304d}
+ .amet .mobile-contact>a.mobile-whatsapp{position:relative;display:flex;gap:0;min-height:52px;padding:0 14px;border-radius:26px;font-size:.93rem;box-shadow:0 0 0 2px #ffffffd9,0 10px 28px #0626304d}
  .amet .mobile-contact>a.mobile-whatsapp:hover{background:#054a42}
  .amet .mobile-contact>a.mobile-whatsapp:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+ /* Without scroll animations the compact control stays inside the reserved margin. */
+ .mobile-whatsapp>span:first-of-type{display:none}
  .mobile-whatsapp>svg{width:24px;height:24px;flex:none}
  .wide-words{display:inline}
  .quick-draft{display:block;position:absolute;right:0;bottom:calc(100% + 12px);width:max-content;max-width:290px;padding:.7rem .95rem;border-radius:14px 14px 3px 14px;background:#e2f6d8;color:#12313d;font:500 .92rem/1.5 var(--sans);box-shadow:0 8px 26px #06263038;opacity:0;visibility:hidden;translate:0 6px;transition:opacity .2s,translate .2s,visibility .2s}
@@ -168,8 +171,8 @@ html[lang=hi] .amet .campus-plate figcaption{font-size:.83rem}
  /* The corner button waits as an icon at the top of a page and opens into words on the way down. */
  @media(min-width:600px){
   @supports (animation-timeline:scroll()){
-   .amet .mobile-contact>a.mobile-whatsapp{animation:button-opens linear both;animation-timeline:scroll(root);animation-range:40px 240px}
-   .mobile-whatsapp>span:first-of-type{overflow:hidden;white-space:nowrap;animation:words-open linear both;animation-timeline:scroll(root);animation-range:40px 240px}
+   .amet:not([data-page=news]) .mobile-contact>a.mobile-whatsapp{gap:.6rem;padding-inline:1.1rem 1.3rem;animation:button-opens linear both;animation-timeline:scroll(root);animation-range:40px 240px}
+   .amet:not([data-page=news]) .mobile-whatsapp>span:first-of-type{display:block;overflow:hidden;white-space:nowrap;animation:words-open linear both;animation-timeline:scroll(root);animation-range:40px 240px}
    @keyframes button-opens{from{padding-inline:14px}}
    @keyframes words-open{from{max-width:0;margin-left:-.6rem;opacity:0}to{max-width:260px}}
   }
@@ -182,32 +185,88 @@ html[lang=hi] .amet .campus-plate figcaption{font-size:.83rem}
  .plate-frame img{transition:transform .7s cubic-bezier(.2,.75,.3,1)}
  .plate-frame:hover img{transform:scale(1.035)}
  .front-title,.front-details,.campus-plate{animation:arrive .48s cubic-bezier(.2,.7,.2,1) both}
- /* Where the window cannot be drawn, scrolling still steps a little closer. */
+ /* Keep the fallback photograph still, even while the depth script loads. */
  @supports (animation-timeline:scroll()){
-  .front-cover .plate-frame:not(.is-deep) picture{animation:step-closer linear both;animation-timeline:scroll(root);animation-range:0 85vh}
-  .hero-prints a{animation:print-drift linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+   .hero-prints a{animation:print-drift linear both;animation-timeline:scroll(root);animation-range:0 90vh}
   .hero-prints a:nth-child(2){--rise:-74px}
-  @keyframes step-closer{to{transform:scale(1.13)}}
   @keyframes print-drift{to{transform:translateY(var(--rise,-34px))}}
  }
  @keyframes arrive{from{transform:translateY(9px)}to{transform:translateY(0)}}
 }
 @media(max-width:769px){.amet .inside-head .campus-plate{grid-row:2}}
 
-/* Keep the name board and the pupils' feet in the frame, including during the depth effect. */
+/* Keep the sign and steps in the same place when desktop parallax starts. */
 .amet .front-cover .front-grid .plate-frame {aspect-ratio:4/3}
-.amet .inside-head [data-campus-view="sports-day-house-flags"] .plate-frame,
-.amet .inside-head [data-campus-view="slc-hands-on-maths"] .plate-frame {aspect-ratio:16/9}
+.amet .inside-head [data-campus-view="junior-track-games-2025"] .plate-frame,
+.amet .inside-head [data-campus-view="angle-wheel-demonstration"] .plate-frame {aspect-ratio:16/9}
 
-.amet .inside-head [data-campus-view="courtyard-arch-quote"] .plate-frame {aspect-ratio:1}
-.amet .inside-head [data-campus-view="courtyard-arch-quote"] img {object-position:center bottom}
 .amet .front-cover .plate-frame picture {animation:none}
 .amet .front-cover .plate-frame:hover img {transform:none}
-.amet .sports-visuals .court-photo img {aspect-ratio:3/4; height:auto; object-fit:contain}
-.amet .sports-visuals .court-photo {max-width:26rem;justify-self:center}
 
 /* Keep project work and the entire line of runners visible. */
 .amet .inside-project-stories .inside-figure img,
 .amet .inside-life-pair .inside-figure img,
 .amet .inside-ncc .inside-figure img {aspect-ratio:auto}
-.amet .stage-image img[src*="classroom-participation"] {object-position:50% 18% !important}
+/* Keep the menu and all three contact actions reachable with enlarged text. */
+@media screen and (max-width: 599px) {
+  body.amet { container: phone / inline-size }
+  @container phone (width < 19rem) {
+    .header-inner { flex-wrap: wrap; row-gap: 0 }
+    .header-inner .brand { width: 100% }
+    .site-header, main, .visit-banner, .site-footer, .mobile-contact { overflow-wrap: anywhere }
+    .amet .visit-banner .button { white-space: normal; max-width: 100% }
+    .amet .wa-layout { grid-template-columns: minmax(0, 1fr) }
+    .amet .wa-card { padding: 12px }
+    .amet .wa-card bdi { white-space: normal }
+    .amet .report .report-row { display: flex; flex-direction: column }
+    .amet .mobile-contact { grid-template-columns: 1.1fr 1fr }
+    .mobile-contact > a { text-align: center }
+    .mobile-contact > a > svg { display: none }
+    .mobile-contact .mobile-admission { grid-column: 1 / -1 }
+    .site-footer { padding-bottom: calc(var(--bar-bottom, 120px) + 16px) }
+    .amet .footer-main { grid-template-columns: minmax(0, 1fr) }
+    .amet .inside-policy .inside-link[href^="tel:"] { flex-direction: column; align-items: flex-start; gap: .2rem; max-width: 100% }
+    .amet .inside-policy .inside-link[href^="tel:"] span { white-space: normal }
+  }
+}
+@media screen and (min-width: 600px) and (max-width: 1199px) {
+  .header-inner .brand { flex-shrink: 1; overflow-wrap: anywhere }
+  .amet .inside-contact .inside-contact__number { max-width: 100%; white-space: normal; overflow-wrap: anywhere }
+}
+
+/* Scroll targets must clear the bars even when a parent enlarges the text. */
+html { scroll-padding-top: calc(var(--bar-top, 80px) + 8px); scroll-padding-bottom: calc(var(--bar-bottom, 56px) + 16px) }
+.site-header .brand, .site-header .mobile-menu summary { min-height: 44px; min-width: 44px }
+.site-header .mobile-menu nav {
+  /* The absolutely positioned menu starts at the bottom of .header-inner. */
+  max-height: calc(100dvh - 100% - 2px - env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+}
+@media screen and (max-width: 599px) {
+  .amet .header-inner { gap: 0 8px }
+  .amet .front-grid { padding-block: 1rem 1.25rem; gap: .8rem }
+  .amet .place-mark { margin-bottom: .6rem }
+  .amet .front-actions { margin-top: .9rem }
+  .amet .front-links { margin-top: .45rem }
+  .amet .mobile-contact > a { font-size: .84rem }
+  .amet :is(a.location-line, .film-scenes summary, .pg-panel a, .footer-bottom a, .footer-brand .brand),
+  .amet .footer-main > div:not(.footer-brand) > a { min-height: 44px }
+  .amet .footer-bottom a { display: inline-flex; align-items: center; min-width: 44px }
+  .amet .film-scenes summary { padding-block: .75rem }
+  .amet :is(.inside-breadcrumb,.album-crumb,.stage-crumb,.admissions-crumb) a {
+    display: inline-flex; align-items: center; min-height: 44px; min-width: 44px;
+  }
+}
+@media screen and (min-width: 600px) {
+  .site-header { container: masthead / inline-size }
+  @container masthead (width < 24rem) {
+    .header-inner { flex-wrap: wrap; row-gap: 0 }
+    .header-inner .brand { width: 100% }
+  }
+  /* Use the existing menu if the full row would be wider than the viewport. */
+  @container masthead (width < 70rem) {
+    .header-inner .desktop-nav { display: none }
+    .header-inner .mobile-menu { display: block }
+    .header-inner .header-actions { margin-left: auto }
+  }
+}

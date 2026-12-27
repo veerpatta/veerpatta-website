@@ -7,7 +7,7 @@ for (const lang of ['hi', 'en']) {
     await expect(page.locator('#cover .hero-media img')).toHaveAttribute('alt', /\S/);
     const original = page.locator('#cover [data-photo-open]');
     await original.click();
-    await expect(page.locator('#photo-dialog img')).toHaveAttribute('src', /building-evening-light-/);
+    await expect(page.locator('#photo-dialog img')).toHaveAttribute('src', /entrance-drive-/);
     await page.keyboard.press('Escape');
     await expect(original).toBeFocused();
     const opener = page.locator('[data-angle-open]');

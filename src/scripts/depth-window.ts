@@ -29,7 +29,8 @@ void main() {
   vec2 base = door + (at - door) * mix(1.0, 0.985, opened);
   vec2 p = base;
   for (int i = 0; i < 5; i++) {
-    float near = texture2D(nearness, p).r;
+    // The 1200 × 630 pupil-free frame is the centred crop of the 4:3 entrance view.
+    float near = texture2D(nearness, vec2(p.x, 0.15 + 0.7 * p.y)).r;
     p = base + (near - 0.3) * slide - (base - door) * walk * (0.35 + near);
   }
   gl_FragColor = vec4(texture2D(photo, clamp(p, 0.001, 0.999)).rgb, 1.0);

@@ -10,7 +10,7 @@ test('Astro bilingual build preserves routes and does not publish tooling',()=>{
   const html=fs.readFileSync(route,'utf8');
   assert.match(html,/name="generator" content="Astro/);
   assert.match(html,new RegExp(`<html[^>]*lang="${lang}"`));
-  assert.match(html,/name="site-release" content="amet-explorers-20261222"/);
+  assert.match(html,/name="site-release" content="amet-house-colours-20261227"/);
  }
  for(const path of ['worker.js','wrangler.jsonc','src','scripts','tests','package.json','docs','agents.md']) assert.equal(fs.existsSync(new URL('_site/'+path,root)),false,path+' must not publish');
 });
@@ -97,16 +97,24 @@ test('the Amet campus connects two distinct school records in both languages', (
 });
 
 test('all 30 pages share current JPEGs, without legacy campus art, posters or the former film',()=>{
- const collection = JSON.parse(fs.readFileSync(new URL('scripts/campus-photos-2026-12-20.json',root),'utf8'));
- const latest = new Set(Object.keys({...collection.replace,...collection.add}));
+ const previews = new Set(['entrance-drive','amet-campus-terrace-clean','angle-wheel-demonstration',
+  'campus-front-clean','first-school-room-archive','streams-11-12','race-lanes','computer-lab-wide',
+  'campus-approach','courtyard-through-arch','courtyard-admin-block']);
  const documents = fs.readdirSync(new URL('_site/',root),{recursive:true}).filter(path=>path.endsWith('.html'));
  assert.equal(documents.length,30);
  for (const file of documents) {
   const html = fs.readFileSync(new URL('_site/'+file,root),'utf8');
-  const share = html.match(/<meta property="og:image" content="https:\/\/vpps\.co\.in\/campus\/(.+?)-20261227b\.jpg"/)?.[1];
-  assert.ok(latest.has(share),file+' must have a new campus preview');
-  assert.ok(html.includes('name="twitter:image" content="https://vpps.co.in/campus/'+share+'-20261227b.jpg"'),file);
+  const share = html.match(/<meta property="og:image" content="https:\/\/vpps\.co\.in\/campus\/(.+?)-guide-v1\.jpg"/)?.[1];
+  assert.ok(previews.has(share),file+' must have a reviewed preview');
+  assert.ok(fs.existsSync(new URL('_site/campus/'+share+'-guide-v1.jpg',root)));
+  assert.doesNotMatch(html,/\/photos\/(?:building-evening-light|basketball-court-colour|courtyard-arch-quote|science-lab|classroom-benches)-/);
+  if (file.includes('admissions/class-11/')) {
+    assert.equal(share,'streams-11-12');
+    for(const stream of ['science','commerce','arts'])assert.ok(html.includes('/subjects/'+stream+'.svg'));
+    assert.doesNotMatch(html,/greenhouse-exhibition-group|subjects\.webp|classroom-participation/);
+  }
+  assert.ok(html.includes('name="twitter:image" content="https://vpps.co.in/campus/'+share+'-guide-v1.jpg"'),file);
   assert.doesNotMatch(html,/\/media\/story\/|\/photos\/ai-|school-overview-540|campus-spaces-poster|basketball-court-wide|campus-main-steps|building-palm-clean/i,file);
-  if (file!=='index.html') assert.match(html,/data-campus-view="/,file);
+  if (file!=='index.html' && !file.includes('admissions/class-11/')) assert.match(html,/data-campus-view="/,file);
  }
 });

@@ -16,7 +16,7 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
         <strong>{t(site.fullName, 'श्री वीर पत्ता सीनियर सेकेंडरी स्कूल')}</strong>
         <span>{t('Opposite Mela Ground, Amet–Kelwa Road', 'मेला ग्राउंड के सामने, आमेट–केलवा रोड')}</span>
         <span>{t('Amet, Rajsamand, Rajasthan 313332', 'आमेट, राजसमंद, राजस्थान 313332')}</span>
-        <span>{t('Open ', 'खुला: ')}{pick(lang, site.hours.en, site.hours.hi)}</span>
+        <span>{t('Regular hours: ', 'सामान्य समय: ')}{pick(lang, site.hours.en, site.hours.hi)}</span>
         <a href={'tel:' + site.phone}>{site.phoneDisplay}</a>
       </address>
       <a class="button button-primary inside-primary" href={site.maps} target="_blank" rel="noopener noreferrer">
@@ -24,7 +24,7 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
       </a>
       <div class="visit-guide__note">
         <h3>{t('Before setting out', 'आने से पहले')}</h3>
-        <p>{t('Call to confirm a day and time. Mention the class you are considering so the office can direct you to the right person. If your family needs a step-free entrance, ask which way to come in.', 'फ़ोन करके दिन और समय पक्का कर लें। जिस कक्षा के बारे में जानना है, वह बताएँ ताकि कार्यालय सही व्यक्ति से आपकी बात करा सके। बिना सीढ़ियों वाला रास्ता चाहिए तो प्रवेश द्वार के बारे में भी पूछ लें।')}</p>
+        <p>{t('Call to confirm a day and time. For a holiday visit, check whether the office will be open. Mention the class you are considering so the office can direct you to the right person. If your family needs a step-free entrance, ask which way to come in.', 'फ़ोन करके दिन और समय पक्का कर लें। छुट्टी के दिन आने से पहले पूछ लें कि कार्यालय खुला रहेगा या नहीं। जिस कक्षा के बारे में जानना है, वह बताएँ ताकि कार्यालय सही व्यक्ति से आपकी बात करा सके। बिना सीढ़ियों वाला रास्ता चाहिए तो प्रवेश द्वार के बारे में भी पूछ लें।')}</p>
         <a class="inside-link" href={pathFor(lang, 'gallery') + '?category=campus#photos'}>
           {t('See the campus in photographs', 'तस्वीरों में परिसर देखें')}<span aria-hidden="true"><Arrow/></span>
         </a>

@@ -63,4 +63,8 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
   .scene-time { font-variant-numeric:tabular-nums; }
   .film-error { margin-top:.5rem; }
   .film-error a { text-decoration:underline; }
+  @container phone (width < 19rem) {
+    .film-play { left: 12px; transform: translateY(-50%); width: 56px; }
+    .film-length { right: 8px; bottom: 8px; padding-inline: .3rem; }
+  }
 </style>

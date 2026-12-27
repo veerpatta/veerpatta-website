@@ -4,7 +4,6 @@ import Arrow from './Arrow.astro';
 import { admissionClassGroups } from '../data/admission-classes';
 import { admissionWhatsApp, pathFor, pick, site, type Lang } from '../data/site';
 import AdmissionClassLink from './AdmissionClassLink.astro';
-import Photo from './Photo.astro';
 import { streams } from '../data/streams';
 import StreamExplorer from './StreamExplorer.astro';
 import WhatsAppEnquiry from './WhatsAppEnquiry.astro';
@@ -61,10 +60,14 @@ const questions = earlyYears ? [
         <a class="stage-phone" href={`tel:${site.phone}`}>{t('Call the office', 'कार्यालय को फ़ोन करें')}</a>
       </div>
     </div>
-    {earlyYears ? <CampusPhoto id="first-school-room" {lang} eager/> : (
+    {earlyYears ? <CampusPhoto id="first-school-room-archive" {lang} eager/> : (
       <nav class="subject-cards" aria-label={t('Choose a Class 11 stream','कक्षा 11 का संकाय चुनें')}>
-        <img src="/campus/subjects.webp" width="1320" height="440" alt="" decoding="async" />
-        <div>{streams.map(stream => <a href={'#'+stream.key}>{stream.name[lang]} <Arrow direction="down"/></a>)}</div>
+        <div>{streams.map(stream =>
+          <a href={'#'+stream.key}>
+            <img src={'/subjects/'+stream.key+'.svg'} width="240" height="200" alt="" decoding="async" />
+            <span>{stream.name[lang]} <Arrow direction="down"/></span>
+          </a>)}</div>
+        <p>{t('Classes 11–12 · Subject illustrations','कक्षा 11–12 · विषयों के चित्र')}</p>
       </nav>
     )}
   </div>
@@ -72,10 +75,13 @@ const questions = earlyYears ? [
 
 {!earlyYears ? <StreamExplorer {lang} place="class-11"/> : (
   <section class="wrap colour-game" aria-labelledby="circle-title">
-    <img src="/campus/circle-game.webp" width="810" height="540" loading="lazy" decoding="async" alt={t('A paper butterfly with circles on its wings, crayons and a blue table','नीली मेज़ पर क्रेयॉन और कागज़ की तितली जिसके पंखों पर गोले हैं')}/>
+    <picture>
+      <source media="(max-width: 479px)" srcset="/campus/circle-game-480.webp"/>
+      <img src="/campus/circle-game.webp" width="810" height="540" loading="lazy" decoding="async" alt={t('Illustration of a paper butterfly with circles on its wings and crayons on a blue table','चित्र में नीली मेज़ पर क्रेयॉन और कागज़ की तितली है। उसके पंखों पर गोले हैं।')}/>
+    </picture>
     <div>
       <h2 id="circle-title">{t('Can you spot the circles?', 'आपको कितने गोले दिख रहे हैं?')}</h2>
-      <p>{t('Look at the butterfly’s wings together. Find a blue circle, then look for something round and blue in the activity room above.', 'बच्चे के साथ तितली के पंख देखिए। एक नीला गोला ढूँढ़िए। अब ऊपर की तस्वीर में कोई गोल और नीली चीज़ ढूँढ़िए।')}</p>
+      <p>{t('Look at the butterfly’s wings in the illustration together. Point to a round spot. Now look for something round and blue in the activity room above.', 'बच्चे के साथ चित्र में तितली के पंख देखिए। कोई गोल बिंदी ढूँढ़िए। अब ऊपर की तस्वीर में कोई गोल और नीली चीज़ ढूँढ़िए।')}</p>
     </div>
   </section>
 )}
@@ -89,15 +95,6 @@ const questions = earlyYears ? [
   </div>
 </section>
 
-<div class="wrap">
-    <figure class="stage-photo stage-record">
-      <div class="stage-photo-frame">
-        <Photo id={earlyYears ? 'junior-track-games-2025' : 'greenhouse-exhibition-group'} lang={lang} phoneMaxWidth={800}
-          sizes="(min-width: 1460px) 650px, (min-width: 800px) 46vw, 92vw" />
-      </div>
-      <figcaption>{earlyYears ? t('Early-years pupils set off on Sports Day, 10 February 2025.', 'खेल दिवस पर दौड़ शुरू करते छोटी कक्षाओं के बच्चे, 10 फ़रवरी 2025।') : t('Pupils show their greenhouse model at the 2023 student-led conference.', '2023 के विद्यार्थी सम्मेलन में अपना ग्रीनहाउस मॉडल दिखाते विद्यार्थी।')}</figcaption>
-    </figure>
-</div>
 
 <section class="stage-block stage-tint" id="enquiry" aria-labelledby="enquiry-heading">
   <WhatsAppEnquiry lang={lang} grade={earlyYears ? undefined : 'Class 11'} />
@@ -114,12 +111,16 @@ const questions = earlyYears ? [
 <style>
   .subject-cards { background: #fff9ed; border: 1px solid #dcd6c6; border-radius: 1rem; overflow: hidden; min-width: 0; }
   .subject-cards img,.colour-game img { width: 100%; height: auto; display: block; }
-  .subject-cards div { display:grid; grid-template-columns: repeat(3,1fr); }
-  /* Stretch each link over its own third of the illustration. */
-  .subject-cards a::before { content:""; position:absolute; left:0; width:100%; aspect-ratio:1; bottom:100%; }
-  .subject-cards a { position:relative; text-align:center; font-size:clamp(.81rem,1.35vw,1.1rem); font-weight:700; color:#113653; padding:.85rem .1rem; min-height:48px; }
-  .subject-cards a:hover,.subject-cards a:focus-visible { background:#ffd48a; outline-offset:-4px; }
-  .subject-cards a :global(svg) { width: .85em; vertical-align: middle; }
+  .subject-cards div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .subject-cards a { display:flex; flex-direction:column; text-align:center; color:#113653; }
+  .subject-cards span { display:block; font-size:clamp(.89rem,1.35vw,1.1rem); font-weight:700; padding:.8rem .1rem; min-height:48px; overflow-wrap:anywhere; }
+  .subject-cards p { text-align:center; font-size:.88rem; line-height:1.5; margin:0; padding:.55rem; border-top:1px solid #dcd6c6; }
+  .subject-cards a:hover,.subject-cards a:focus-visible { background:#ffd48a; outline:3px solid #103453; outline-offset:-3px; }
+  .subject-cards a :global(svg) { width:.85em; vertical-align:middle; }
+  @container phone (max-width: 14rem) {
+    .subject-cards div { grid-template-columns:1fr; }
+    .subject-cards a { display:grid; grid-template-columns:30% 1fr; align-items:center; }
+  }
   .colour-game { display:grid; align-items:center; gap:clamp(1.5rem,5vw,5rem); padding-block:3rem; }
   .colour-game img { border-radius:1.25rem; }
   .colour-game p { max-width: 42ch; line-height:1.65; margin-top:1rem; }
@@ -136,13 +137,6 @@ const questions = earlyYears ? [
   .choose-label { margin-top: 1rem; font-weight: 650; font-size: .9rem; }
   .stage-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin-top: .75rem; }
   .stage-phone { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
-  .stage-photo { min-width: 0; }
-  .stage-record { max-width: 650px; margin: 0 0 2rem; }
-  .stage-photo-frame { overflow: hidden; aspect-ratio: 16 / 9; border-radius: .45rem 1.8rem .45rem .45rem; box-shadow: .27rem .27rem 0 var(--stage-border); }
-  .stage-senior .stage-photo-frame { aspect-ratio: 2.5; }
-  .stage-photo-frame :global(picture), .stage-photo-frame :global(img) { display: block; width: 100%; height: 100%; }
-  .stage-photo-frame :global(img) { object-fit: cover; }
-  .stage-photo figcaption { padding: .75rem .1rem 0; font-size: .86rem; line-height: 1.5; color: var(--stage-ink); }
   .stage-block { padding-block: clamp(2.45rem, 5.8vw, 5.4rem); }
   .stage-details-layout { display: grid; gap: 1.25rem 5vw; align-items: start; }
   .stage-details-layout h2 { max-width: 16ch; }

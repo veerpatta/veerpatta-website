@@ -33,7 +33,7 @@ export const site = {
   // The school's own Google Business Profile listing, so directions land on the right pin.
   maps: 'https://maps.google.com/maps?cid=7136954552208713093',
   url: 'https://vpps.co.in',
-  release: 'amet-explorers-20261222',
+  release: 'amet-house-colours-20261227',
   // The session admissions are open for. Change it here when the next session opens.
   admissionYear: '2027–28'
 };

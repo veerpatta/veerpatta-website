@@ -64,7 +64,11 @@ for (const lang of ['en','hi']) {
     await page.goto(`/${lang}/`);
     const map = page.locator('[data-map]');
     await map.scrollIntoViewIfNeeded();
-    await expect(map.locator('.map-pin')).toHaveCount(5);
+    await expect(map.locator('.map-pin')).toHaveCount(3);
+    for (const id of ['courtyard-admin-block','entrance-drive']) {
+      await expect(map.locator(`.map-pin[data-place="${id}"]`)).toHaveCount(0);
+      await expect(map.locator(`.map-index a[data-place="${id}"]`)).toHaveCount(1);
+    }
     await expect(map.locator('.map-index a')).toHaveCount(9);
     await map.locator('.map-pin').first().click();
     const stairs = map.locator('[data-room=back-facade-staircase]');
@@ -79,8 +83,8 @@ for (const lang of ['en','hi']) {
     await page.keyboard.press('Escape');
     await expect(map.locator('[data-room]:visible')).toHaveCount(0);
     await expect(field).toBeFocused();
-    await map.locator('.map-index a[data-place=activity-hall]').click();
-    await expect(map.locator('[data-room=activity-hall]')).toHaveClass(/is-open/);
+    await map.locator('.map-index a[data-place=first-school-room-archive]').click();
+    await expect(map.locator('[data-room=first-school-room-archive]')).toHaveClass(/is-open/);
     await map.locator('[data-map-back]').click();
     await expect(map.locator('[data-room]:visible')).toHaveCount(0);
     expect(await important(page,'#campus')).toEqual([]);
@@ -115,10 +119,10 @@ for (const lang of ['en','hi']) {
     expect(words.origin + words.pathname).toBe('https://wa.me/');
     expect(words.searchParams.get('text')).toContain(`https://vpps.co.in/${lang}/`);
     await expect(share).toHaveAttribute('rel',/noopener/);
-    await page.locator('.map-index a[data-place=activity-hall]').click();
-    const hall = page.locator('[data-room=activity-hall]');
-    await expect(hall).toHaveClass(/is-open/);
-    await hall.locator('figcaption a').click();
+    await page.locator('.map-index a[data-place=first-school-room-archive]').click();
+    const activityRoom = page.locator('[data-room=first-school-room-archive]');
+    await expect(activityRoom).toHaveClass(/is-open/);
+    await activityRoom.locator('figcaption a').click();
     await expect(page).toHaveURL(`/${lang}/admissions/pre-primary/`);
   });
 
@@ -133,6 +137,28 @@ for (const lang of ['en','hi']) {
     const text = new URL((await link.getAttribute('href'))!).searchParams.get('text');
     expect(await page.evaluate(() => (window as unknown as {shared:string[]}).shared)).toEqual([text]);
     expect(context.pages()).toHaveLength(1);
+  });
+
+  test(`${lang} illustrated links work without JavaScript on both entry pages`, async ({browser,baseURL}) => {
+    const context = await browser.newContext({javaScriptEnabled:false, viewport:{width:360,height:740}, isMobile:true, hasTouch:true});
+    try {
+      const page = await context.newPage();
+      for (const [path, root] of [['admissions/class-11/', '.subject-cards'], ['academics/', '.senior-choices']]) {
+        for (const key of ['commerce','arts','science']) {
+          await page.goto(`${baseURL}/${lang}/${path}`);
+          await page.locator(`${root} a[href$="#${key}"] img`).tap();
+          const sheet = page.locator('#'+key);
+          await expect(sheet).toBeInViewport();
+          await expect(page.locator('.stream-sheet:visible')).toHaveCount(1);
+          await sheet.locator('.pair-card').nth(1).tap();
+          await expect(sheet.locator('[data-stream-enquiry]:visible')).toHaveAttribute('data-stream-enquiry',new RegExp('^'+key+'-'));
+          const next = key === 'arts' ? 'science' : 'arts';
+          await page.locator(`.stream-jump[href="#${next}"]`).tap();
+          await expect(page.locator('#'+next)).toBeInViewport();
+          await expect(sheet).toBeHidden();
+        }
+      }
+    } finally { await context.close(); }
   });
 
   test(`${lang} without JavaScript the streams still switch and the map is a list of photographs`, async ({browser}) => {
@@ -168,12 +194,13 @@ for (const lang of ['en','hi']) {
     }
   });
 
-  test(`${lang} first screen: the results strip link stays clear of the WhatsApp button`, async ({page}) => {
-    for (const [width,height] of [[600,900],[768,1024],[1024,768],[1280,720],[1440,900],[1920,1080]]) {
+  for (const reducedMotion of ['reduce','no-preference'] as const) test(`${lang} first screen (${reducedMotion}): the results strip link stays clear of WhatsApp`, async ({page}) => {
+    await page.emulateMedia({reducedMotion});
+    for (const [width,height] of [[600,900],[768,1024],[1024,768],[1280,720],[1366,900],[1440,900],[1920,1080]]) {
       await page.setViewportSize({width,height}); await page.goto(`/${lang}/`);
+      await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => {
-        const range = document.createRange(); range.selectNodeContents(document.querySelector('.report a')!);
-        const a = range.getBoundingClientRect(), b = document.querySelector('[data-quick-enquiry]')!.getBoundingClientRect();
+        const a = document.querySelector('.report a')!.getBoundingClientRect(), b = document.querySelector('[data-quick-enquiry]')!.getBoundingClientRect();
         return a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
       }),`${width}x${height}`).toBe(true);
     }

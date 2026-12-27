@@ -249,9 +249,9 @@ a.inside-contact__number { text-decoration: underline; text-decoration-thickness
 /* The QR is for a parent reading on a computer: on a phone the button is the way in. */
 .inside-contact__qr { display: none; }
 @media (min-width: 768px) {
-  .inside-contact__qr { display: flex; align-items: center; gap: 1rem; margin: 1.25rem 0 0; }
+  .inside-contact__qr { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1.25rem 0 0; }
   .inside-contact__qr .whatsapp-qr { inline-size: 7.5rem; block-size: 7.5rem; flex: none; background: #fff; border: 1px solid var(--inside-rule); border-radius: .5rem; padding: .25rem; }
-  .inside-contact__qr figcaption { max-width: 26ch; font-size: .95rem; }
+  .inside-contact__qr figcaption { flex: 1 1 9rem; max-width: 26ch; font-size: .95rem; }
 }
 .visit-guide__grid { align-items: start; }
 .visit-guide address { display: grid; gap: .13rem; font-style: normal; font-size: 1.05rem; line-height: 1.6; margin: 1rem 0 1.2rem; }
@@ -289,8 +289,13 @@ a.inside-contact__number { text-decoration: underline; text-decoration-thickness
 .inside-archive article p { color: var(--inside-muted); margin: .55rem 0 .25rem; max-width: 60ch; }
 .inside-archive-feature { display: grid; gap: .85rem 1.5rem; align-items: start; }
 .inside-archive-feature .inside-figure { max-width: 30rem; }
-.inside-story-layout { display: grid; gap: 1.5rem 3.5rem; max-width: 65rem; }
-.inside-story-date { border-top: 1px solid var(--inside-rule); padding-top: .8rem; }
+.inside-story-layout { display: flex; flex-wrap: wrap; gap: 1.5rem 3.5rem; max-width: 65rem; }
+.inside-story-date { flex: 1 1 10rem; align-self: start; border-top: 1px solid var(--inside-rule); padding-top: .8rem; }
+.inside-story-layout .inside-copy { flex: 3 1 22rem; min-width: 0; }
+/* Keep the article text outside the fixed WhatsApp shortcut at larger text sizes. */
+@media (min-width: 600px) {
+  .inside-story-layout .inside-copy { margin-inline-end: 64px; }
+}
 
 .inside-callout { display: grid; gap: 1rem; align-items: center; padding: clamp(1.25rem, 3.5vw, 3rem); background: var(--inside-cream); border-left: 3px solid var(--inside-accent); }
 .inside-callout h2 { font-size: clamp(1.65rem, 3.3vw, 2.85rem); }
@@ -317,8 +322,6 @@ html[lang="hi"] .inside-faq-group h2, html[lang="hi"] .inside-policy h2 { font-s
   .inside-stage { grid-template-columns: minmax(7.2rem, .75fr) 3fr; gap: 1.3rem; }
   .inside-stage .inside-label { padding-top: .3rem; }
   .inside-archive article { grid-template-columns: minmax(9.5rem, .65fr) 2fr; gap: 2rem; }
-  .inside-story-layout { grid-template-columns: minmax(10rem, .65fr) 2fr; }
-  .inside-story-date { align-self: start; }
 }
 @media (max-width: 769px) {
   .inside-article-head .inside-head--photo .inside-head__grid { gap: .9rem; }
@@ -342,7 +345,7 @@ html[lang="hi"] .inside-faq-group h2, html[lang="hi"] .inside-policy h2 { font-s
   .inside-facts__list { gap: 0; padding-block: 1.55rem; }
   .inside-facts__list > div { border-block-end: 0; padding: .25rem clamp(.8rem, 1.7vw, 1.8rem); border-inline-start: 1px solid var(--inside-rule); }
   .inside-facts__list > div:first-child { padding-inline-start: 0; border-inline-start: 0; }
-  .inside-results__grid { grid-template-columns: .9fr 1.1fr; }
+  .inside-results__grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
   .inside-film { grid-template-columns: .82fr 1.18fr; }
   .inside-callout { grid-template-columns: 1fr auto; }
 }
@@ -362,3 +365,9 @@ html[lang="hi"] .inside-faq-group h2, html[lang="hi"] .inside-policy h2 { font-s
   .inside-section, .inside-head, .inside-results, .inside-elga { background: white; color: black; padding-block: 1.1rem; }
   .inside-results :is(p, h2, h3, thead) { color: black; }
 }
+
+/* The named link includes the artwork, so its entire surface works by touch. */
+.senior-choices { display:flex; flex-wrap:wrap; gap:.55rem; margin:1rem 0; max-width:34rem; }
+.senior-choices a { flex:1 1 4.5rem; min-width:0; max-width:12rem; background:#f7f2e9; font-weight:700; text-align:center; color:#103453; }
+.senior-choices img { display:block; width:100%; height:auto; }
+.senior-choices span { display:block; padding:.65rem .12rem; overflow-wrap:anywhere; text-decoration:underline; text-underline-offset:.2em; }

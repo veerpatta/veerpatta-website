@@ -11,7 +11,7 @@ for (const lang of ['en','hi']) {
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
     expect(overflow,lang+'/'+slug+' '+width).toBe(false);
     if((width===375 || width===1280)&&process.env.VPPS_CAPTURE){
-     await page.locator('[data-campus-view] img').first().evaluate((img:HTMLImageElement)=>img.decode());
+     await page.locator('[data-campus-view] img, .subject-cards img').first().evaluate((img:HTMLImageElement)=>img.decode());
      await page.screenshot({path:info.outputPath((slug||'home').replace('/','-')+'-'+lang+'-'+width+'.png'),animations:'disabled'});
     }
    }

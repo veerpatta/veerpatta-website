@@ -24,6 +24,21 @@ for (const lang of ['en','hi']) {
   await expect(page.locator('#results .inside-link')).toHaveAttribute('href','https://rajeduboard.rajasthan.gov.in/statistics2026.htm');
  });
 
+ test(`${lang}: the sports archive wraps the date above its programme with enlarged text`, async ({page}) => {
+  await page.goto(`/news/2025-01-15-sports-day-${lang}/`);
+  await page.evaluate(() => { document.documentElement.style.fontSize='200%'; });
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [640, 768]) {
+   await page.setViewportSize({width, height:740});
+   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+   const date = (await page.locator('.inside-story-date').boundingBox())!;
+   const copy = (await page.locator('.inside-story-layout .inside-copy').boundingBox())!;
+   expect(copy.y).toBeGreaterThanOrEqual(date.y + date.height);
+   await page.locator('.inside-story-layout p:not(.inside-label)').last().scrollIntoViewIfNeeded();
+   const button = (await page.locator('[data-quick-enquiry]').boundingBox())!;
+   expect(copy.x + copy.width).toBeLessThan(button.x);
+  }
+ });
  test(`${lang}: interior pages are readable at 320px and all hero jump targets exist`,async({page})=>{
   await page.setViewportSize({width:320,height:760});
   for(const slug of publicInteriors){
@@ -44,7 +59,12 @@ for (const lang of ['en','hi']) {
  test(`${lang}: parent paths connect class choices, gallery filters and the visit guide`,async({page})=>{
   await page.goto(`/${lang}/academics/`);
   await expect(page.locator('#early-years a')).toHaveAttribute('href',`/${lang}/admissions/pre-primary/`);
-  await expect(page.locator('#senior-secondary a')).toHaveAttribute('href',`/${lang}/admissions/class-11/#streams`);
+  await expect(page.locator('#senior-secondary a.inside-link')).toHaveAttribute('href',`/${lang}/admissions/class-11/#streams`);
+  const choices = page.locator('#senior-secondary .senior-choices a');
+  await expect(choices).toHaveCount(3);
+  for (const [i, key] of ['science','commerce','arts'].entries()) {
+    await expect(choices.nth(i)).toHaveAttribute('href',`/${lang}/admissions/class-11/#${key}`);
+  }
   await page.goto(`/${lang}/beyond/`);
   await page.locator('a[href$="?category=sports#photos"]').click();
   await expect(page.locator('[data-gallery-filter=sports]')).toHaveAttribute('aria-pressed','true');

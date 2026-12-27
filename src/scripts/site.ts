@@ -18,6 +18,21 @@ updateLanguageLinks();
 window.addEventListener('hashchange', updateLanguageLinks);
 window.addEventListener('pageshow', updateLanguageLinks);
 
+// Account for wrapped text, safe areas and orientation without scroll handlers.
+if ('ResizeObserver' in window) {
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const actions = document.querySelector<HTMLElement>('.mobile-contact');
+  const insets = new ResizeObserver(entries => {
+    for (const entry of entries) {
+      const edge = entry.target === header ? 'top' : 'bottom';
+      const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.target.getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--bar-' + edge, Math.ceil(height) + 'px');
+    }
+  });
+  if (header) insets.observe(header);
+  if (actions) insets.observe(actions);
+}
+
 const menu=document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
 if(menu){
  document.addEventListener('click',e=>{if(menu.open && !menu.contains(e.target as Node)) menu.open=false;});
@@ -144,6 +159,9 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-video-src
     const error = fragment.querySelector<HTMLElement>('[data-video-error]');
     if (!video || !error) return;
     event.preventDefault();
+    // Keep the responsive poster already decoded by the browser.
+    const poster = link.querySelector('img')?.currentSrc;
+    if (poster) video.poster = poster;
     video.muted = true;
     video.addEventListener('error', () => { error.hidden = false; });
     video.addEventListener('play', () => {

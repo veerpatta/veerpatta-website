@@ -6,6 +6,7 @@ interface Bilingual {
 }
 
 export interface SchoolPhoto {
+  illustration?: boolean;
   widths: number[];
   avifWidths?: number[];
   w: number;
@@ -35,4 +36,4 @@ export function photoUrl(id: string, width: number, format: 'webp' | 'avif' = 'w
   return `/assets/media/photos/${id}-${width}.${format}?v=${revision}`;
 }
 
-export const galleryIds = Object.keys(photos).filter(id => photos[id].gallery);
+export const galleryIds = Object.keys(photos).filter(id => photos[id].gallery && !photos[id].illustration);

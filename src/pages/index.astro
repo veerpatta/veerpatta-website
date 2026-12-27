@@ -21,7 +21,7 @@ import still from '../../assets/images/vpps-emblem-48.png?inline';
   <meta property="og:image:type" content="image/jpeg"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <meta property="og:image:alt" content="The school building and unpaved drive in Amet"/>
+  <meta property="og:image:alt" content="The entrance steps, palms and unpaved drive at Veer Patta School in Amet"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:image" content={site.url + previewPath('')}/>
   <title>Veer Patta Senior Secondary School, Amet</title>
@@ -34,19 +34,19 @@ import still from '../../assets/images/vpps-emblem-48.png?inline';
     body { margin:0; }
     main { box-sizing:border-box; min-block-size:100vh; min-block-size:100svh; display:grid; place-items:center; padding:1.25rem; }
     .entry { display:grid; justify-items:center; gap:.75rem; text-align:center; }
-    .entry-emblem { display:block; block-size:104px; inline-size:104px; view-transition-name:vpps-entry-emblem; }
+    .entry-emblem { display:block; block-size:72px; inline-size:64px; view-transition-name:vpps-entry-emblem; }
     .entry-emblem img { display:block; width:100%; height:100%; object-fit:contain; }
     h1 { font-size:1.125rem; margin:0; font-weight:720; }
     p { font-size:.875rem; margin:0; }
     nav { display:flex; flex-wrap:wrap; justify-content:center; gap:.55rem; }
     a { color:inherit; display:inline-grid; place-items:center; min-height:44px; padding:0 .9rem; border:1px solid #a7b2bb; border-radius:6px; text-decoration:none; }
     a:focus-visible { outline:2px solid #0b3d6b; outline-offset:3px; }
-    @media (prefers-reduced-motion: reduce) { .entry-emblem { view-transition-name:none; } }
+    @media (prefers-reduced-motion: reduce) { .entry-emblem { block-size:48px; inline-size:48px; view-transition-name:none; } }
   </style>
 </head>
 <body>
   <main data-root-splash><div class="entry">
-    <picture class="entry-emblem"><source media="(prefers-reduced-motion: reduce)" srcset={still}/><img src={animated} width="104" height="104" alt="" fetchpriority="high"/></picture>
+    <picture class="entry-emblem"><source media="(prefers-reduced-motion: reduce)" srcset={still}/><img src={animated} width="64" height="72" alt="" fetchpriority="high"/></picture>
     <h1>Veer Patta School, Amet</h1>
     <p role="status">Opening the school website…</p>
     <nav aria-label="Choose language"><a href="/en/" data-entry-link>English</a><a href="/hi/" lang="hi" hreflang="hi" data-entry-link>हिंदी</a></nav>

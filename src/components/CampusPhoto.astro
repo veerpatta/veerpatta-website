@@ -12,7 +12,8 @@ const credit = photoCredit(id,lang);
 <figure class:list={['campus-plate',cls,{'is-tall':photo.h>photo.w}]} data-campus-view={id}>
   <a class="plate-frame" href={photoUrl(id,photo.w)} data-photo-open data-photo-avif={photoUrl(id,photo.w,'avif')}
     data-photo-caption={photo.alt[lang]+' · '+credit} aria-label={pick(lang,'Enlarge','बड़ा करें')+' · '+label}>
-    <Photo {id} {lang} {eager} phoneMaxWidth={800} sizes="(min-width: 1480px) 680px, (min-width: 820px) 48vw, 96vw"/>
+    <Photo {id} {lang} {eager} phoneMaxWidth={id === 'courtyard-through-arch' || id === 'junior-track-games-2025' ? 480 : eager && (id === 'entrance-drive' || !photo.widths.includes(640)) ? 800 : 640}
+      sizes={id === 'entrance-drive' ? '(min-width: 1480px) 975px, (min-width: 820px) 69vw, 137vw' : '(min-width: 1480px) 680px, (min-width: 820px) 48vw, 96vw'}/>
     <span class="plate-open" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
   </a>
   <figcaption><strong>{label}</strong><span>{credit}</span></figcaption>

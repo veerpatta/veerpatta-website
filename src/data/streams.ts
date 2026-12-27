@@ -77,7 +77,7 @@ export const streams: Stream[] = [
       { ...literature, key: 'literature', paths: { en: 'BA with English, journalism and translation', hi: 'अंग्रेज़ी के साथ BA, पत्रकारिता और अनुवाद' } },
     ],
     paths: [
-      { en: 'Civil services such as RAS and UPSC, after a degree', hi: 'डिग्री के बाद RAS और UPSC जैसी सेवाएँ' },
+      { en: 'Civil service exams after graduation, including the RAS exam and the UPSC Civil Services Examination', hi: 'स्नातक के बाद आरएएस और यूपीएससी सिविल सेवा जैसी परीक्षाएँ' },
       { en: 'Teaching, law and social work', hi: 'शिक्षण, क़ानून और समाज सेवा' },
     ],
     ask: { en: 'Which other Arts subjects can my child choose?', hi: 'कला में और कौन-से विषय चुन सकते हैं?' },

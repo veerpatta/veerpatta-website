@@ -16,7 +16,7 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
     <div class="inside-life-pair">
       <article class="inside-life-entry">
         <h3>{t('A chair in every lane', 'हर लेन में एक कुर्सी')}</h3>
-        <Photo id="house-colour-chair-race" lang={lang} phoneMaxWidth={640} sizes="(min-width: 770px) 43vw, 94vw" />
+        <Photo id="archive-house-colour-chair-race" lang={lang} phoneMaxWidth={640} sizes="(min-width: 770px) 43vw, 94vw" />
         <p>{t('At the 2026 Sports Day, pupils in house colours bend over small chairs, one in each chalk lane. Look at the line of red, yellow and green chairs stretching across the track.', '2026 के खेल दिवस में अपने सदन के रंग की टी-शर्ट पहने बच्चे छोटी कुर्सियों पर झुके हैं। मैदान पर चूने से बनी हर लेन में एक लाल, पीली या हरी कुर्सी रखी है।')}</p>
         <p>{t('The programme for Sports Day on 10 February 2025 included sprints, relays and tug of war.', '10 फ़रवरी 2025 के खेल दिवस के कार्यक्रम में दौड़, रिले और रस्साकशी थीं।')} <a class="inside-inline-link" href={'/news/2025-01-15-sports-day-' + lang + '/'}>{t('Read the 2025 report', '2025 की रिपोर्ट पढ़ें')}</a></p>
         <a class="inside-link" href={pathFor(lang, 'gallery') + '?category=sports#photos'}>
@@ -32,25 +32,9 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
         </a>
       </article>
     </div>
-    <div class="inside-life-pair sports-visuals">
-      {['basketball-court-colour', 'sports-day-girls-trophy'].map(id => (
-        <figure class:list={['inside-figure',{'court-photo':id === 'basketball-court-colour'}]}>
-          <Photo id={id} {lang} phoneMaxWidth={800} sizes="(min-width: 770px) 43vw, 94vw" />
-          <figcaption>{photos[id].alt[lang]}</figcaption>
-        </figure>
-      ))}
-    </div>
-    <div class="inside-life-pair sports-visuals">
-      {['sports-day-sack-race', 'sports-day-three-legged'].map(id => (
-        <figure class:list={['inside-figure',{'court-photo':id === 'basketball-court-colour'}]}>
-          <Photo id={id} {lang} phoneMaxWidth={800} sizes="(min-width: 770px) 43vw, 94vw" />
-          <figcaption>{photos[id].alt[lang]}</figcaption>
-        </figure>
-      ))}
-    </div>
-    <figure class="inside-figure sports-visuals sports-wide">
-      <Photo id="sports-day-sprint" {lang} phoneMaxWidth={800} sizes="(min-width: 1360px) 1320px, 94vw" />
-      <figcaption>{photos['sports-day-sprint'].alt[lang]}</figcaption>
+    <figure class="inside-figure sports-visuals">
+      <Photo id="race-lanes" {lang} phoneMaxWidth={480} sizes="(min-width: 1360px) 1320px, 94vw" />
+      <figcaption>{photos['race-lanes'].alt[lang]}</figcaption>
     </figure>
   </div>
 </section>
@@ -92,6 +76,5 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
 
 <style>
   .sports-visuals { margin-block-start: clamp(1.25rem, 3vw, 2.5rem); }
-  .sports-wide :global(img) { aspect-ratio: 16 / 9; object-fit: cover; }
-  @media (min-width: 770px) { .sports-wide :global(img) { aspect-ratio: 21 / 9; } }
+  .sports-visuals :global(img) { aspect-ratio: auto; height: auto; }
 </style>

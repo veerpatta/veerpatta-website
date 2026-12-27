@@ -1,0 +1,1 @@
+function e(){let e=navigator.connection;return!!(e?.saveData||[`slow-2g`,`2g`,`3g`].includes(e?.effectiveType??``))}export{e as t};

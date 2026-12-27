@@ -85,8 +85,8 @@ export const pageMeta: Record<string, Meta> = {
   gallery: {
     title: ['Campus photos and films, Amet', 'आमेट परिसर की तस्वीरें और फ़िल्में'],
     description: [
-      'Tour Veer Patta School in Amet in 24 enhanced campus photos. See the entrance, courtyard and grounds, plus school projects, Sports Day and performances.',
-      'आमेट में वीर पत्ता स्कूल की 24 संवर्धित तस्वीरों में प्रवेश द्वार, आँगन और मैदान देखें। बच्चों के प्रोजेक्ट, खेल दिवस और मंच की झलकियाँ भी देखें।',
+      'Tour Veer Patta School in Amet in 22 enhanced campus photos. See the entrance, courtyard and grounds, plus school projects, Sports Day and dance.',
+      'आमेट में वीर पत्ता स्कूल की 22 संवर्धित तस्वीरों में प्रवेश द्वार, आँगन और मैदान देखें। बच्चों के प्रोजेक्ट, खेल दिवस और नृत्य की झलकियाँ भी देखें।',
     ],
   },
   news: {
