@@ -34,7 +34,7 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
     </div>
     <div class="inside-life-pair sports-visuals">
       {['basketball-court-colour', 'sports-day-girls-trophy'].map(id => (
-        <figure class="inside-figure">
+        <figure class:list={['inside-figure',{'court-photo':id === 'basketball-court-colour'}]}>
           <Photo id={id} {lang} phoneMaxWidth={800} sizes="(min-width: 770px) 43vw, 94vw" />
           <figcaption>{photos[id].alt[lang]}</figcaption>
         </figure>
@@ -42,7 +42,7 @@ const t = (en: string, hi: string) => pick(lang, en, hi);
     </div>
     <div class="inside-life-pair sports-visuals">
       {['sports-day-sack-race', 'sports-day-three-legged'].map(id => (
-        <figure class="inside-figure">
+        <figure class:list={['inside-figure',{'court-photo':id === 'basketball-court-colour'}]}>
           <Photo id={id} {lang} phoneMaxWidth={800} sizes="(min-width: 770px) 43vw, 94vw" />
           <figcaption>{photos[id].alt[lang]}</figcaption>
         </figure>

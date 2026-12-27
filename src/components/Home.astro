@@ -14,10 +14,10 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = (en: string, hi: string) => pick(lang, en, hi);
 const stages = [
-  { label:t('Nursery & KG', 'नर्सरी और केजी'), photo:'activity-hall', body:t('Visit the activity room with your child and ask about the first weeks in Nursery, Junior KG or Senior KG.', 'अपने बच्चे के साथ गतिविधि कक्ष देखें और नर्सरी या केजी के शुरुआती हफ़्तों के बारे में पूछें।'), href:'admissions/pre-primary/' },
-  { label:t('Classes 1–5', 'कक्षा 1–5'), photo:'courtyard-arch-quote', body:t('Place-value blocks, projects and English groups that follow each child’s learning level.', 'स्थानीय मान के लिए ब्लॉक, प्रोजेक्ट और सीखने के स्तर के अनुसार अंग्रेज़ी के समूह।'), href:'academics/#elga' },
-  { label:t('Classes 6–10', 'कक्षा 6–10'), photo:'corridor-classrooms', body:t('Hands up in class, projects at the exhibition and every step of learning up to the Class 10 board exams.', 'कक्षा में उठते हाथ, प्रदर्शनी के प्रोजेक्ट और दसवीं की बोर्ड परीक्षा तक पढ़ाई का हर पड़ाव।'), href:'academics/#middle' },
-  { label:t('Classes 11–12', 'कक्षा 11–12'), photo:'campus-side-path', body:t('Science, Commerce or Arts. See the subjects in each stream, where they can lead and the 2026 result.', 'विज्ञान, वाणिज्य या कला। हर संकाय के विषय, आगे के रास्ते और 2026 का परिणाम देखें।'), href:'admissions/class-11/' }
+  { label:t('Nursery & KG', 'नर्सरी और केजी'), photo:'activity-room', body:t('Visit the activity room with your child and ask about the first weeks in Nursery, Junior KG or Senior KG.', 'अपने बच्चे के साथ गतिविधि कक्ष देखें और नर्सरी या केजी के शुरुआती हफ़्तों के बारे में पूछें।'), href:'admissions/pre-primary/' },
+  { label:t('Classes 1–5', 'कक्षा 1–5'), photo:'place-value-table', body:t('Place-value blocks, projects and English groups that follow each child’s learning level.', 'स्थानीय मान के लिए ब्लॉक, प्रोजेक्ट और सीखने के स्तर के अनुसार अंग्रेज़ी के समूह।'), href:'academics/#elga' },
+  { label:t('Classes 6–10', 'कक्षा 6–10'), photo:'classroom-participation', body:t('Hands up in class, projects at the exhibition and every step of learning up to the Class 10 board exams.', 'कक्षा में उठते हाथ, प्रदर्शनी के प्रोजेक्ट और दसवीं की बोर्ड परीक्षा तक पढ़ाई का हर पड़ाव।'), href:'academics/#middle' },
+  { label:t('Classes 11–12', 'कक्षा 11–12'), photo:'science-bench', body:t('Science, Commerce or Arts. See the subjects in each stream, where they can lead and the 2026 result.', 'विज्ञान, वाणिज्य या कला। हर संकाय के विषय, आगे के रास्ते और 2026 का परिणाम देखें।'), href:'admissions/class-11/' }
 ];
 const moments = [
   { id:'sports-day-girls-trophy', label:t('Team trophy at the Annual Sports Day','वार्षिक खेल दिवस पर टीम ट्रॉफ़ी') },
@@ -33,6 +33,27 @@ const projectUrl = pathFor(lang,'academics')+'#exhibitions';
 const open = (id: string) => ({ href: photoUrl(id, photos[id].w), 'data-photo-open': '', 'data-photo-avif': photoUrl(id, photos[id].w, 'avif'), 'data-photo-caption': photos[id].alt[lang] });
 ---
 <ExhibitionLead {lang} />
+<section class="doing" id="learning" aria-labelledby="doing-title">
+  <div class="wrap doing-layout">
+    <figure class="doing-photo">
+      <a {...open('classroom-benches')}><Photo id="classroom-benches" {lang} phoneMaxWidth={800} sizes="(min-width: 900px) 52vw, 92vw" /></a>
+      <figcaption>{t('Two pupils explore angles · AI-staged classroom scene','दो विद्यार्थी कोण समझते हुए · एआई से बनाया गया दृश्य')}</figcaption>
+    </figure>
+    <div class="doing-copy">
+      <p class="location-line">{t('Learning by doing','करके सीखना')}</p>
+      <h2 id="doing-title">{t('Can you find a','क्या आप')} <em>{t('right angle?', 'समकोण ढूँढ़ सकते हैं?')}</em></h2>
+      <p>{t('Look at the corner of a notebook. Can you move the red pointer until the angle matches that corner? At the learning exhibition, pupils used a handmade wheel to show their families how angles change.', 'कॉपी के कोने को देखिए। क्या आप लाल सुई घुमाकर वैसा ही कोण बना सकते हैं? शैक्षिक प्रदर्शनी में बच्चों ने अपने बनाए चक्र से परिवारों को दिखाया कि कोण कैसे बदलते हैं।')}</p>
+      <div class="doing-actions">
+        <a class="doing-try" href={projectUrl} data-angle-open>{t('Try the angle wheel','कोण-चक्र घुमाएँ')} <Arrow direction="up-right"/></a>
+        <a class="index-link" href={projectUrl}>{t('See the projects','प्रोजेक्ट देखें')} <span aria-hidden="true"><Arrow/></span></a>
+      </div>
+      <ul class="doing-strip">{['slc-butterfly-project','exhibition-seasons-model','circulatory-model'].map(id =>
+        <li><a {...open(id)} aria-label={photos[id].alt[lang]}><Photo {id} {lang} phoneMaxWidth={320} sizes="(min-width: 900px) 12vw, 28vw" /></a></li>)}</ul>
+    </div>
+  </div>
+</section>
+
+
 <section class="stage-section" id="stages" aria-labelledby="stages-title">
   <div class="wrap">
     <div class="spread-heading"><h2 id="stages-title">{t('Find your child’s class', 'अपने बच्चे की कक्षा चुनें')}</h2><a class="index-link" href={pathFor(lang,'admissions')+'#classes'}>{t('All admission options', 'प्रवेश के सभी विकल्प')} <span aria-hidden="true"><Arrow/></span></a></div>
@@ -47,26 +68,6 @@ const open = (id: string) => ({ href: photoUrl(id, photos[id].w), 'data-photo-op
 <StreamExplorer {lang} place="home"/>
 
 <CampusMap {lang}/>
-
-<section class="doing" id="learning" aria-labelledby="doing-title">
-  <div class="wrap doing-layout">
-    <figure class="doing-photo">
-      <a {...open('angle-wheel-demonstration')}><Photo id="angle-wheel-demonstration" {lang} phoneMaxWidth={800} sizes="(min-width: 900px) 52vw, 92vw" /></a>
-      <figcaption>{t('Pupils explain their handmade angle wheel at the learning exhibition.','शैक्षिक प्रदर्शनी में अपना बनाया कोण-चक्र समझाते विद्यार्थी।')}</figcaption>
-    </figure>
-    <div class="doing-copy">
-      <p class="location-line">{t('Learning by doing','करके सीखना')}</p>
-      <h2 id="doing-title">{t('Today, the','आज बच्चे')} <em>{t('children teach.','सिखाएँगे।')}</em></h2>
-      <p>{t('At the learning exhibition, pupils show their families how a handmade angle wheel works, how blood moves between the heart and lungs and how the seasons change. Turn the pointer yourself.','शैक्षिक प्रदर्शनी में बच्चे अपने परिवारों को दिखाते हैं कि हाथ से बना कोण-चक्र कैसे काम करता है, दिल और फेफड़ों के बीच ख़ून कैसे बहता है और मौसम कैसे बदलते हैं। सुई ख़ुद घुमाकर देखिए।')}</p>
-      <div class="doing-actions">
-        <a class="doing-try" href={projectUrl} data-angle-open>{t('Try the angle wheel','कोण-चक्र घुमाएँ')} <Arrow direction="up-right"/></a>
-        <a class="index-link" href={projectUrl}>{t('See the projects','प्रोजेक्ट देखें')} <span aria-hidden="true"><Arrow/></span></a>
-      </div>
-      <ul class="doing-strip">{['slc-butterfly-project','exhibition-seasons-model','circulatory-model'].map(id =>
-        <li><a {...open(id)} aria-label={photos[id].alt[lang]}><Photo {id} {lang} phoneMaxWidth={320} sizes="(min-width: 900px) 12vw, 28vw" /></a></li>)}</ul>
-    </div>
-  </div>
-</section>
 
 <StoryScene {lang} />
 
@@ -177,7 +178,7 @@ const open = (id: string) => ({ href: photoUrl(id, photos[id].w), 'data-photo-op
   .doing-photo{margin:0}
   .doing-photo a{border-radius:18px;overflow:hidden;box-shadow:0 20px 50px #3b2a1226;transform:rotate(-1.2deg)}
   .doing-photo :global(picture){display:block}
-  .doing-photo :global(img){width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+  .doing-photo :global(img){display:block;width:100%;height:auto}
   .doing-photo figcaption{margin-top:.8rem;font-size:.84rem;color:var(--muted)}
   .doing-copy h2{font:400 clamp(2.3rem,5vw,4.4rem)/1.03 'Exhibition',var(--display);letter-spacing:-.04em;margin:.7rem 0 1rem}
   .doing-copy h2 em{color:#b73f26}

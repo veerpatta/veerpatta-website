@@ -193,3 +193,15 @@ html[lang=hi] .amet .campus-plate figcaption{font-size:.83rem}
  @keyframes arrive{from{transform:translateY(9px)}to{transform:translateY(0)}}
 }
 @media(max-width:769px){.amet .inside-head .campus-plate{grid-row:2}}
+
+/* Keep the name board and the pupils' feet in the frame, including during the depth effect. */
+.amet .front-cover .front-grid .plate-frame {aspect-ratio:4/3}
+.amet .inside-head [data-campus-view="sports-day-house-flags"] .plate-frame,
+.amet .inside-head [data-campus-view="place-value-table"] .plate-frame {aspect-ratio:16/9}
+.amet .inside-head [data-campus-view="tablet-quiz"] .plate-frame {aspect-ratio:3/2}
+.amet .inside-head [data-campus-view="courtyard-arch-quote"] .plate-frame {aspect-ratio:1}
+.amet .inside-head [data-campus-view="courtyard-arch-quote"] img {object-position:center bottom}
+.amet .front-cover .plate-frame picture {animation:none}
+.amet .front-cover .plate-frame:hover img {transform:none}
+.amet .sports-visuals .court-photo img {aspect-ratio:3/4; height:auto; object-fit:contain}
+.amet .sports-visuals .court-photo {max-width:26rem;justify-self:center}

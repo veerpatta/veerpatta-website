@@ -1,5 +1,5 @@
 /* Navigations use the network first, so online parents see the current release. */
-const CACHE = 'vpps-v23-amet-explorers-20261222';
+const CACHE = 'vpps-v24-amet-photos-20261227';
 const ENTRY_PAGES = ['/', '/en/', '/hi/'];
 const OFFLINE_PAGES = [...ENTRY_PAGES, '/en/admissions/', '/hi/admissions/'];
 self.addEventListener('install', event => {

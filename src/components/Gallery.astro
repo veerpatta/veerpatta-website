@@ -1,6 +1,6 @@
 ---
 import CampusPhoto from './CampusPhoto.astro';
-import { campusIds, isCampus, viewTitle } from '../data/campus';
+import { campusIds, isCampus, viewTitle, photoCredit } from '../data/campus';
 import Arrow from './Arrow.astro';
 import Photo from './Photo.astro';
 import VideoCard from './VideoCard.astro';
@@ -20,7 +20,7 @@ const labels: Record<GalleryCategory, string> = {
   ncc: t('NCC', 'एनसीसी'),
 };
 const albumIds = [...campusIds,...galleryIds.filter(id=>!isCampus(id))];
-const credit = t('Digitally enhanced · 20 Dec 2026','डिजिटल रूप से संवर्धित · 20 दिसंबर 2026');
+
 ---
 <header class="album-opening">
   <div class="wrap album-cover">
@@ -45,7 +45,7 @@ const credit = t('Digitally enhanced · 20 Dec 2026','डिजिटल रू�
     <header class="album-section-head">
       <div>
         <h2 id="album-photos">{t('Browse the album', 'एल्बम देखें')}</h2>
-        <p>{t('The 20 December campus photos are digitally enhanced. Some show added landscaping, finishes and play areas. Open a picture to see the full frame.', '20 दिसंबर की तस्वीरों को डिजिटल रूप से संवारा गया है। कुछ में हरियाली, सजावट और खेल के मैदान जोड़े गए हैं। पूरी तस्वीर देखने के लिए उसे खोलें।')}</p>
+        <p>{t('The campus photos are retouched. Captions mark AI-staged activities, pupils and the basketball net. Open a photo for the full view.', 'परिसर की तस्वीरें संपादित हैं। एआई से बनाए गए दृश्य, विद्यार्थी और बास्केटबॉल का जाल कैप्शन में बताए गए हैं। पूरी तस्वीर देखने के लिए उसे खोलें।')}</p>
       </div>
       <p class="album-count" data-gallery-count aria-live="polite" aria-atomic="true">{galleryIds.length} {t('photographs', 'तस्वीरें')}</p>
     </header>
@@ -56,6 +56,7 @@ const credit = t('Digitally enhanced · 20 Dec 2026','डिजिटल रू�
       {albumIds.map(id => {
         const photo = photos[id];
         const campus = isCampus(id);
+        const credit = campus ? photoCredit(id,lang) : null;
         const caption = campus ? photo.alt[lang]+' · '+credit : photo.alt[lang];
         return <figure class="album-print" data-gallery-category={photo.gallery}>
           <a href={photoUrl(id, photo.w)} data-photo-open data-photo-avif={photoUrl(id, photo.w, 'avif')} data-photo-caption={caption}>

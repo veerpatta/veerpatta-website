@@ -2,7 +2,7 @@
 import Arrow from './Arrow.astro';
 import Photo from './Photo.astro';
 import { photos, photoUrl } from '../data/media';
-import { viewTitle, type ViewId } from '../data/campus';
+import { viewTitle, photoCredit, type ViewId } from '../data/campus';
 import { pathFor, pick, type Lang } from '../data/site';
 
 /**
@@ -51,7 +51,7 @@ const full = (id: string) => photoUrl(id, photos[id].w);
         {places.map(place =>
           <figure class="map-room" style={place.pos && `--pos:${place.pos}`} id={`map-${place.id}`} data-room={place.id} data-x={place.at?.[0]} data-y={place.at?.[1]} hidden>
             <Photo id={place.id} {lang} phoneMaxWidth={800} sizes="(min-width: 1460px) 870px, (min-width: 900px) 65vw, 94vw"/>
-            <figcaption><strong>{title(place)}</strong><span>{place.line}</span>{place.go && <a href={place.go.to}>{place.go.label} <Arrow/></a>}</figcaption>
+            <figcaption><strong>{title(place)}</strong><span>{place.line}</span>{(place.id === 'basketball-court-colour' || place.id === 'building-evening-light') && <span>{photoCredit(place.id,lang)}</span>}{place.go && <a href={place.go.to}>{place.go.label} <Arrow/></a>}</figcaption>
             <a class="map-full" href={full(place.id)} data-photo-open data-photo-avif={photoUrl(place.id, photos[place.id].w, 'avif')} data-photo-caption={photos[place.id].alt[lang]} aria-label={t(`Open the full photo: ${title(place)}`, `पूरी तस्वीर खोलें: ${title(place)}`)}>
               <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6"/></svg></a>
           </figure>)}
@@ -180,6 +180,7 @@ const full = (id: string) => photoUrl(id, photos[id].w);
   .map-room.is-open { clip-path: circle(75% at 50% 50%); }
   .map-room :global(picture), .map-room :global(img) { display: block; width: 100%; height: 100%; }
   .map-room :global(img) { object-fit: cover; object-position: var(--pos, 50%) !important; }
+  #map-basketball-court-colour :global(img) { object-fit:contain; background:#0e2d3c; object-position:center !important; }
   .map-room figcaption { position: absolute; inset: auto 0 0; padding: 60px 16px 14px; background: linear-gradient(transparent, #062430d9 62%); line-height: 1.45; }
   .map-room strong { display: block; font: 400 clamp(1.4rem, 2.4vw, 2rem)/1.2 var(--serif); }
   :global(html[lang='hi']) .map-room strong { line-height: 1.4; }

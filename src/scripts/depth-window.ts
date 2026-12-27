@@ -1,7 +1,7 @@
 import nearMap from '../assets/depth/building-evening-light.webp?url';
 
 /**
- * Turns one photograph into a window with depth. The photograph is the real one: a small grey map
+ * Turns one photograph into a window with depth. A small grey map
  * says how near each part is, and the nearer parts slide a little further than the sky when the
  * reader scrolls or moves the pointer. The <img> stays in place underneath for everybody else.
  */
@@ -26,7 +26,7 @@ varying vec2 at;
 const vec2 door = vec2(0.44, 0.46);
 void main() {
   // A little closer than the plain photograph, so its own edges never come into view.
-  vec2 base = door + (at - door) * mix(1.0, 0.955, opened);
+  vec2 base = door + (at - door) * mix(1.0, 0.985, opened);
   vec2 p = base;
   for (int i = 0; i < 5; i++) {
     float near = texture2D(nearness, p).r;
@@ -104,8 +104,8 @@ export async function openDepthWindow(scene: HTMLElement, frame: HTMLElement, im
   let request = 0;
   let before = 0;
   const paint = () => {
-    gl.uniform2f(slide, seen.x * 0.03 * seen.open, seen.y * 0.02 * seen.open);
-    gl.uniform1f(walk, seen.z * 0.2 * seen.open);
+    gl.uniform2f(slide, seen.x * 0.012 * seen.open, seen.y * 0.009 * seen.open);
+    gl.uniform1f(walk, seen.z * 0.04 * seen.open);
     gl.uniform1f(opened, seen.open);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     scene.style.setProperty('--look-x', (seen.x * seen.open).toFixed(4));

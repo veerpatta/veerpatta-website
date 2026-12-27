@@ -5,6 +5,7 @@ import { admissionClassGroups } from '../data/admission-classes';
 import { admissionWhatsApp, pathFor, pick, site, type Lang } from '../data/site';
 import AdmissionClassLink from './AdmissionClassLink.astro';
 import Photo from './Photo.astro';
+import { streams } from '../data/streams';
 import StreamExplorer from './StreamExplorer.astro';
 import WhatsAppEnquiry from './WhatsAppEnquiry.astro';
 import WhatsAppIcon from './WhatsAppIcon.astro';
@@ -60,11 +61,24 @@ const questions = earlyYears ? [
         <a class="stage-phone" href={`tel:${site.phone}`}>{t('Call the office', 'कार्यालय को फ़ोन करें')}</a>
       </div>
     </div>
-    <CampusPhoto id={earlyYears ? 'activity-hall' : 'central-staircase'} {lang} eager/>
+    {earlyYears ? <CampusPhoto id="first-school-room" {lang} eager/> : (
+      <nav class="subject-cards" aria-label={t('Choose a Class 11 stream','कक्षा 11 का संकाय चुनें')}>
+        <img src="/campus/subjects.webp" width="1320" height="440" alt="" decoding="async" />
+        <div>{streams.map(stream => <a href={'#'+stream.key}>{stream.name[lang]} <Arrow direction="down"/></a>)}</div>
+      </nav>
+    )}
   </div>
 </header>
 
-{!earlyYears && <StreamExplorer {lang} place="class-11"/>}
+{!earlyYears ? <StreamExplorer {lang} place="class-11"/> : (
+  <section class="wrap colour-game" aria-labelledby="circle-title">
+    <img src="/campus/circle-game.webp" width="810" height="540" loading="lazy" decoding="async" alt={t('A paper butterfly with circles on its wings, crayons and a blue table','नीली मेज़ पर क्रेयॉन और कागज़ की तितली जिसके पंखों पर गोले हैं')}/>
+    <div>
+      <h2 id="circle-title">{t('Can you spot the circles?', 'आपको कितने गोले दिख रहे हैं?')}</h2>
+      <p>{t('Look at the butterfly’s wings together. Find a blue circle, then look for something round and blue in the activity room above.', 'बच्चे के साथ तितली के पंख देखिए। एक नीला गोला ढूँढ़िए। अब ऊपर की तस्वीर में कोई गोल और नीली चीज़ ढूँढ़िए।')}</p>
+    </div>
+  </section>
+)}
 
 <section class="stage-block" aria-labelledby="stage-questions">
   <div class="wrap stage-details-layout">
@@ -98,6 +112,19 @@ const questions = earlyYears ? [
 </nav>
 
 <style>
+  .subject-cards { background: #fff9ed; border: 1px solid #dcd6c6; border-radius: 1rem; overflow: hidden; min-width: 0; }
+  .subject-cards img,.colour-game img { width: 100%; height: auto; display: block; }
+  .subject-cards div { display:grid; grid-template-columns: repeat(3,1fr); }
+  /* Stretch each link over its own third of the illustration. */
+  .subject-cards a::before { content:""; position:absolute; left:0; width:100%; aspect-ratio:1; bottom:100%; }
+  .subject-cards a { position:relative; text-align:center; font-size:clamp(.81rem,1.35vw,1.1rem); font-weight:700; color:#113653; padding:.85rem .1rem; min-height:48px; }
+  .subject-cards a:hover,.subject-cards a:focus-visible { background:#ffd48a; outline-offset:-4px; }
+  .subject-cards a :global(svg) { width: .85em; vertical-align: middle; }
+  .colour-game { display:grid; align-items:center; gap:clamp(1.5rem,5vw,5rem); padding-block:3rem; }
+  .colour-game img { border-radius:1.25rem; }
+  .colour-game p { max-width: 42ch; line-height:1.65; margin-top:1rem; }
+  @media(min-width:760px){.colour-game { grid-template-columns: 1fr 1fr; }}
+  @media(max-width:450px){.subject-cards a :global(svg) { display:none; }}
   .stage-cover { --stage-border: #d8ab51; --stage-ink: #6b4b12; background: #fff4df; }
   .stage-senior { --stage-border: #74a3a6; --stage-ink: #295b63; background: #edf6f4; }
   .stage-cover-layout { display: grid; align-items: center; gap: 1.25rem 5vw; padding-block: clamp(1.35rem, 4.8vw, 4.4rem); }

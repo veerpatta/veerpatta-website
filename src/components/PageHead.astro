@@ -1,6 +1,6 @@
 ---
 import CampusPhoto from './CampusPhoto.astro';
-import { isCampus } from '../data/campus';
+import { isFeature } from '../data/campus';
 import Arrow from './Arrow.astro';
 import { pathFor, pick, type Lang } from '../data/site';
 import '../styles/interior.css';
@@ -45,7 +45,7 @@ const { lang, kicker, title, description, image, caption, links = [] } = Astro.p
           </div>
         )}
       </div>
-      {image && (isCampus(image) ? (
+      {image && (isFeature(image) ? (
         <CampusPhoto id={image} {lang} eager/>
       ) : (
         <figure class="inside-head__media">

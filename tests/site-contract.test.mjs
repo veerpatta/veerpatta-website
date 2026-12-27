@@ -103,9 +103,9 @@ test('all 30 pages share current JPEGs, without legacy campus art, posters or th
  assert.equal(documents.length,30);
  for (const file of documents) {
   const html = fs.readFileSync(new URL('_site/'+file,root),'utf8');
-  const share = html.match(/<meta property="og:image" content="https:\/\/vpps\.co\.in\/campus\/(.+?)-20261220\.jpg"/)?.[1];
+  const share = html.match(/<meta property="og:image" content="https:\/\/vpps\.co\.in\/campus\/(.+?)-20261227\.jpg"/)?.[1];
   assert.ok(latest.has(share),file+' must have a new campus preview');
-  assert.ok(html.includes('name="twitter:image" content="https://vpps.co.in/campus/'+share+'-20261220.jpg"'),file);
+  assert.ok(html.includes('name="twitter:image" content="https://vpps.co.in/campus/'+share+'-20261227.jpg"'),file);
   assert.doesNotMatch(html,/\/media\/story\/|\/photos\/ai-|school-overview-540|campus-spaces-poster|basketball-court-wide|campus-main-steps|building-palm-clean/i,file);
   if (file!=='index.html') assert.match(html,/data-campus-view="/,file);
  }

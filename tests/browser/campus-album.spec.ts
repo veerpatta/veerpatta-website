@@ -1,13 +1,13 @@
 import {test,expect} from '@playwright/test';
-import {leadView, shareView, campusIds} from '../../src/data/campus';
+import {leadView, shareView, campusIds, photoCredit} from '../../src/data/campus';
 
 for (const lang of ['en','hi'] as const) {
-  test(lang+' each public page leads with the December collection and has a current preview',async({page})=>{
+  test(lang+' each public page uses its reviewed lead photograph and has a current preview',async({page})=>{
     for (const [route,id] of Object.entries(leadView)) {
       await page.goto('/'+lang+'/'+(route?route+'/':''));
       const placement = page.locator('[data-campus-view]').first();
       await expect(placement).toHaveAttribute('data-campus-view',id);
-      await expect(placement.locator('figcaption')).toContainText('2026');
+      await expect(placement.locator('figcaption span')).toHaveText(photoCredit(id,lang));
       await expect(placement.locator('img')).toHaveAttribute('alt', /\S/);
       await placement.locator('img').evaluate((img:HTMLImageElement)=>img.decode());
       await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content',new RegExp('/'+shareView[route]+'-'));
@@ -27,5 +27,26 @@ for (const lang of ['en','hi'] as const) {
     await expect(full).toHaveAttribute('src',/building-evening-light/);
     await page.keyboard.press('Escape');
     await expect(album.first()).toBeFocused();
+  });
+}
+
+for (const lang of ['en','hi'] as const) {
+  test(lang+' staged scenes carry disclosure in the gallery and enlarged view', async ({page}) => {
+    await page.goto('/'+lang+'/gallery/');
+    for (const id of ['building-evening-light','basketball-court-colour','classroom-benches','science-lab','courtyard-arch-quote']) {
+      const figure=page.locator('figure[data-gallery-category]').filter({has:page.locator('img[src*="/'+id+'-"]')});
+      const ai = lang === 'hi' ? /एआई/ : /AI/;
+      await expect(figure.locator('figcaption')).toHaveText(ai);
+      await figure.locator('a').click();
+      await expect(page.locator('#photo-dialog-caption')).toHaveText(ai);
+      await page.keyboard.press('Escape');
+    }
+  });
+  test(lang+' illustrated stream links select the corresponding timetable', async ({page}) => {
+    await page.goto('/'+lang+'/admissions/class-11/');
+    for (const id of ['commerce','arts','science']) {
+      await page.locator('.subject-cards a[href="#'+id+'"]').click();
+      await expect(page.locator('[data-stream="'+id+'"]')).toBeVisible();
+    }
   });
 }

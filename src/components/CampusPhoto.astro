@@ -1,13 +1,13 @@
 ---
 import Photo from './Photo.astro';
 import { photos, photoUrl } from '../data/media';
-import { viewTitle, type ViewId } from '../data/campus';
+import { viewTitle, photoCredit, type FeatureId } from '../data/campus';
 import { pick, type Lang } from '../data/site';
-interface Props { lang:Lang; id:ViewId; eager?:boolean; class?:string }
+interface Props { lang:Lang; id:FeatureId; eager?:boolean; class?:string }
 const {lang,id,eager=false,class:cls} = Astro.props;
 const photo=photos[id];
 const label = viewTitle(id,lang);
-const credit=pick(lang,'Enhanced photo · 20 Dec 2026','संवर्धित तस्वीर · 20 दिसंबर 2026');
+const credit = photoCredit(id,lang);
 ---
 <figure class:list={['campus-plate',cls,{'is-tall':photo.h>photo.w}]} data-campus-view={id}>
   <a class="plate-frame" href={photoUrl(id,photo.w)} data-photo-open data-photo-avif={photoUrl(id,photo.w,'avif')}

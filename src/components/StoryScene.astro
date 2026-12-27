@@ -7,20 +7,21 @@ import { pick, pathFor, type Lang } from '../data/site';
 interface Props { lang:Lang }
 const {lang}=Astro.props;
 const t=(en:string,hi:string)=>pick(lang,en,hi);
-const prefix=t('Enhanced photo · 20 Dec 2026','संवर्धित तस्वीर · 20 दिसंबर 2026');
+import { photoCredit } from '../data/campus';
 const chapters=[
   {name:t('Amet','आमेट'),photo:'amet-campus-terrace-clean',id:'morning',lead:t('A walk through','आइए, घूमें'),title:t('Veer Patta.','वीर पत्ता।'),href:'#school-film',action:t('Campus film · 0:36','स्कूल की फ़िल्म · 0:36')},
   {name:t('Arrival','प्रवेश'),photo:'campus-front-clean',id:'arrival',lead:t('Along the','मुख्य भवन'),title:t('front drive.','की ओर।'),href:pathFor(lang,'contact'),action:t('Plan a visit','आने की जानकारी')},
   {name:t('Classes','कक्षाएँ'),photo:'corridor-classrooms',id:'classroom',lead:t('Outside the','कक्षा के'),title:t('classroom.','बाहर।'),href:pathFor(lang,'academics'),action:t('See the class guide','पढ़ाई की जानकारी')},
-  {name:t('Courtyard','आँगन'),photo:'paved-courtyard',id:'exhibition',lead:t('Under the','नीली छत'),title:t('blue canopy.','के नीचे।'),href:pathFor(lang,'academics')+'#exhibitions',action:t('Explore the projects','प्रोजेक्ट देखें')},
+  {name:t('Courtyard','आँगन'),photo:'courtyard-arch-quote',id:'exhibition',lead:t('Under the','नीली छत'),title:t('blue canopy.','के नीचे।'),href:pathFor(lang,'academics')+'#exhibitions',action:t('Explore the projects','प्रोजेक्ट देखें')},
   {name:t('Field','मैदान'),photo:'amet-campus-wide',id:'field',lead:t('Across the','खेल के'),title:t('playing field.','मैदान में।'),href:pathFor(lang,'beyond'),action:t('Sport and school life','खेल और स्कूल जीवन')},
   {name:t('Sunset','साँझ'),photo:'campus-new-block-field',id:'evening',lead:t('As the sun','आमेट की'),title:t('goes down.','साँझ।'),href:pathFor(lang,'gallery')+'?category=campus#photos',action:t('All campus photos','परिसर की सारी तस्वीरें')},
-];
+] as const;
 ---
 <section class="day" aria-label={t('Explore the campus','परिसर की सैर')} id="campus-day" data-campus>
   <div class="screen" aria-live="polite" aria-atomic="true">
     {chapters.map(({id,photo,lead,title,href,action},i)=>{
       const source=photos[photo];
+      const prefix = photoCredit(photo,lang);
       return <article class="still" id={id} hidden={i>0} data-shot>
         <div class="scene-image"><Photo id={photo} {lang} sizes="100vw" phoneMaxWidth={800}/></div>
         <div class="cinema-text">
@@ -38,7 +39,7 @@ const chapters=[
               <path d="M3 6.5h4l2-3h6l2 3h4a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 21 20.5H3A1.5 1.5 0 0 1 1.5 19V8A1.5 1.5 0 0 1 3 6.5Z"/>
               <circle cx="12" cy="13" r="4.25"/>
             </svg>
-            <span class="long">{t('School photograph','स्कूल की तस्वीर')}</span>
+            <span class="long">{t('Open full view','पूरी तस्वीर देखें')}</span>
             <span class="short">{t('Photo','फ़ोटो')}</span>
           </a>
           </div>
@@ -219,6 +220,8 @@ const chapters=[
  .still.is-leaving{z-index:0}
  .scene-image,.scene-image :global(picture),.scene-image :global(img),.still::after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover}
  .scene-image :global(img){object-position:50% 44%}
+ #exhibition .scene-image :global(img){object-position:50% 70%}
+ @media(min-width:901px){#exhibition .scene-image{left:auto;width:64%;right:0} #exhibition::after{background:linear-gradient(90deg,#091d32 36%,#091d32ad 49%,transparent 70%),linear-gradient(0deg,#091d3280,transparent 25%)}}
  .still::after{content:"";z-index:-1;background:linear-gradient(90deg,#071b34d9,rgba(6,24,43,.49) 34%,transparent 73%),linear-gradient(0deg,#091d32 0%,#081c3466 26%,transparent 62%)}
  .cinema-text p,.cta,.cta span,.still-link,.filmstrip button{display:flex;align-items:center;gap:13px}
  .cinema-text p{font:700 .75rem/1.5 var(--sans);letter-spacing:.18em;color:#ffe3a1;text-transform:uppercase}
