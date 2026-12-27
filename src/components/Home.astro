@@ -91,9 +91,9 @@ const open = (id: string) => ({ href: photoUrl(id, photos[id].w), 'data-photo-op
     </div>
   </div>
   <ul class="moment-rail" aria-label={t('Photographs from school events','विद्यालय के कार्यक्रमों की तस्वीरें')}>{moments.map(item =>
-    <li class="moment">
+    <li class="moment" style={`--ratio:${photos[item.id].w / photos[item.id].h}`}>
       <a {...open(item.id)}>
-        <Photo id={item.id} {lang} phoneMaxWidth={480} sizes="(min-width: 1000px) 340px, 72vw" />
+        <Photo id={item.id} {lang} phoneMaxWidth={640} sizes="(min-width: 860px) 560px, 90vw" />
         <span>{item.label}</span>
       </a>
     </li>)}</ul>
@@ -164,9 +164,9 @@ const open = (id: string) => ({ href: photoUrl(id, photos[id].w), 'data-photo-op
 
   /* Shared: tiles open the full photograph in the page's photo dialog. */
   .doing a,.moment a,.teachers a{display:block}
-  .moment :global(img),.doing-strip :global(img),.teachers-photo :global(img),.teachers-inset :global(img){width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-  .moment :global(picture),.doing-strip :global(picture),.teachers-photo :global(picture),.teachers-inset :global(picture){display:block;height:100%}
-  .moment a:hover :global(img),.doing-strip a:hover :global(img),.teachers a:hover :global(img){transform:scale(1.045)}
+  .doing-strip :global(img),.teachers-photo :global(img),.teachers-inset :global(img){width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .doing-strip :global(picture),.teachers-photo :global(picture),.teachers-inset :global(picture){display:block;height:100%}
+  .teachers a:hover :global(img){transform:scale(1.045)}
   .moment a:focus-visible,.doing a:focus-visible,.teachers a:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
 
   @media(min-width:1000px){
@@ -187,7 +187,7 @@ const open = (id: string) => ({ href: photoUrl(id, photos[id].w), 'data-photo-op
   .doing-try{display:inline-flex !important;align-items:center;gap:.6rem;min-height:48px;padding:.8rem 1.35rem;border-radius:999px;background:#112c53;color:#fff;font-weight:700}
   .doing-try:hover{background:#1d4476}
   .doing-strip{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .doing-strip li{aspect-ratio:1;border-radius:12px;overflow:hidden;background:#eadfca}
+  .doing-strip li{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#eadfca}
   .doing-strip a{height:100%}
   :global(html[lang=hi]) .doing-copy h2{font:400 clamp(2.1rem,4.6vw,3.9rem)/1.25 var(--heading-hi);letter-spacing:0}
   :global(html[lang=hi]) .doing-copy h2 em{font-style:normal}
@@ -214,12 +214,26 @@ const open = (id: string) => ({ href: photoUrl(id, photos[id].w), 'data-photo-op
   .houses .index-link{color:#f6cf72}
   @media(min-width:760px){.house-chips{grid-template-columns:repeat(4,1fr)}}
 
+  @media(max-width:759px){
+    .houses{padding-block:0 2rem;background:var(--navy)}
+    .houses .houses-media{position:static;margin-bottom:1.5rem}
+    .houses .houses-media :global(img){display:block;height:auto;animation:none}
+    .houses::before{display:none}
+  }
+
   /* Proud moments: a swipeable rail of event photographs. */
   .moments{padding-block:clamp(40px,6vw,96px) clamp(30px,4vw,60px)}
-  .moment-rail{list-style:none;margin:0;padding:4px max(20px,calc((100vw - 1320px)/2)) 22px;display:grid;grid-auto-flow:column;grid-auto-columns:min(72vw,340px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,calc((100vw - 1320px)/2));scrollbar-width:thin;scrollbar-color:#c9b79a transparent;overscroll-behavior-x:contain}
-  .moment{scroll-snap-align:start}
-  .moment a{position:relative;height:100%;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#e8dfcd;box-shadow:0 10px 28px #172e401f}
-  .moment span{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,#0a1633e6);color:#fff;font-weight:700;font-size:.92rem;line-height:1.35}
+  .moment-rail{list-style:none;margin:0;padding:4px max(20px,calc((100vw - 1320px)/2)) 22px;display:grid;grid-auto-flow:column;grid-auto-columns:max-content;align-items:start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,calc((100vw - 1320px)/2));scrollbar-width:thin;scrollbar-color:#c9b79a transparent;overscroll-behavior-x:contain}
+  .moment{scroll-snap-align:start;width:calc(var(--ratio) * min(36vw,246px))}
+  .moment a{color:var(--navy);border-radius:8px}
+  .moment :global(picture){display:block;overflow:hidden;border-radius:8px}
+  .moment :global(img){display:block;width:100%;height:auto}
+  .moment span{display:block;padding:.65rem 0;font-weight:650;font-size:.94rem;line-height:1.45}
+  .moment a:hover span{text-decoration:underline;text-underline-offset:.2em}
+  @media(max-width:599px){
+    .moment-rail{grid-auto-columns:81vw}
+    .moment{width:100%}
+  }
   @media(min-width:600px){.moment-rail{padding-inline:max(32px,calc((100vw - 1320px)/2));scroll-padding-inline:max(32px,calc((100vw - 1320px)/2))}}
 
   /* Teachers */

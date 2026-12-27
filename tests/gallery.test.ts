@@ -40,7 +40,7 @@ test('public photo files exactly match the reviewed responsive catalogue', () =>
   const latest = Object.keys({...spec.replace,...spec.add});
   assert.equal(latest.length,24);
   assert.deepEqual(galleryIds.filter(id=>photos[id].gallery==='campus').sort(),latest.sort());
-  assert.equal(videos['campus-spaces'].file,'amet-campus-20261227.mp4');
+  assert.equal(videos['campus-spaces'].file,'amet-campus-20261227b.mp4');
   assert.ok(latest.includes(videos['campus-spaces'].poster));
 });
 

@@ -50,3 +50,18 @@ for (const lang of ['en','hi'] as const) {
     }
   });
 }
+
+for (const width of [390, 768, 1360]) {
+  test('Full album frames at ' + width + 'px', async ({page}) => {
+    await page.setViewportSize({width, height: 860});
+    await page.goto('/en/gallery/');
+    const frames = page.locator('.album-print img');
+    expect(await frames.count()).toBeGreaterThan(90);
+    const cropped = await frames.evaluateAll(images => images.filter(image => {
+      const box = image.getBoundingClientRect();
+      const aspect = Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
+      return box.width <= 0 || Math.abs(box.width / aspect - box.height) > 1;
+    }).map(image => image.getAttribute('src')));
+    expect(cropped).toEqual([]);
+  });
+}

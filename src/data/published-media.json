@@ -1,5 +1,5 @@
 {
-  "photoRevision": "20261227-2a93a3b7291e",
+  "photoRevision": "20261227-5db593ba6b36",
   "photos": {
     "classroom-pupils-together": {"widths": [320, 480, 800, 1080], "w": 1080, "h": 1920, "avifWidths": [320, 480, 800, 1080], "gallery": "academic", "alt": {"en": "Pupils sit at wooden desks in a classroom shown in the school’s 2026 Children’s Day story.", "hi": "विद्यालय की 2026 की बाल दिवस प्रस्तुति में कक्षा में लकड़ी की डेस्क पर बैठे विद्यार्थी।"}},
     "classroom-participation": {"widths": [320, 480, 800, 1200], "w": 1200, "h": 1200, "avifWidths": [320, 480, 800, 1200], "gallery": "academic", "alt": {"en": "A pupil in a white school polo speaks beside her wooden desk while classmates listen, in the school’s 2026 Children’s Day film.", "hi": "विद्यालय की 2026 की बाल दिवस फ़िल्म में सफ़ेद स्कूल टी-शर्ट पहने छात्रा अपनी डेस्क के पास खड़ी बोल रही है और सहपाठी सुन रहे हैं।"}},
@@ -106,8 +106,8 @@
   },
   "videos": {
     "campus-spaces": {
-      "file": "amet-campus-20261227.mp4",
-      "bytes": 4176907,
+      "file": "amet-campus-20261227b.mp4",
+      "bytes": 4358806,
       "poster": "campus-front-clean",
       "seconds": 36,
       "caption": {

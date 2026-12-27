@@ -45,7 +45,7 @@ const albumIds = [...campusIds,...galleryIds.filter(id=>!isCampus(id))];
     <header class="album-section-head">
       <div>
         <h2 id="album-photos">{t('Browse the album', 'एल्बम देखें')}</h2>
-        <p>{t('The campus photos are retouched. Captions mark AI-staged activities, pupils and the basketball net. Open a photo for the full view.', 'परिसर की तस्वीरें संपादित हैं। एआई से बनाए गए दृश्य, विद्यार्थी और बास्केटबॉल का जाल कैप्शन में बताए गए हैं। पूरी तस्वीर देखने के लिए उसे खोलें।')}</p>
+        <p>{t('The photos have been adjusted for light and colour. Captions mark AI-staged activities, pupils and the basketball net. Open a photo for the full view.', 'तस्वीरों में रोशनी और रंग सुधारे गए हैं। एआई से बनाए गए दृश्य, विद्यार्थी और बास्केटबॉल का जाल कैप्शन में बताए गए हैं। पूरी तस्वीर देखने के लिए उसे खोलें।')}</p>
       </div>
       <p class="album-count" data-gallery-count aria-live="polite" aria-atomic="true">{galleryIds.length} {t('photographs', 'तस्वीरें')}</p>
     </header>
@@ -58,9 +58,9 @@ const albumIds = [...campusIds,...galleryIds.filter(id=>!isCampus(id))];
         const campus = isCampus(id);
         const credit = campus ? photoCredit(id,lang) : null;
         const caption = campus ? photo.alt[lang]+' · '+credit : photo.alt[lang];
-        return <figure class="album-print" data-gallery-category={photo.gallery}>
+        return <figure class="album-print" style={`--ratio:${photo.w / photo.h}`} data-gallery-category={photo.gallery}>
           <a href={photoUrl(id, photo.w)} data-photo-open data-photo-avif={photoUrl(id, photo.w, 'avif')} data-photo-caption={caption}>
-            <Photo id={id} lang={lang} phoneMaxWidth={640} sizes="(min-width: 1400px) 330px, (min-width: 980px) 30vw, (min-width: 580px) 45vw, 92vw"/>
+            <Photo id={id} lang={lang} phoneMaxWidth={640} sizes={photo.w > photo.h ? "(min-width: 1350px) 540px, (min-width: 780px) 48vw, 94vw" : "(min-width: 780px) 260px, (min-width: 540px) 50vw, 94vw"}/>
             <span class="album-enlarge" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2h5v5M14 2 8.5 7.5M7 14H2V9m0 5 5.5-5.5"/></svg>
             </span>
@@ -114,17 +114,25 @@ const albumIds = [...campusIds,...galleryIds.filter(id=>!isCampus(id))];
   .album-filters button { border:1px solid #bdb2a3; font:inherit; font-weight:600; font-size:.86rem; color:var(--ink); background:transparent; min-height:44px; padding:.35rem .85rem; border-radius:2rem; }
   .album-filters button[aria-pressed=true] { border-color:var(--blue); color:white; background:var(--blue); }
   .album-filters button:hover:not([aria-pressed=true]) { background:var(--cream); }
-  .album-masonry {display:grid;gap:1.1rem clamp(.75rem,2vw,1.5rem);margin-top:1.4rem;padding-top:1.45rem;border-top:1px solid var(--line);align-items:start}
-  @media(min-width:480px){.album-masonry{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(min-width:900px){.album-masonry{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  @media(min-width:1380px){.album-masonry{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  /* Equal-height rows retain the whole photograph, including group shots and tall portraits.
+     The browser lays out each filtered set in the same order as the lightbox. */
+  .album-masonry {
+    display:flex; flex-wrap:wrap; align-items:flex-start; gap:2rem clamp(.75rem,1.6vw,1.35rem);
+    margin-top:1.4rem; padding-top:1.45rem; border-top:1px solid var(--line);
+  }
+  .album-print {
+    margin:0; min-width:0; flex:var(--ratio) 1 calc(var(--ratio) * clamp(180px,17vw,238px));
+    max-width:min(100%,calc(var(--ratio) * 430px));
+  }
+  @media (max-width:539px) {
+    .album-print { flex:0 0 100%; max-width:none; }
+  }
   .album-print small{display:block;color:var(--muted);margin-top:.2rem}
-  .album-print { margin:0 0 clamp(1.1rem,2.2vw,1.6rem); min-width:0; break-inside:avoid; }
   .album-print[hidden] { display:none; }
   .album-print a { position:relative; display:block; overflow:hidden; border-radius:12px; background:var(--cream); box-shadow:0 10px 26px -18px #0c1a3d99; }
   .album-print :global(picture) { display:block; height:auto; }
-  .album-print :global(img) { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; display:block; object-position:center!important; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
-  .album-print a:hover :global(img) { transform:scale(1.035); }
+  .album-print :global(img) { width:100%; height:auto; aspect-ratio:var(--ratio); object-fit:contain; display:block; }
+  .album-print a:hover .album-enlarge { background:var(--blue); }
   .album-print a:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
   .album-enlarge { position:absolute; right:.5rem; bottom:.5rem; padding:.4rem; display:grid; place-items:center; color:white; background:#172e40d9; border-radius:50%; }
   .album-print figcaption { font-size:.86rem; line-height:1.5; color:var(--ink); margin-top:.5rem; }
@@ -133,8 +141,5 @@ const albumIds = [...campusIds,...galleryIds.filter(id=>!isCampus(id))];
   .album-visit { padding-block:clamp(2.4rem,5.5vw,4.6rem); background:var(--paper); }
   .album-visit .button { align-self:center; }
   :global(html[lang=hi]) .album-section-head h2, :global(html[lang=hi]) .album-visit h2 { line-height:1.35; }
-  @media (min-width:580px) { .album-masonry { columns:2; } .album-print :global(img) { max-height:none; } }
   @media (min-width:760px) { .album-film-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media (min-width:980px) { .album-masonry { columns:3; } }
-  @media (min-width:1400px) { .album-masonry { columns:4; } }
 </style>
