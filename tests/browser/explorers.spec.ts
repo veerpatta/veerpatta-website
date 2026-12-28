@@ -33,7 +33,7 @@ for (const lang of ['en','hi']) {
     await expect(ask).toHaveAttribute('data-stream-enquiry','commerce-literature');
     const url = new URL((await ask.getAttribute('href'))!);
     expect(url.origin + url.pathname).toBe('https://wa.me/918302207823');
-    expect(url.searchParams.get('text')).toBe(t('Admission enquiry for Class 11 Commerce (English Literature)','नमस्ते, कक्षा 11 वाणिज्य (अंग्रेज़ी साहित्य) के लिए प्रवेश पूछताछ'));
+    expect(url.searchParams.get('text')).toBe(t('Admission enquiry for Class 11 Commerce (English Literature)','नमस्ते, कक्षा 11 वाणिज्य (अंग्रेज़ी साहित्य) के लिए प्रवेश पूछताछ')+(process.env.PUBLIC_ADMISSION_SOURCES==='1'?' [VP27-W1]':''));
     const share = new URL((await page.locator('#commerce [data-share]:visible').getAttribute('href'))!);
     expect(share.origin + share.pathname).toBe('https://wa.me/');
     await expect(page.locator('.language-link').first()).toHaveAttribute('href',/#commerce$/);

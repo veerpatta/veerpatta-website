@@ -37,6 +37,7 @@ const shareImage = site.url + previewPath(slug);
 <html lang={lang}>
  <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  {(entryHome || admissions || slug==='contact') && <meta name="referrer" content="no-referrer" />}
   <title>{pageTitle}</title><meta name="description" content={desc} /><meta name="generator" content={Astro.generator} />
   <meta name="site-release" content={site.release} /><meta name="theme-color" content="#0c3446" />
   {notFound && <meta name="robots" content="noindex,follow" />}{!notFound && <><link rel="canonical" href={canonical} /><link rel="alternate" hreflang={lang} href={canonical} /><link rel="alternate" hreflang={altLang} href={site.url+altPath} /><link rel="alternate" hreflang="x-default" href={site.url+defaultPath} /></>}

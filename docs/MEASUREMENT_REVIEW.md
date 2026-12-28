@@ -1,4 +1,27 @@
-# Meta measurement: prepared, off
+# School website measurement
+
+## First-party admissions codes
+
+This is independent of the optional vendor measurement below. A short shared label may be included in an editable WhatsApp draft. No click is recorded as a lead. The family must send a message to reach the existing Admissions flow.
+
+The school homepage, admissions and contact pages suppress the referrer even without JavaScript. Changing language cannot replay arbitrary inbound parameters as a request header. The first page request still necessarily reaches the school site with its own URL.
+
+The feature is off in the committed build. Only a build with `PUBLIC_ADMISSION_SOURCES=1` adds the visible suffix in JavaScript. Without scripts the exact native links remain available. No new form, cookie, browser identifier, tracker, hidden phone field or public staff route.
+
+| Entry | Draft label |
+| --- | --- |
+| Untagged home, admissions, pre-primary, Class 11 or contact page | VP27-W1 |
+| `?utm_source=facebook&utm_medium=paid_social&utm_campaign=vp27_peak&utm_content=e1` | VP27-WE1 |
+| Open Campus, family introduction, village poster | VP27-O1, VP27-R1, VP27-V1 |
+| Organic profile or Maps | VP27-I1, VP27-G1 |
+
+Both languages accept a single `?via=` value from this table on these paths. An unmatched, ambiguous or repeated source key supplies no evidence. A labelled path passes just that shared code to relevant school navigation and the language switch. Untagged links stay clean. Planner entries, click IDs, arbitrary queries, and personal details never enter the draft. General sharing, contact numbers and the footer are unchanged. A visible code can be forwarded and earns code-only evidence.
+
+The proposed school-controlled poster target is `https://vpps.co.in/hi/admissions/?via=VP27-O1`. Keep the school route editable. No external shortener. The QR and placement are for local review only. Verify the school number and receiving desk before any public use.
+
+Use Node 24. Run `npm ci`, `npm run check`, `npm run build`, `npm test` and `npm run test:e2e`. Repeat with the feature enabled in a private local build. The optional `ADMISSIONS_PROOF_DIR` test directory receives the generated bilingual class drafts for the Hub rehearsal. Rebuild and rerun with the feature unset before committing the default `_site/`. Roll back any later, separately approved activation by rebuilding with the switch unset. Keep the bilingual privacy notice and the native draft intact.
+
+## Meta measurement remains off
 
 Nothing from the review build is sent to Meta. The build has no dataset ID, vendor loader, pixel image, data-layer export, CAPI credentials or browser/server transport. The optional Hindi/English advertising choice is a separate disclosure and appears only once an approved transport and valid school-owned dataset are deliberately wired on the production origin. No default opt-in, no pre-consent requests, no link decoration. Turning off the build flag is the rollback. This is not an activated Meta Pixel or a tested Meta Events Manager integration.
 

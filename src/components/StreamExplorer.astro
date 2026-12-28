@@ -277,8 +277,8 @@ const further = place === 'home'
     .stream-sheet { animation: sheet-in .42s cubic-bezier(.2, .7, .2, 1); }
     .stream-sheet .lead, .sheet-actions { animation: line-in .36s ease-out; }
     .stream-sheet :global(.pupils i) { animation: pupil .34s calc(.12s + var(--n) * 40ms) backwards; }
-    @keyframes sheet-in { from { transform: translateY(14px); opacity: .25; } }
-    @keyframes line-in { from { transform: translateX(-10px); opacity: 0; } }
+    @keyframes sheet-in { from { transform: translateY(14px); } }
+    @keyframes line-in { from { transform: translateX(-10px); } }
   }
   @media print { .stream-tabs, .sheet-actions { display: none; } }
 </style>

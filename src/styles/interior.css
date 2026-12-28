@@ -230,7 +230,7 @@
 .inside-service-list > div { display: grid; gap: .55rem 2rem; padding-block: 1.2rem; border-top: 1px solid var(--inside-rule); }
 .inside-service-list > div:last-child { border-bottom: 1px solid var(--inside-rule); }
 .inside-service-list dd { margin: 0; max-width: 62ch; color: var(--inside-muted); }
-.inside-contact { display: grid; gap: 1.3rem 3rem; }
+.inside-contact { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; gap: 1.3rem 3rem; }
 .inside-contact article { border-top: 1px solid var(--inside-rule); padding-block-start: 1rem; }
 .inside-contact article > p { max-width: 49ch; }
 .inside-contact .inside-contact__number {
@@ -242,10 +242,11 @@
   font-weight: 700;
   font-size: clamp(1.18rem, 2vw, 1.55rem);
   line-height: 1.5;
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
 }
 a.inside-contact__number { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
-.inside-contact .button-whatsapp { margin-block-start: 1rem; }
+.inside-contact .button-whatsapp { margin-block-start: 1rem; max-width: 100%; white-space: normal; }
 /* The QR is for a parent reading on a computer: on a phone the button is the way in. */
 .inside-contact__qr { display: none; }
 @media (min-width: 768px) {

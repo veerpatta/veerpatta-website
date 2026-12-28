@@ -1,3 +1,4 @@
+import {applyAdmissionLinks} from './admission-sources';
 import {normaliseCategory} from './gallery';
 const hi=document.documentElement.lang==='hi';
 const languageLinks = document.querySelectorAll<HTMLAnchorElement>('[data-language-switch]');
@@ -13,6 +14,7 @@ function updateLanguageLinks() {
     if (section?.parentElement?.closest('main')) destination.hash = current.hash;
     link.href = destination.pathname + destination.search + destination.hash;
   }
+  if (import.meta.env.PUBLIC_ADMISSION_SOURCES === '1') applyAdmissionLinks(document,current);
 }
 updateLanguageLinks();
 window.addEventListener('hashchange', updateLanguageLinks);

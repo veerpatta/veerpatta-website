@@ -132,7 +132,7 @@ const open = (id: string) => ({ href: photoUrl(id, photos[id].w), 'data-photo-op
       <a class="index-link" href={pathFor(lang,'contact')+'#visit'}>{t('Plan a school visit','स्कूल आने की जानकारी लें')} <Arrow direction="up-right"/></a>
   <div class="visit-actions">
     <a class="visit-admit" href={pathFor(lang, 'admissions')}>{t('Admissions', 'प्रवेश')}<span aria-hidden="true"><Arrow/></span></a>
-    <a class="visit-wa" href={admissionWhatsApp(lang)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18} />{t('Ask on WhatsApp', 'WhatsApp पर पूछें')}</a>
+    <a class="visit-wa" data-whatsapp-enquiry href={admissionWhatsApp(lang)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18} />{t('Ask on WhatsApp', 'WhatsApp पर पूछें')}</a>
     <a class="visit-call" href={`tel:${site.phone}`}>{t('Call the office', 'कार्यालय को फ़ोन करें')}</a>
   </div>
       <a class="visit-share" href={shareUrl(schoolShareText(lang))} target="_blank" rel="noopener noreferrer" data-share>{t('Send the school’s details to your family', 'स्कूल की जानकारी घर वालों को भेजें')} <Arrow direction="up-right"/></a>

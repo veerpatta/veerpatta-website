@@ -100,7 +100,7 @@ test('all 30 pages share current JPEGs, without legacy campus art, posters or th
  const previews = new Set(['entrance-drive','amet-campus-terrace-clean','angle-wheel-demonstration',
   'campus-front-clean','first-school-room-archive','streams-11-12','race-lanes','computer-lab-wide',
   'campus-approach','courtyard-through-arch','courtyard-admin-block']);
- const documents = fs.readdirSync(new URL('_site/',root),{recursive:true}).filter(path=>path.endsWith('.html'));
+ const documents = fs.readdirSync(new URL('_site/',root),{recursive:true}).filter(path=>path.endsWith('.html')).map(path=>path.replaceAll('\\','/'));
  assert.equal(documents.length,30);
  for (const file of documents) {
   const html = fs.readFileSync(new URL('_site/'+file,root),'utf8');
