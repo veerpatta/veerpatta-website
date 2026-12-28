@@ -1,4 +1,5 @@
 ---
+import admissionReference from '../scripts/admissions-reference.js?raw';
 import Arrow from '../components/Arrow.astro';
 import { photos } from '../data/media';
 import '../styles/site.css';
@@ -103,6 +104,8 @@ const shareImage = site.url + previewPath(slug);
     <span data-photo-index></span>
     <button type="button" data-step="1" aria-label={pick(lang,'Next photograph','अगली तस्वीर')}><Arrow/></button>
    </div></dialog>
+  {['academics', 'faq', 'admissions', 'admissions/pre-primary', 'admissions/class-11'].includes(slug) && !notFound &&
+    <script is:inline set:html={admissionReference}></script>}
   <script>import '../scripts/site.ts';import '../scripts/navigation-pending';</script>
  </body>
 </html>
